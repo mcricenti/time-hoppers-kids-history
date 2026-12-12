@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { applySessionCompletionToProfile, createDefaultState } from './storage';
+import {
+  applySessionCompletionToProfile,
+  createDefaultState,
+  resetSingleProfileProgress,
+} from './storage';
 
 describe('applySessionCompletionToProfile', () => {
   it('starts a 1-day streak on the first session and adds minutes & badge', () => {
@@ -51,5 +55,24 @@ describe('applySessionCompletionToProfile', () => {
     const afterGap = applySessionCompletionToProfile(secondSameDay, 8, 'm3', undefined, '2026-12-15');
     expect(afterGap.streakDays).toBe(1);
     expect(afterGap.minutesToday).toBe(8);
+  });
+
+  it('resets a single profile progress while preserving custom name, avatar, and ageMode', () => {
+    const base = {
+      ...createDefaultState().profiles[1],
+      name: 'Maya',
+      avatar: '🦕',
+      streakDays: 5,
+      completedMissionIds: ['titanic-day-1'],
+      earnedBadges: ['⚓ Shipyard Builder'],
+    };
+
+    const reset = resetSingleProfileProgress(base, '2026-12-11');
+    expect(reset.name).toBe('Maya');
+    expect(reset.avatar).toBe('🦕');
+    expect(reset.ageMode).toBe('age5');
+    expect(reset.streakDays).toBe(0);
+    expect(reset.completedMissionIds).toEqual([]);
+    expect(reset.earnedBadges).toEqual([]);
   });
 });

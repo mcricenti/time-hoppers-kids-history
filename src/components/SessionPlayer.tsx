@@ -8,16 +8,22 @@ import {
   Video,
   CheckCircle,
   Sparkles,
+  HelpCircle,
+  BookOpen,
 } from 'lucide-react';
 import type {
   ChildProfile,
   HistorySegment,
+  LeitnerBox,
   Mission,
   OrderItem,
+  QuizOption,
   QuizQuestion,
 } from '../types/history';
 import { SceneIllustration } from './SceneIllustration';
+import { InteractiveWidget } from './InteractiveWidget';
 import { ConfettiBurst } from './ConfettiBurst';
+import { BOX_LABELS } from '../utils/srs';
 import { speak, stopSpeaking } from '../utils/speech';
 import { playCorrect, playFanfare, playTap, playTryAgain } from '../utils/sound';
 import { getYouTubeEmbedUrl } from '../utils/video';
@@ -34,7 +40,7 @@ interface SessionPlayerProps {
   customVideoUrl?: string;
   soundEnabled: boolean;
   autoNarrateAge5: boolean;
-  onRecordAnswer: (cardId: string, segmentId: string, isCorrect: boolean) => void;
+  onRecordAnswer: (cardId: string, segmentId: string, isCorrect: boolean, isRetry?: boolean) => void;
   onCompleteSession: (minutesEarned: number, missionId?: string, badgeLabel?: string) => void;
   onExit: () => void;
 }
@@ -89,12 +95,25 @@ export function SessionPlayer({
     mission ? [...mission.questions] : [],
   );
   const [quizIndex, setQuizIndex] = useState(0);
+  const [missedCardIds, setMissedCardIds] = useState<Set<string>>(() => new Set());
   const [correctTotal, setCorrectTotal] = useState(0);
   const [attemptTotal, setAttemptTotal] = useState(0);
   const [answeredCorrectly, setAnsweredCorrectly] = useState<boolean | null>(null);
+  const [showHint, setShowHint] = useState(false);
+
+  // Per-question interactive state
+  const [shuffledOptions, setShuffledOptions] = useState<QuizOption[]>([]);
   const [selectedOptionId, setSelectedOptionId] = useState<string | null>(null);
   const [selectedBool, setSelectedBool] = useState<boolean | null>(null);
   const [orderDraft, setOrderDraft] = useState<OrderItem[]>([]);
+
+  // Match Pairs mini-game state
+  const [shuffledRightIds, setShuffledRightIds] = useState<string[]>([]);
+  const [selectedLeftId, setSelectedLeftId] = useState<string | null>(null);
+  const [matchedPairIds, setMatchedPairIds] = useState<string[]>([]);
+  const [wrongMatchFlash, setWrongMatchFlash] = useState<string | null>(null);
+  const [hadMatchMistake, setHadMatchMistake] = useState(false);
+
   const [sessionCompletedFired, setSessionCompletedFired] = useState(false);
 
   const clearFallbackTimer = () => {
@@ -124,13 +143,24 @@ export function SessionPlayer({
     return null;
   }, [stage, warmupQueue, warmupIndex, segment, quizQueue, quizIndex]);
 
-  // Reset answer UI whenever the active question changes
+  // Reset answer UI & shuffle options whenever the active question changes
   useEffect(() => {
     setAnsweredCorrectly(null);
+    setShowHint(false);
     setSelectedOptionId(null);
     setSelectedBool(null);
+    setSelectedLeftId(null);
+    setMatchedPairIds([]);
+    setWrongMatchFlash(null);
+    setHadMatchMistake(false);
 
     const q = activeQuestionObj?.question;
+    if (q?.type === 'multiple-choice' && q.options) {
+      setShuffledOptions(shuffleArray(q.options));
+    } else {
+      setShuffledOptions([]);
+    }
+
     if (q?.type === 'order' && q.orderItems) {
       let shuffled = shuffleArray(q.orderItems);
       if (
@@ -142,6 +172,17 @@ export function SessionPlayer({
       setOrderDraft(shuffled);
     } else {
       setOrderDraft([]);
+    }
+
+    if (q?.type === 'match' && q.matchPairs) {
+      const ids = q.matchPairs.map((p) => p.id);
+      let shuffled = shuffleArray(ids);
+      if (ids.length > 1 && shuffled.every((id, idx) => id === ids[idx])) {
+        shuffled = [...ids].reverse();
+      }
+      setShuffledRightIds(shuffled);
+    } else {
+      setShuffledRightIds([]);
     }
   }, [activeQuestionObj?.question?.id, stage, warmupIndex, quizIndex]);
 
@@ -165,6 +206,17 @@ export function SessionPlayer({
       }
     };
   }, [stage, slideIndex, mission, isAge5, autoNarrateAge5, miniMoviePlaying]);
+
+  // Auto-read quiz prompts in Age 5 mode so young pre-readers can play independently!
+  useEffect(() => {
+    if ((stage !== 'warmup' && stage !== 'quiz') || !activeQuestionObj) return;
+    if (isAge5 && autoNarrateAge5) {
+      speak(activeQuestionObj.question.promptAge5);
+    }
+    return () => {
+      stopSpeaking();
+    };
+  }, [stage, warmupIndex, quizIndex, activeQuestionObj?.question?.id, isAge5, autoNarrateAge5]);
 
   // Close video modal on Escape
   useEffect(() => {
@@ -201,8 +253,10 @@ export function SessionPlayer({
     setIsSpeaking(true);
 
     const bodyText = isAge5 ? slide.textAge5 : slide.textAge8;
-    const factText = slide.funFact ? ` Fun fact! ${slide.funFact}` : '';
-    const fullText = `${slide.title}. ${bodyText}${factText}`;
+    const vocabText = slide.vocab
+      ? ` Word of the day: ${slide.vocab.term}. ${isAge5 ? slide.vocab.meaningAge5 : slide.vocab.meaningAge8}`
+      : '';
+    const fullText = `${slide.title}. ${bodyText}${vocabText}`;
 
     let advanced = false;
     const advanceNext = () => {
@@ -223,7 +277,7 @@ export function SessionPlayer({
     };
 
     // Safety timer in case iPad Safari drops speechSynthesis onend
-    const estimatedMs = Math.max(6000, Math.min(24000, fullText.split(/\s+/).length * 520 + 2500));
+    const estimatedMs = Math.max(6500, Math.min(26000, fullText.split(/\s+/).length * 520 + 2600));
     fallbackTimerRef.current = window.setTimeout(advanceNext, estimatedMs);
 
     speak(fullText, {
@@ -258,16 +312,20 @@ export function SessionPlayer({
 
   const handleAnswerCheck = (isCorrect: boolean) => {
     if (!activeQuestionObj) return;
+    const { cardId } = activeQuestionObj.question;
+    const isRetry = missedCardIds.has(cardId);
+
     setAnsweredCorrectly(isCorrect);
     setAttemptTotal((n) => n + 1);
     if (isCorrect) setCorrectTotal((n) => n + 1);
 
-    onRecordAnswer(activeQuestionObj.question.cardId, activeQuestionObj.segmentId, isCorrect);
+    onRecordAnswer(cardId, activeQuestionObj.segmentId, isCorrect, isRetry);
 
     if (isCorrect) {
       playCorrect(soundEnabled);
     } else {
       playTryAgain(soundEnabled);
+      setMissedCardIds((prev) => new Set(prev).add(cardId));
       if (stage === 'quiz') {
         const missed = activeQuestionObj.question;
         setQuizQueue((prev) => {
@@ -275,6 +333,36 @@ export function SessionPlayer({
           return occurrences < 2 ? [...prev, missed] : prev;
         });
       }
+    }
+  };
+
+  const handleMatchRightTap = (rightPairId: string) => {
+    if (!activeQuestionObj) return;
+    const q = activeQuestionObj.question;
+    if (!q.matchPairs || !selectedLeftId || answeredCorrectly !== null) return;
+    if (matchedPairIds.includes(rightPairId)) return;
+
+    if (selectedLeftId === rightPairId) {
+      playCorrect(soundEnabled);
+      const nextMatched = [...matchedPairIds, rightPairId];
+      setMatchedPairIds(nextMatched);
+      setSelectedLeftId(null);
+      setWrongMatchFlash(null);
+
+      if (nextMatched.length === q.matchPairs.length) {
+        // Completed all pairs! If they made a mistake midway, record as retry-level Box 1 reinforcement
+        const { cardId } = q;
+        const isRetry = missedCardIds.has(cardId) || hadMatchMistake;
+        setAnsweredCorrectly(true);
+        setAttemptTotal((n) => n + 1);
+        setCorrectTotal((n) => n + 1);
+        onRecordAnswer(cardId, activeQuestionObj.segmentId, true, isRetry);
+      }
+    } else {
+      playTryAgain(soundEnabled);
+      setHadMatchMistake(true);
+      setWrongMatchFlash(rightPairId);
+      window.setTimeout(() => setWrongMatchFlash(null), 550);
     }
   };
 
@@ -325,6 +413,14 @@ export function SessionPlayer({
   };
 
   const currentSlide = mission?.slides[slideIndex];
+  const currentCardBox: LeitnerBox = activeQuestionObj
+    ? (profile.reviews[activeQuestionObj.question.cardId]?.box ?? 1)
+    : 1;
+  const activeHint = activeQuestionObj
+    ? isAge5
+      ? activeQuestionObj.question.hintAge5
+      : activeQuestionObj.question.hintAge8
+    : undefined;
 
   return (
     <main className="player-card">
@@ -355,7 +451,7 @@ export function SessionPlayer({
                   stage === 'story' ? 'active' : stage === 'quiz' || stage === 'celebrate' ? 'done' : ''
                 }`}
               >
-                {warmupQueue.length > 0 ? '2.' : '1.'} Story & Mini-Movie
+                {warmupQueue.length > 0 ? '2.' : '1.'} Story & Labs
               </span>
               <span
                 className={`stage-pill ${
@@ -379,6 +475,10 @@ export function SessionPlayer({
             <div className="scene-frame">
               <SceneIllustration
                 id={currentSlide.illustrationId}
+                cameraFocus={currentSlide.cameraFocus}
+                hotspots={currentSlide.hotspots}
+                ageMode={profile.ageMode}
+                soundEnabled={soundEnabled}
                 animate
                 kenBurns={miniMoviePlaying || isSpeaking}
               />
@@ -392,11 +492,17 @@ export function SessionPlayer({
                   <span>{miniMoviePlaying ? 'Playing Mini-Movie...' : 'Reading Aloud...'}</span>
                 </div>
               )}
+              {currentSlide.hotspots && currentSlide.hotspots.length > 0 && !(miniMoviePlaying || isSpeaking) && (
+                <div className="hotspot-hint-pill">
+                  👆 Tap {currentSlide.hotspots.length} glowing pins on the picture!
+                </div>
+              )}
             </div>
 
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 12 }}>
               <span style={{ fontWeight: 800, color: 'var(--text-muted)' }}>
                 Scene {slideIndex + 1} of {mission.slides.length}
+                {mission.locationLabel ? ` • 📍 ${mission.locationLabel}` : ''}
               </span>
               <div style={{ display: 'flex', gap: 6 }}>
                 {mission.slides.map((s, idx) => (
@@ -419,19 +525,59 @@ export function SessionPlayer({
                 ))}
               </div>
             </div>
+
+            {currentSlide.widgetId && (
+              <InteractiveWidget
+                widgetId={currentSlide.widgetId}
+                ageMode={profile.ageMode}
+                childName={profile.name}
+                soundEnabled={soundEnabled}
+              />
+            )}
           </div>
 
           <div className="story-copy">
-            <div style={{ fontSize: '0.88rem', fontWeight: 800, color: 'var(--primary)', marginBottom: 4 }}>
-              DAY {mission.dayNumber} • {mission.title.toUpperCase()}
+            <div style={{ fontSize: '0.86rem', fontWeight: 800, color: 'var(--primary)', marginBottom: 4 }}>
+              DAY {mission.dayNumber} {mission.yearLabel ? `• 🕰️ ${mission.yearLabel}` : ''}
             </div>
             <h2>{currentSlide.title}</h2>
             <p className="story-text">
               {isAge5 ? currentSlide.textAge5 : currentSlide.textAge8}
             </p>
 
+            {currentSlide.vocab && (
+              <div className="vocab-box">
+                <div className="vocab-head">
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                    <BookOpen size={16} />
+                    <strong>Word of the Day: {currentSlide.vocab.term}</strong>
+                    {currentSlide.vocab.pronunciation && (
+                      <span className="vocab-pron">({currentSlide.vocab.pronunciation})</span>
+                    )}
+                  </span>
+                  <button
+                    type="button"
+                    className="mini-speak-btn"
+                    aria-label={`Pronounce ${currentSlide.vocab.term}`}
+                    onClick={() =>
+                      speak(
+                        `${currentSlide.vocab!.term}. ${
+                          isAge5 ? currentSlide.vocab!.meaningAge5 : currentSlide.vocab!.meaningAge8
+                        }`,
+                      )
+                    }
+                  >
+                    <Volume2 size={15} />
+                  </button>
+                </div>
+                <div style={{ fontSize: '0.94rem', lineHeight: 1.45 }}>
+                  {isAge5 ? currentSlide.vocab.meaningAge5 : currentSlide.vocab.meaningAge8}
+                </div>
+              </div>
+            )}
+
             {currentSlide.funFact && (
-              <div className="fun-fact-box">💡 Fun Fact: {currentSlide.funFact}</div>
+              <div className="fun-fact-box">💡 {currentSlide.funFact}</div>
             )}
 
             <div className="story-controls">
@@ -531,20 +677,37 @@ export function SessionPlayer({
                 : `⭐ Mastery Check ${quizIndex + 1} of ${quizQueue.length}`}
             </span>
 
-            <button
-              type="button"
-              className="kid-btn soft"
-              style={{ minHeight: 42, padding: '6px 14px', fontSize: '0.94rem' }}
-              onClick={() => {
-                const prompt = isAge5
-                  ? activeQuestionObj.question.promptAge5
-                  : activeQuestionObj.question.promptAge8;
-                speak(prompt);
-              }}
-            >
-              <Volume2 size={18} />
-              <span>Read Question</span>
-            </button>
+            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+              {activeHint && answeredCorrectly === null && (
+                <button
+                  type="button"
+                  className="kid-btn soft"
+                  style={{ minHeight: 42, padding: '6px 13px', fontSize: '0.92rem' }}
+                  onClick={() => {
+                    playTap(soundEnabled);
+                    setShowHint((v) => !v);
+                  }}
+                >
+                  <HelpCircle size={17} />
+                  <span>{showHint ? 'Hide Clue' : 'Need a Clue?'}</span>
+                </button>
+              )}
+
+              <button
+                type="button"
+                className="kid-btn soft"
+                style={{ minHeight: 42, padding: '6px 14px', fontSize: '0.94rem' }}
+                onClick={() => {
+                  const prompt = isAge5
+                    ? activeQuestionObj.question.promptAge5
+                    : activeQuestionObj.question.promptAge8;
+                  speak(prompt);
+                }}
+              >
+                <Volume2 size={18} />
+                <span>Read Question</span>
+              </button>
+            </div>
           </div>
 
           <h2 className="quiz-prompt">
@@ -553,22 +716,28 @@ export function SessionPlayer({
               : activeQuestionObj.question.promptAge8}
           </h2>
 
-          {/* Multiple Choice */}
-          {activeQuestionObj.question.type === 'multiple-choice' &&
-            activeQuestionObj.question.options && (
-              <div className="options-stack">
-                {activeQuestionObj.question.options.map((opt) => {
-                  const isPicked = selectedOptionId === opt.id;
-                  const isCorrectOpt = opt.id === activeQuestionObj.question.correctOptionId;
-                  let cls = 'option-btn';
-                  if (answeredCorrectly !== null) {
-                    if (isCorrectOpt) cls += ' correct';
-                    else if (isPicked) cls += ' wrong';
-                  }
+          {showHint && activeHint && answeredCorrectly === null && (
+            <div className="fun-fact-box" style={{ marginBottom: 14 }}>
+              🕵️ Clue: {activeHint}
+            </div>
+          )}
 
-                  return (
+          {/* Shuffled Multiple Choice (with per-option speaker button for Age 5!) */}
+          {activeQuestionObj.question.type === 'multiple-choice' && shuffledOptions.length > 0 && (
+            <div className="options-stack">
+              {shuffledOptions.map((opt) => {
+                const isPicked = selectedOptionId === opt.id;
+                const isCorrectOpt = opt.id === activeQuestionObj.question.correctOptionId;
+                let cls = 'option-btn';
+                if (answeredCorrectly !== null) {
+                  if (isCorrectOpt) cls += ' correct';
+                  else if (isPicked) cls += ' wrong';
+                }
+                const labelText = isAge5 ? opt.labelAge5 : opt.labelAge8;
+
+                return (
+                  <div key={opt.id} style={{ display: 'flex', gap: 8, alignItems: 'stretch' }}>
                     <button
-                      key={opt.id}
                       type="button"
                       className={cls}
                       disabled={answeredCorrectly !== null}
@@ -578,12 +747,23 @@ export function SessionPlayer({
                       }}
                     >
                       <span className="option-emoji">{opt.emoji}</span>
-                      <span>{isAge5 ? opt.labelAge5 : opt.labelAge8}</span>
+                      <span>{labelText}</span>
                     </button>
-                  );
-                })}
-              </div>
-            )}
+                    {isAge5 && (
+                      <button
+                        type="button"
+                        className="option-speak-btn"
+                        aria-label={`Read choice: ${labelText}`}
+                        onClick={() => speak(labelText)}
+                      >
+                        <Volume2 size={20} />
+                      </button>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          )}
 
           {/* True / False ("Fact or Fib") */}
           {activeQuestionObj.question.type === 'true-false' && (
@@ -680,25 +860,101 @@ export function SessionPlayer({
             </div>
           )}
 
-          {/* Feedback & Continue */}
+          {/* Match Pairs Mini-Game */}
+          {activeQuestionObj.question.type === 'match' && activeQuestionObj.question.matchPairs && (
+            <div>
+              <p style={{ margin: '0 0 12px', fontSize: '0.94rem', fontWeight: 800, color: 'var(--text-muted)' }}>
+                👆 Tap a card on the left, then tap its matching partner on the right!
+              </p>
+              <div className="match-grid">
+                <div className="match-col">
+                  {activeQuestionObj.question.matchPairs.map((pair) => {
+                    const isMatched = matchedPairIds.includes(pair.id);
+                    const isSelected = selectedLeftId === pair.id;
+                    return (
+                      <button
+                        key={pair.id}
+                        type="button"
+                        disabled={isMatched}
+                        className={`match-card ${isMatched ? 'matched' : isSelected ? 'selected' : ''}`}
+                        onClick={() => {
+                          playTap(soundEnabled);
+                          setSelectedLeftId(pair.id);
+                        }}
+                      >
+                        <span style={{ fontSize: '1.45rem' }}>{pair.leftEmoji}</span>
+                        <span>{isAge5 ? pair.leftAge5 : pair.leftAge8}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <div className="match-col">
+                  {shuffledRightIds.map((id) => {
+                    const pair = activeQuestionObj.question.matchPairs!.find((p) => p.id === id);
+                    if (!pair) return null;
+                    const isMatched = matchedPairIds.includes(pair.id);
+                    const isWrong = wrongMatchFlash === pair.id;
+                    return (
+                      <button
+                        key={pair.id}
+                        type="button"
+                        disabled={isMatched || !selectedLeftId}
+                        className={`match-card ${isMatched ? 'matched' : ''} ${isWrong ? 'wrong' : ''}`}
+                        onClick={() => handleMatchRightTap(pair.id)}
+                      >
+                        <span>{isAge5 ? pair.rightAge5 : pair.rightAge8}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Feedback & Leitner Mastery Box Meter */}
           {answeredCorrectly !== null && (
             <div className={`feedback-banner ${answeredCorrectly ? 'ok' : 'retry'}`} aria-live="polite">
-              <div style={{ fontSize: '1.15rem', marginBottom: 4 }}>
-                {answeredCorrectly
-                  ? '🌟 Awesome Memory! Card leveled up!'
-                  : '💛 Good try! We will practice this one again shortly.'}
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8, marginBottom: 6 }}>
+                <div style={{ fontSize: '1.15rem' }}>
+                  {answeredCorrectly
+                    ? '🌟 Awesome Memory!'
+                    : '💛 Good try! We will practice this one again shortly.'}
+                </div>
+                <div className="leitner-pill" title="5-Box Spaced Repetition Level">
+                  <span>
+                    {'★'.repeat(currentCardBox)}
+                    {'☆'.repeat(5 - currentCardBox)}
+                  </span>
+                  <span>Box {currentCardBox}: {BOX_LABELS[currentCardBox]}</span>
+                </div>
               </div>
+
               <div>
                 {isAge5
                   ? activeQuestionObj.question.explanationAge5
                   : activeQuestionObj.question.explanationAge8}
               </div>
 
-              <div style={{ marginTop: 14 }}>
+              <div style={{ marginTop: 14, display: 'flex', gap: 10, flexWrap: 'wrap' }}>
                 <button type="button" className="kid-btn green" onClick={handleNextQuestion}>
                   <span>Continue</span>
                   <ArrowRight size={20} />
                 </button>
+                {isAge5 && (
+                  <button
+                    type="button"
+                    className="kid-btn soft"
+                    onClick={() =>
+                      speak(
+                        activeQuestionObj.question.explanationAge5,
+                      )
+                    }
+                  >
+                    <Volume2 size={18} />
+                    <span>Hear Why</span>
+                  </button>
+                )}
               </div>
             </div>
           )}

@@ -36,7 +36,10 @@ export function SegmentView({
         <div className="segment-hero-overlay">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 18, flexWrap: 'wrap' }}>
             <div style={{ maxWidth: 620 }}>
-              <span className="world-era">{segment.era}</span>
+              <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                <span className="world-era">🕰️ {segment.era} ({segment.yearsAgoLabel})</span>
+                <span className="world-era">📍 {segment.regionLabel}</span>
+              </div>
               <h1 style={{ fontSize: '2.1rem', marginTop: 8, marginBottom: 8 }}>
                 {segment.emoji} {segment.title}
               </h1>
@@ -96,13 +99,14 @@ export function SegmentView({
                 </div>
                 <div>
                   <div style={{ fontSize: '0.8rem', fontWeight: 800, color: isDone ? '#15803d' : 'var(--primary)' }}>
-                    DAY {mission.dayNumber} • ~{mission.estimatedMinutes} MIN • {mission.questions.length} MASTERY CARDS
+                    DAY {mission.dayNumber} • ~{mission.estimatedMinutes} MIN • {mission.slides.length} SCENES • {mission.questions.length} CARDS
                   </div>
                   <h3 style={{ fontSize: '1.24rem', margin: '2px 0' }}>
                     {mission.badgeEmoji} {mission.title}
                   </h3>
-                  <div style={{ color: 'var(--text-muted)', fontWeight: 700, fontSize: '0.94rem' }}>
+                  <div style={{ color: 'var(--text-muted)', fontWeight: 700, fontSize: '0.93rem' }}>
                     {mission.subtitle}
+                    {mission.locationLabel ? ` • 📍 ${mission.locationLabel}` : ''}
                   </div>
                 </div>
               </div>

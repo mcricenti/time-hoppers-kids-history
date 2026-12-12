@@ -3,9 +3,8 @@ import { addDays, getLocalDateString } from './srs';
 
 const STORAGE_KEY = 'time_hoppers_state_v1';
 
-export function createDefaultState(): AppState {
-  const today = getLocalDateString();
-  const profiles: ChildProfile[] = [
+export function createDefaultProfiles(today: string = getLocalDateString()): ChildProfile[] {
+  return [
     {
       id: 'kid-8',
       name: 'Explorer (Age 8)',
@@ -33,10 +32,13 @@ export function createDefaultState(): AppState {
       reviews: {},
     },
   ];
+}
 
+export function createDefaultState(): AppState {
+  const today = getLocalDateString();
   return {
     activeProfileId: 'kid-8',
-    profiles,
+    profiles: createDefaultProfiles(today),
     settings: {
       soundEnabled: true,
       autoNarrateAge5: true,
@@ -45,21 +47,52 @@ export function createDefaultState(): AppState {
   };
 }
 
-function normalizeProfileDates(profile: ChildProfile, today: string): ChildProfile {
-  if (profile.todayDate === today) {
-    return profile;
-  }
-
-  // New calendar day: reset daily minutes counter; check if streak broke
-  const yesterday = addDays(today, -1);
-  const streakContinues =
-    profile.lastActiveDate === today || profile.lastActiveDate === yesterday;
-
+/** Resets a single child's learning progress while keeping their customized name, avatar, and age mode. */
+export function resetSingleProfileProgress(
+  profile: ChildProfile,
+  today: string = getLocalDateString(),
+): ChildProfile {
   return {
     ...profile,
+    streakDays: 0,
+    lastActiveDate: null,
     minutesToday: 0,
     todayDate: today,
-    streakDays: streakContinues ? profile.streakDays : 0,
+    completedMissionIds: [],
+    earnedBadges: [],
+    reviews: {},
+  };
+}
+
+function sanitizeAndNormalizeProfile(raw: Partial<ChildProfile>, fallback: ChildProfile, today: string): ChildProfile {
+  const safe: ChildProfile = {
+    id: typeof raw.id === 'string' && raw.id ? raw.id : fallback.id,
+    name: typeof raw.name === 'string' && raw.name.trim() ? raw.name : fallback.name,
+    avatar: typeof raw.avatar === 'string' && raw.avatar ? raw.avatar : fallback.avatar,
+    ageMode: raw.ageMode === 'age5' || raw.ageMode === 'age8' ? raw.ageMode : fallback.ageMode,
+    streakDays: typeof raw.streakDays === 'number' && raw.streakDays >= 0 ? raw.streakDays : 0,
+    lastActiveDate: typeof raw.lastActiveDate === 'string' ? raw.lastActiveDate : null,
+    minutesToday: typeof raw.minutesToday === 'number' && raw.minutesToday >= 0 ? raw.minutesToday : 0,
+    todayDate: typeof raw.todayDate === 'string' ? raw.todayDate : today,
+    completedMissionIds: Array.isArray(raw.completedMissionIds) ? raw.completedMissionIds : [],
+    earnedBadges: Array.isArray(raw.earnedBadges) ? raw.earnedBadges : [],
+    reviews: raw.reviews && typeof raw.reviews === 'object' ? raw.reviews : {},
+  };
+
+  if (safe.todayDate === today) {
+    return safe;
+  }
+
+  // New calendar day: reset daily minutes counter; check if streak continues
+  const yesterday = addDays(today, -1);
+  const streakContinues =
+    safe.lastActiveDate === today || safe.lastActiveDate === yesterday;
+
+  return {
+    ...safe,
+    minutesToday: 0,
+    todayDate: today,
+    streakDays: streakContinues ? safe.streakDays : 0,
   };
 }
 
@@ -74,7 +107,9 @@ export function loadAppState(): AppState {
     }
 
     const defaults = createDefaultState();
-    const profiles = parsed.profiles.map((p) => normalizeProfileDates(p, today));
+    const profiles = parsed.profiles.map((p, idx) =>
+      sanitizeAndNormalizeProfile(p, defaults.profiles[idx] ?? defaults.profiles[0], today),
+    );
     const activeValid = profiles.some((p) => p.id === parsed.activeProfileId);
 
     return {

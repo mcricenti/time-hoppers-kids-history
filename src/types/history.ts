@@ -1,6 +1,6 @@
 export type AgeMode = 'age5' | 'age8';
 
-export type QuestionType = 'multiple-choice' | 'true-false' | 'order';
+export type QuestionType = 'multiple-choice' | 'true-false' | 'order' | 'match';
 
 export type IllustrationId =
   | 'titanic-shipyard'
@@ -14,10 +14,53 @@ export type IllustrationId =
   | 'egypt-mummies'
   | 'egypt-hieroglyphs';
 
+/** Distinct camera crop/framing so consecutive slides on a scene feel visually fresh. */
+export type CameraFocus = 'wide' | 'left' | 'right' | 'center-zoom' | 'top' | 'bottom';
+
+/** Interactive educational widgets & cutaway diagrams attached to specific story slides. */
+export type InteractiveWidgetId =
+  | 'titanic-size-compare'
+  | 'titanic-funnels-cutaway'
+  | 'titanic-voyage-map'
+  | 'titanic-decks-cutaway'
+  | 'titanic-morse-sos'
+  | 'titanic-iceberg-depth'
+  | 'titanic-compartments'
+  | 'titanic-lifeboats-math'
+  | 'titanic-ocean-zones'
+  | 'egypt-nile-seasons'
+  | 'egypt-double-crown'
+  | 'egypt-pyramid-scale'
+  | 'egypt-wet-sand-lab'
+  | 'egypt-canopic-cats'
+  | 'egypt-cartouche-maker';
+
+export interface SceneHotspot {
+  id: string;
+  /** Percentage coordinates (0–100) over the 16:9 illustration frame */
+  x: number;
+  y: number;
+  emoji: string;
+  label: string;
+  detailAge8: string;
+  detailAge5: string;
+}
+
+export interface VocabSpotlight {
+  term: string;
+  pronunciation?: string;
+  meaningAge8: string;
+  meaningAge5: string;
+}
+
 export interface StorySlide {
   id: string;
   title: string;
   illustrationId: IllustrationId;
+  cameraFocus?: CameraFocus;
+  hotspots?: SceneHotspot[];
+  widgetId?: InteractiveWidgetId;
+  vocab?: VocabSpotlight;
   textAge8: string;
   textAge5: string;
   funFact?: string;
@@ -37,17 +80,30 @@ export interface OrderItem {
   emoji: string;
 }
 
+export interface MatchPair {
+  id: string;
+  leftEmoji: string;
+  leftAge8: string;
+  leftAge5: string;
+  rightAge8: string;
+  rightAge5: string;
+}
+
 export interface QuizQuestion {
   id: string;
   cardId: string;
   type: QuestionType;
   promptAge8: string;
   promptAge5: string;
+  hintAge8?: string;
+  hintAge5?: string;
   options?: QuizOption[];
   correctOptionId?: string;
   correctBool?: boolean;
   /** Items listed in their TRUE chronological order (earliest -> latest). */
   orderItems?: OrderItem[];
+  /** 3 pairs to match left clue -> right meaning. */
+  matchPairs?: MatchPair[];
   explanationAge8: string;
   explanationAge5: string;
 }
@@ -60,6 +116,8 @@ export interface Mission {
   estimatedMinutes: number;
   badgeEmoji: string;
   badgeName: string;
+  locationLabel?: string;
+  yearLabel?: string;
   videoUrl?: string;
   slides: StorySlide[];
   questions: QuizQuestion[];
@@ -69,6 +127,8 @@ export interface HistorySegment {
   id: string;
   title: string;
   era: string;
+  yearsAgoLabel: string;
+  regionLabel: string;
   subtitle: string;
   emoji: string;
   themeColor: string;

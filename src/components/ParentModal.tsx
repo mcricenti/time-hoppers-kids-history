@@ -8,7 +8,9 @@ interface ParentModalProps {
   segments: HistorySegment[];
   onClose: () => void;
   onUpdateProfile: (profileId: string, patch: { name?: string; avatar?: string; ageMode?: AgeMode }) => void;
+  onToggleAutoNarrateAge5: () => void;
   onSetVideoUrl: (missionId: string, url: string) => void;
+  onResetProfile: (profileId: string) => void;
   onResetAll: () => void;
 }
 
@@ -19,13 +21,16 @@ export function ParentModal({
   segments,
   onClose,
   onUpdateProfile,
+  onToggleAutoNarrateAge5,
   onSetVideoUrl,
+  onResetProfile,
   onResetAll,
 }: ParentModalProps) {
   const [unlocked, setUnlocked] = useState(false);
   const [answer, setAnswer] = useState('');
   const [gateError, setGateError] = useState(false);
-  const [confirmReset, setConfirmReset] = useState(false);
+  const [confirmResetAll, setConfirmResetAll] = useState(false);
+  const [confirmResetId, setConfirmResetId] = useState<string | null>(null);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -82,6 +87,24 @@ export function ParentModal({
           </form>
         ) : (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 22 }}>
+            {/* Narration Preference */}
+            <section style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, background: '#f8fafc', padding: '12px 14px', borderRadius: 16, border: '2px solid #e2e8f0' }}>
+              <div>
+                <div style={{ fontWeight: 800 }}>🔊 Auto Read-Aloud in Age 5 Mode</div>
+                <div style={{ fontSize: '0.84rem', color: 'var(--text-muted)' }}>
+                  Automatically reads story slides and quiz questions aloud for young readers.
+                </div>
+              </div>
+              <button
+                type="button"
+                className={`kid-btn ${state.settings.autoNarrateAge5 ? 'green' : 'soft'}`}
+                style={{ minHeight: 42, padding: '8px 16px', fontSize: '0.92rem' }}
+                onClick={onToggleAutoNarrateAge5}
+              >
+                {state.settings.autoNarrateAge5 ? 'ON' : 'OFF'}
+              </button>
+            </section>
+
             {/* Kid Profiles & Mastery Summary */}
             <section>
               <h3 style={{ marginBottom: 10 }}>👧🧒 Kid Profiles & Spaced-Repetition Mastery</h3>
@@ -136,7 +159,7 @@ export function ParentModal({
                       ))}
                     </div>
 
-                    <div style={{ fontSize: '0.88rem', color: 'var(--text-muted)', fontWeight: 700 }}>
+                    <div style={{ fontSize: '0.88rem', color: 'var(--text-muted)', fontWeight: 700, marginBottom: 10 }}>
                       {segments.map((seg) => {
                         const m = getSegmentMastery(seg, p.reviews);
                         return (
@@ -146,6 +169,43 @@ export function ParentModal({
                         );
                       })}
                     </div>
+
+                    {confirmResetId !== p.id ? (
+                      <button
+                        type="button"
+                        className="kid-btn soft"
+                        style={{ minHeight: 36, padding: '6px 12px', fontSize: '0.84rem', color: '#b45309' }}
+                        onClick={() => setConfirmResetId(p.id)}
+                      >
+                        <RotateCcw size={14} />
+                        <span>Reset Only {p.name.split(' ')[0]}’s Progress</span>
+                      </button>
+                    ) : (
+                      <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
+                        <span style={{ fontSize: '0.84rem', fontWeight: 800, color: '#dc2626' }}>
+                          Clear {p.name.split(' ')[0]}’s badges & cards?
+                        </span>
+                        <button
+                          type="button"
+                          className="kid-btn"
+                          style={{ minHeight: 36, padding: '6px 12px', fontSize: '0.84rem', background: '#dc2626', boxShadow: '0 3px 0 #991b1b' }}
+                          onClick={() => {
+                            onResetProfile(p.id);
+                            setConfirmResetId(null);
+                          }}
+                        >
+                          Confirm
+                        </button>
+                        <button
+                          type="button"
+                          className="kid-btn soft"
+                          style={{ minHeight: 36, padding: '6px 12px', fontSize: '0.84rem' }}
+                          onClick={() => setConfirmResetId(null)}
+                        >
+                          Cancel
+                        </button>
+                      </div>
+                    )}
                   </div>
                 ))}
               </div>
@@ -177,34 +237,34 @@ export function ParentModal({
               </div>
             </section>
 
-            {/* Reset Progress */}
+            {/* Reset All Progress */}
             <section style={{ borderTop: '2px solid #e2e8f0', paddingTop: 14 }}>
-              {!confirmReset ? (
+              {!confirmResetAll ? (
                 <button
                   type="button"
                   className="kid-btn soft"
                   style={{ color: '#dc2626', borderColor: '#fecaca' }}
-                  onClick={() => setConfirmReset(true)}
+                  onClick={() => setConfirmResetAll(true)}
                 >
                   <RotateCcw size={18} />
-                  <span>Reset All Kid Progress</span>
+                  <span>Factory Reset Entire App</span>
                 </button>
               ) : (
                 <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
-                  <span style={{ fontWeight: 800, color: '#dc2626' }}>Erase all streaks, badges & review cards?</span>
+                  <span style={{ fontWeight: 800, color: '#dc2626' }}>Erase all profiles, streaks, badges & settings?</span>
                   <button
                     type="button"
                     className="kid-btn"
                     style={{ background: '#dc2626', boxShadow: '0 4px 0 #991b1b' }}
                     onClick={() => {
                       onResetAll();
-                      setConfirmReset(false);
+                      setConfirmResetAll(false);
                       onClose();
                     }}
                   >
-                    Yes, Reset
+                    Yes, Reset All
                   </button>
-                  <button type="button" className="kid-btn soft" onClick={() => setConfirmReset(false)}>
+                  <button type="button" className="kid-btn soft" onClick={() => setConfirmResetAll(false)}>
                     Cancel
                   </button>
                 </div>

@@ -14,18 +14,15 @@ Build a tablet-first (iPad) daily history learning web app called "Time Hoppers"
 Core Learning Design:
 - Daily 8–10 minute sessions ("missions") organized inside discrete history segments (e.g., RMS Titanic, Ancient Egypt).
 - Dual-age profile switcher in the top bar:
-  - Age 8 Mode: rich vocabulary, fun historical details, and timeline challenges.
-  - Age 5 Mode: shorter playful sentences, big visual cues, and automatic Web Speech API read-aloud narration.
+  - Age 8 Mode: rich historical detail, Word of the Day vocabulary, smart distractors, and timeline/matching challenges.
+  - Age 5 Mode: shorter playful sentences, per-option read-aloud buttons, and automatic Web Speech API narration.
 - Leitner Spaced Repetition System (SRS) with 5 boxes (1, 3, 7, 14, and 30 days) persisted in localStorage per child profile:
-  - Due review cards automatically appear as a quick Warm-Up before today's mission.
-  - Missed quiz cards re-queue at the end of the session so the child reaches mastery before earning their badge.
+  - Due review cards automatically appear in urgency order as a quick Warm-Up before today's mission.
+  - Missed quiz cards re-queue at the end of the session for remediation while remaining scheduled in Box 1 (tomorrow).
   - Segment mastery meter tracks Box 4–5 cards as Mastered.
-- Engaging Visuals & Mini-Movie Mode:
-  - Custom animated SVG illustrations for every story slide.
-  - "Play Mini-Movie" mode that automatically narrates slides in sequence with captions and animations.
-  - Optional Parent Corner (gated behind a quick math check) to customize kid names/avatars, inspect mastery stats, and attach curated YouTube video URLs per mission.
-- Modular Segment Registry (`src/data/segments/index.ts`) so new history topics can be added as single files without touching UI code.
-- PWA manifest and Apple iPad Home Screen meta tags for full-screen app usage on iPad.
+- Engaging Visuals, Hotspots & Interactive Labs:
+  - Storybook 16:9 artwork with multi-angle camera framing (`wide`, `left`, `right`, `center-zoom`, `top`, `bottom`), tappable scene hotspots, hands-on interactive widgets (Morse Code tapper, Royal Cartouche hieroglyph maker, size/depth comparators), and "Play Mini-Movie" auto-narration.
+  - Parent Corner (gated behind a quick math check) to customize kid names/avatars, toggle Age-5 auto-narration, reset a single child's progress, and attach curated YouTube video URLs per mission.
 ```
 
 ---
@@ -38,20 +35,12 @@ Replace `[INSERT TOPIC HERE]` (e.g. `Apollo 11 Moon Landing` or `Medieval Knight
 Create a new 5-day history segment file for the "Time Hoppers" kids history app on the topic: [INSERT TOPIC HERE].
 
 Requirements:
-1. Export a single TypeScript object matching the `HistorySegment` interface below.
-2. Include 5 daily missions (Day 1 to Day 5), each designed to take 8–10 minutes total.
+1. Export a single TypeScript object matching `HistorySegment` in `src/types/history.ts` (including `era`, `yearsAgoLabel`, and `regionLabel`).
+2. Include 5 daily missions (Day 1 to Day 5), each taking 8–10 minutes total, with `locationLabel` and `yearLabel`.
 3. Every mission must have:
-   - 3 engaging, historically accurate story slides with both `textAge8` (2–3 vivid sentences for an 8-year-old) and `textAge5` (1–2 playful, easy sentences for a 5-year-old), plus optional `funFact`.
-   - 3 spaced-repetition quiz questions (`multiple-choice`, `true-false` phrased as "Fact or Fib", and at least one `order` chronological puzzle on Day 5).
-   - Unique `cardId` strings for every question so Leitner spaced repetition tracks each concept independently.
-   - Encouraging, kid-friendly explanations for both Age 8 and Age 5.
+   - 4 story slides using varied `cameraFocus` (`'wide' | 'left' | 'right' | 'center-zoom' | 'top' | 'bottom'`), interactive `hotspots` on Slide 1, a `vocab` Word of the Day spotlight, and both `textAge8` and `textAge5`.
+   - 4 spaced-repetition quiz questions mixing `multiple-choice`, `true-false` ("Fact or Fib"), `match` (3 pairs), and an `order` chronological puzzle on Day 5.
+   - Globally unique `cardId` strings for every question (verified by `src/data/segments/segments.test.ts`), and `promptAge8` / `promptAge5` must always share the exact same `correctOptionId` or `correctBool`.
 4. Keep tone joyful, respectful, and exciting — never graphic or scary for a 5-year-old.
-5. For `illustrationId`, either pick from existing scenes or add a matching SVG case in `src/components/SceneIllustration.tsx`.
-6. Register the new segment in `src/data/segments/index.ts`.
-
-TypeScript Schema:
-- HistorySegment: { id, title, era, subtitle, emoji, themeColor, accentColor, gradient, heroIllustrationId, descriptionAge8, descriptionAge5, missions }
-- Mission: { id, dayNumber, title, subtitle, estimatedMinutes, badgeEmoji, badgeName, videoUrl?, slides, questions }
-- StorySlide: { id, title, illustrationId, textAge8, textAge5, funFact? }
-- QuizQuestion: { id, cardId, type: 'multiple-choice' | 'true-false' | 'order', promptAge8, promptAge5, options?, correctOptionId?, correctBool?, orderItems?, explanationAge8, explanationAge5 }
+5. Add 16:9 storybook illustrations under `public/scenes/<id>.jpg`, register `IllustrationId` in `src/types/history.ts` and `src/components/SceneIllustration.tsx`, and append the segment to `SEGMENTS` in `src/data/segments/index.ts`.
 ```

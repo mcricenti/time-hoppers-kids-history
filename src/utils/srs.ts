@@ -9,6 +9,14 @@ export const BOX_INTERVAL_DAYS: Record<LeitnerBox, number> = {
   5: 30,
 };
 
+export const BOX_LABELS: Record<LeitnerBox, string> = {
+  1: 'Seedling (Review tomorrow)',
+  2: 'Sprout (Review in 3 days)',
+  3: 'Explorer (Review in 7 days)',
+  4: 'Historian (Review in 14 days)',
+  5: 'Time Master (Mastered! 30 days)',
+};
+
 /** Returns local YYYY-MM-DD date string. */
 export function getLocalDateString(date: Date = new Date()): string {
   const y = date.getFullYear();
@@ -27,7 +35,8 @@ export function addDays(dateStr: string, days: number): string {
 
 /**
  * Updates a child's Leitner review record after answering a card.
- * - Correct: advances box up to 5 (Mastered), schedules next review by box interval.
+ * - First-try Correct (`isRetry = false`): advances box up to 5 (Mastered), schedules next review by box interval.
+ * - Remediated Retry Correct (`isRetry = true`): keeps card in Box 1 (due tomorrow) so missed facts get reinforced tomorrow!
  * - Incorrect: resets to box 1, schedules review for tomorrow (+1 day).
  */
 export function recordCardAnswer(
@@ -37,13 +46,20 @@ export function recordCardAnswer(
   isCorrect: boolean,
   todayStr: string = getLocalDateString(),
   nowIso: string = new Date().toISOString(),
+  isRetry = false,
 ): Record<string, CardReviewState> {
   const existing = reviews[cardId];
   const currentBox: LeitnerBox = existing?.box ?? 1;
 
-  const nextBox: LeitnerBox = isCorrect
-    ? ((existing ? Math.min(5, currentBox + 1) : 2) as LeitnerBox)
-    : 1;
+  let nextBox: LeitnerBox;
+  if (!isCorrect) {
+    nextBox = 1;
+  } else if (isRetry) {
+    // Intra-session remediation: celebrate finishing strong, but review again tomorrow
+    nextBox = 1;
+  } else {
+    nextBox = (existing ? Math.min(5, currentBox + 1) : 2) as LeitnerBox;
+  }
 
   const intervalDays = BOX_INTERVAL_DAYS[nextBox];
   const nextReviewDate = addDays(todayStr, intervalDays);
@@ -64,7 +80,7 @@ export function recordCardAnswer(
   };
 }
 
-/** Returns card IDs due for spaced-repetition review today (nextReviewDate <= todayStr). */
+/** Returns card IDs due for spaced-repetition review today (nextReviewDate <= todayStr), most urgent first. */
 export function getDueCardIds(
   reviews: Record<string, CardReviewState>,
   segmentId?: string,
@@ -158,24 +174,37 @@ export function getSegmentMastery(
   };
 }
 
-/** Looks up quiz questions matching a list of due card IDs across segments. */
+/**
+ * Looks up quiz questions matching an ordered list of card IDs across segments,
+ * preserving the exact urgency order of `cardIds`.
+ */
 export function findQuestionsForCardIds(
   segments: HistorySegment[],
   cardIds: string[],
 ): Array<{ segment: HistorySegment; question: QuizQuestion }> {
-  const targetSet = new Set(cardIds);
-  const seen = new Set<string>();
-  const results: Array<{ segment: HistorySegment; question: QuizQuestion }> = [];
+  const index = new Map<string, { segment: HistorySegment; question: QuizQuestion }>();
 
   for (const segment of segments) {
     for (const mission of segment.missions) {
       for (const question of mission.questions) {
-        if (targetSet.has(question.cardId) && !seen.has(question.cardId)) {
-          seen.add(question.cardId);
-          results.push({ segment, question });
+        if (!index.has(question.cardId)) {
+          index.set(question.cardId, { segment, question });
         }
       }
     }
   }
+
+  const seen = new Set<string>();
+  const results: Array<{ segment: HistorySegment; question: QuizQuestion }> = [];
+
+  for (const cardId of cardIds) {
+    if (seen.has(cardId)) continue;
+    const match = index.get(cardId);
+    if (match) {
+      seen.add(cardId);
+      results.push(match);
+    }
+  }
+
   return results;
 }

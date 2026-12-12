@@ -2,7 +2,9 @@ let audioCtx: AudioContext | null = null;
 
 function getAudioContext(): AudioContext | null {
   if (typeof window === 'undefined') return null;
-  const Ctx = window.AudioContext || (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+  const Ctx =
+    window.AudioContext ||
+    (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
   if (!Ctx) return null;
   if (!audioCtx) {
     audioCtx = new Ctx();
@@ -31,11 +33,20 @@ function playTone(
   osc.frequency.setValueAtTime(freq, now);
 
   gain.gain.setValueAtTime(0.001, now);
-  gain.gain.exponentialRampToValueAtTime(gainPeak, now + 0.02);
+  gain.gain.exponentialRampToValueAtTime(gainPeak, now + 0.015);
   gain.gain.exponentialRampToValueAtTime(0.001, now + durationSec);
 
   osc.connect(gain);
   gain.connect(ctx.destination);
+
+  osc.onended = () => {
+    try {
+      osc.disconnect();
+      gain.disconnect();
+    } catch {
+      // Ignore already disconnected nodes
+    }
+  };
 
   osc.start(now);
   osc.stop(now + durationSec + 0.02);
@@ -43,7 +54,13 @@ function playTone(
 
 export function playTap(enabled: boolean): void {
   if (!enabled) return;
-  playTone(520, 0.07, 0, 'triangle', 0.08);
+  playTone(540, 0.065, 0, 'triangle', 0.08);
+}
+
+/** Synthesizes an authentic 680Hz Marconi telegraph radio beep for the Morse Code SOS Lab! */
+export function playMorseBeep(enabled: boolean, isDash: boolean): void {
+  if (!enabled) return;
+  playTone(680, isDash ? 0.26 : 0.09, 0, 'sine', 0.15);
 }
 
 export function playCorrect(enabled: boolean): void {

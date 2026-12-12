@@ -152,7 +152,10 @@ export function HomeView({
               <div className="world-art-header">
                 <SceneIllustration id={seg.heroIllustrationId} />
                 <div className="world-art-scrim">
-                  <span className="world-era">{seg.era}</span>
+                  <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                    <span className="world-era">🕰️ {seg.era} • {seg.yearsAgoLabel}</span>
+                    <span className="world-era">📍 {seg.regionLabel}</span>
+                  </div>
                   <div className="world-title-row">
                     <div>
                       <h3>{seg.title}</h3>

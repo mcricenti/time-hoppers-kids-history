@@ -6,6 +6,7 @@ import {
   applySessionCompletionToProfile,
   createDefaultState,
   loadAppState,
+  resetSingleProfileProgress,
   saveAppState,
 } from './utils/storage';
 import { findQuestionsForCardIds, getDueCardIds, recordCardAnswer } from './utils/srs';
@@ -37,12 +38,28 @@ export function App() {
     setRoute({ type: 'home' });
   };
 
-  const handleRecordAnswer = (cardId: string, segmentId: string, isCorrect: boolean) => {
+  const handleRecordAnswer = (
+    cardId: string,
+    segmentId: string,
+    isCorrect: boolean,
+    isRetry = false,
+  ) => {
     setState((prev) => ({
       ...prev,
       profiles: prev.profiles.map((p) =>
         p.id === prev.activeProfileId
-          ? { ...p, reviews: recordCardAnswer(p.reviews, cardId, segmentId, isCorrect) }
+          ? {
+              ...p,
+              reviews: recordCardAnswer(
+                p.reviews,
+                cardId,
+                segmentId,
+                isCorrect,
+                undefined,
+                undefined,
+                isRetry,
+              ),
+            }
           : p,
       ),
     }));
@@ -179,7 +196,21 @@ export function App() {
           segments={SEGMENTS}
           onClose={() => setShowParent(false)}
           onUpdateProfile={handleUpdateProfile}
+          onToggleAutoNarrateAge5={() =>
+            setState((prev) => ({
+              ...prev,
+              settings: { ...prev.settings, autoNarrateAge5: !prev.settings.autoNarrateAge5 },
+            }))
+          }
           onSetVideoUrl={handleSetVideoUrl}
+          onResetProfile={(profileId) =>
+            setState((prev) => ({
+              ...prev,
+              profiles: prev.profiles.map((p) =>
+                p.id === profileId ? resetSingleProfileProgress(p) : p,
+              ),
+            }))
+          }
           onResetAll={() => {
             setState(createDefaultState());
             setRoute({ type: 'home' });
