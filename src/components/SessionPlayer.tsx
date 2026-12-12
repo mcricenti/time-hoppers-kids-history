@@ -17,8 +17,10 @@ import type {
   QuizQuestion,
 } from '../types/history';
 import { SceneIllustration } from './SceneIllustration';
+import { ConfettiBurst } from './ConfettiBurst';
 import { speak, stopSpeaking } from '../utils/speech';
 import { playCorrect, playFanfare, playTap, playTryAgain } from '../utils/sound';
+import { getYouTubeEmbedUrl } from '../utils/video';
 
 type SessionStage = 'warmup' | 'story' | 'quiz' | 'celebrate';
 
@@ -26,7 +28,7 @@ interface SessionPlayerProps {
   profile: ChildProfile;
   segment?: HistorySegment;
   mission?: Mission;
-  /** Due spaced-repetition items for warm-up or review-only mode */
+  /** Due spaced-repetition items snapshotted at session start */
   dueItems: Array<{ segment: HistorySegment; question: QuizQuestion }>;
   reviewOnly?: boolean;
   customVideoUrl?: string;
@@ -35,24 +37,6 @@ interface SessionPlayerProps {
   onRecordAnswer: (cardId: string, segmentId: string, isCorrect: boolean) => void;
   onCompleteSession: (minutesEarned: number, missionId?: string, badgeLabel?: string) => void;
   onExit: () => void;
-}
-
-function getYouTubeEmbedUrl(rawUrl: string): string | null {
-  try {
-    const url = new URL(rawUrl);
-    if (url.hostname.includes('youtu.be')) {
-      const id = url.pathname.replace('/', '');
-      return id ? `https://www.youtube.com/embed/${id}` : null;
-    }
-    if (url.hostname.includes('youtube.com')) {
-      const v = url.searchParams.get('v');
-      if (v) return `https://www.youtube.com/embed/${v}`;
-      if (url.pathname.startsWith('/embed/')) return rawUrl;
-    }
-    return null;
-  } catch {
-    return null;
-  }
 }
 
 function shuffleArray<T>(items: T[]): T[] {
@@ -78,17 +62,25 @@ export function SessionPlayer({
   onExit,
 }: SessionPlayerProps) {
   const isAge5 = profile.ageMode === 'age5';
+
+  // Snapshot warm-up queue at session start so updating SRS state doesn't mutate/skip items mid-review
+  const [warmupQueue] = useState(() => dueItems);
+
   const initialStage: SessionStage =
-    reviewOnly || (dueItems.length > 0 && !mission)
-      ? 'warmup'
-      : dueItems.length > 0
+    reviewOnly
+      ? warmupQueue.length > 0
+        ? 'warmup'
+        : 'celebrate'
+      : warmupQueue.length > 0
         ? 'warmup'
         : 'story';
 
   const [stage, setStage] = useState<SessionStage>(initialStage);
   const [slideIndex, setSlideIndex] = useState(0);
   const [miniMoviePlaying, setMiniMoviePlaying] = useState(false);
+  const [isSpeaking, setIsSpeaking] = useState(false);
   const miniMovieRef = useRef(false);
+  const fallbackTimerRef = useRef<number | null>(null);
   const [showVideoModal, setShowVideoModal] = useState(false);
 
   // Quiz & Warm-up queue state
@@ -97,15 +89,32 @@ export function SessionPlayer({
     mission ? [...mission.questions] : [],
   );
   const [quizIndex, setQuizIndex] = useState(0);
+  const [correctTotal, setCorrectTotal] = useState(0);
+  const [attemptTotal, setAttemptTotal] = useState(0);
   const [answeredCorrectly, setAnsweredCorrectly] = useState<boolean | null>(null);
   const [selectedOptionId, setSelectedOptionId] = useState<string | null>(null);
   const [selectedBool, setSelectedBool] = useState<boolean | null>(null);
   const [orderDraft, setOrderDraft] = useState<OrderItem[]>([]);
   const [sessionCompletedFired, setSessionCompletedFired] = useState(false);
 
+  const clearFallbackTimer = () => {
+    if (fallbackTimerRef.current !== null) {
+      window.clearTimeout(fallbackTimerRef.current);
+      fallbackTimerRef.current = null;
+    }
+  };
+
+  const stopAllNarration = () => {
+    clearFallbackTimer();
+    miniMovieRef.current = false;
+    setMiniMoviePlaying(false);
+    setIsSpeaking(false);
+    stopSpeaking();
+  };
+
   const activeQuestionObj: { segmentId: string; question: QuizQuestion } | null = useMemo(() => {
     if (stage === 'warmup') {
-      const item = dueItems[warmupIndex];
+      const item = warmupQueue[warmupIndex];
       return item ? { segmentId: item.segment.id, question: item.question } : null;
     }
     if (stage === 'quiz' && segment) {
@@ -113,7 +122,7 @@ export function SessionPlayer({
       return q ? { segmentId: segment.id, question: q } : null;
     }
     return null;
-  }, [stage, dueItems, warmupIndex, segment, quizQueue, quizIndex]);
+  }, [stage, warmupQueue, warmupIndex, segment, quizQueue, quizIndex]);
 
   // Reset answer UI whenever the active question changes
   useEffect(() => {
@@ -123,7 +132,6 @@ export function SessionPlayer({
 
     const q = activeQuestionObj?.question;
     if (q?.type === 'order' && q.orderItems) {
-      // Shuffle until it differs from the exact solution (when >= 2 items)
       let shuffled = shuffleArray(q.orderItems);
       if (
         q.orderItems.length > 1 &&
@@ -143,17 +151,35 @@ export function SessionPlayer({
     if (isAge5 && autoNarrateAge5) {
       const slide = mission.slides[slideIndex];
       if (slide) {
-        speak(`${slide.title}. ${slide.textAge5}`);
+        setIsSpeaking(true);
+        speak(`${slide.title}. ${slide.textAge5}`, {
+          onEnd: () => setIsSpeaking(false),
+          onError: () => setIsSpeaking(false),
+        });
       }
     }
     return () => {
-      if (!miniMovieRef.current) stopSpeaking();
+      if (!miniMovieRef.current) {
+        stopSpeaking();
+        setIsSpeaking(false);
+      }
     };
   }, [stage, slideIndex, mission, isAge5, autoNarrateAge5, miniMoviePlaying]);
 
-  // Clean up speech on unmount
+  // Close video modal on Escape
+  useEffect(() => {
+    if (!showVideoModal) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setShowVideoModal(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [showVideoModal]);
+
+  // Clean up speech & timers on unmount
   useEffect(() => {
     return () => {
+      clearFallbackTimer();
       miniMovieRef.current = false;
       stopSpeaking();
     };
@@ -164,38 +190,56 @@ export function SessionPlayer({
 
   const startMiniMovieFrom = (index: number) => {
     if (!mission) return;
+    clearFallbackTimer();
     const slide = mission.slides[index];
     if (!slide) {
-      miniMovieRef.current = false;
-      setMiniMoviePlaying(false);
+      stopAllNarration();
       return;
     }
+
     setSlideIndex(index);
+    setIsSpeaking(true);
+
     const bodyText = isAge5 ? slide.textAge5 : slide.textAge8;
     const factText = slide.funFact ? ` Fun fact! ${slide.funFact}` : '';
+    const fullText = `${slide.title}. ${bodyText}${factText}`;
 
-    speak(`${slide.title}. ${bodyText}${factText}`, {
-      onEnd: () => {
-        if (!miniMovieRef.current) return;
-        if (index + 1 < mission.slides.length) {
-          startMiniMovieFrom(index + 1);
-        } else {
-          miniMovieRef.current = false;
-          setMiniMoviePlaying(false);
-        }
-      },
-      onError: () => {
+    let advanced = false;
+    const advanceNext = () => {
+      if (advanced) return;
+      advanced = true;
+      clearFallbackTimer();
+      if (!miniMovieRef.current) {
+        setIsSpeaking(false);
+        return;
+      }
+      if (index + 1 < mission.slides.length) {
+        startMiniMovieFrom(index + 1);
+      } else {
         miniMovieRef.current = false;
         setMiniMoviePlaying(false);
+        setIsSpeaking(false);
+      }
+    };
+
+    // Safety timer in case iPad Safari drops speechSynthesis onend
+    const estimatedMs = Math.max(6000, Math.min(24000, fullText.split(/\s+/).length * 520 + 2500));
+    fallbackTimerRef.current = window.setTimeout(advanceNext, estimatedMs);
+
+    speak(fullText, {
+      onEnd: advanceNext,
+      onError: () => {
+        clearFallbackTimer();
+        miniMovieRef.current = false;
+        setMiniMoviePlaying(false);
+        setIsSpeaking(false);
       },
     });
   };
 
   const toggleMiniMovie = () => {
     if (miniMoviePlaying) {
-      miniMovieRef.current = false;
-      setMiniMoviePlaying(false);
-      stopSpeaking();
+      stopAllNarration();
     } else {
       miniMovieRef.current = true;
       setMiniMoviePlaying(true);
@@ -215,17 +259,18 @@ export function SessionPlayer({
   const handleAnswerCheck = (isCorrect: boolean) => {
     if (!activeQuestionObj) return;
     setAnsweredCorrectly(isCorrect);
+    setAttemptTotal((n) => n + 1);
+    if (isCorrect) setCorrectTotal((n) => n + 1);
+
     onRecordAnswer(activeQuestionObj.question.cardId, activeQuestionObj.segmentId, isCorrect);
 
     if (isCorrect) {
       playCorrect(soundEnabled);
     } else {
       playTryAgain(soundEnabled);
-      // Re-queue missed mission questions at the end so the child masters every card before finishing!
       if (stage === 'quiz') {
         const missed = activeQuestionObj.question;
         setQuizQueue((prev) => {
-          // Only re-queue once so the child never gets stuck in an infinite loop
           const occurrences = prev.filter((item) => item.id === missed.id).length;
           return occurrences < 2 ? [...prev, missed] : prev;
         });
@@ -236,9 +281,10 @@ export function SessionPlayer({
   const handleNextQuestion = () => {
     playTap(soundEnabled);
     stopSpeaking();
+    setIsSpeaking(false);
 
     if (stage === 'warmup') {
-      if (warmupIndex + 1 < dueItems.length) {
+      if (warmupIndex + 1 < warmupQueue.length) {
         setWarmupIndex((i) => i + 1);
       } else if (reviewOnly || !mission) {
         setStage('celebrate');
@@ -288,8 +334,7 @@ export function SessionPlayer({
           className="kid-btn soft"
           style={{ minHeight: 44, padding: '8px 14px' }}
           onClick={() => {
-            miniMovieRef.current = false;
-            stopSpeaking();
+            stopAllNarration();
             onExit();
           }}
         >
@@ -298,7 +343,7 @@ export function SessionPlayer({
         </button>
 
         <div className="stage-pills">
-          {dueItems.length > 0 && (
+          {warmupQueue.length > 0 && (
             <span className={`stage-pill ${stage === 'warmup' ? 'active' : 'done'}`}>
               1. Memory Warm-Up
             </span>
@@ -310,14 +355,14 @@ export function SessionPlayer({
                   stage === 'story' ? 'active' : stage === 'quiz' || stage === 'celebrate' ? 'done' : ''
                 }`}
               >
-                {dueItems.length > 0 ? '2.' : '1.'} Story & Mini-Movie
+                {warmupQueue.length > 0 ? '2.' : '1.'} Story & Mini-Movie
               </span>
               <span
                 className={`stage-pill ${
                   stage === 'quiz' ? 'active' : stage === 'celebrate' ? 'done' : ''
                 }`}
               >
-                {dueItems.length > 0 ? '3.' : '2.'} Mastery Quiz
+                {warmupQueue.length > 0 ? '3.' : '2.'} Mastery Quiz
               </span>
             </>
           )}
@@ -332,9 +377,24 @@ export function SessionPlayer({
         <section className="story-stage">
           <div>
             <div className="scene-frame">
-              <SceneIllustration id={currentSlide.illustrationId} animate />
+              <SceneIllustration
+                id={currentSlide.illustrationId}
+                animate
+                kenBurns={miniMoviePlaying || isSpeaking}
+              />
+              {(miniMoviePlaying || isSpeaking) && (
+                <div className="speaking-pill">
+                  <span className="eq-bars" aria-hidden="true">
+                    <span />
+                    <span />
+                    <span />
+                  </span>
+                  <span>{miniMoviePlaying ? 'Playing Mini-Movie...' : 'Reading Aloud...'}</span>
+                </div>
+              )}
             </div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 10 }}>
+
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 12 }}>
               <span style={{ fontWeight: 800, color: 'var(--text-muted)' }}>
                 Scene {slideIndex + 1} of {mission.slides.length}
               </span>
@@ -345,13 +405,11 @@ export function SessionPlayer({
                     type="button"
                     aria-label={`Go to scene ${idx + 1}`}
                     onClick={() => {
-                      miniMovieRef.current = false;
-                      setMiniMoviePlaying(false);
-                      stopSpeaking();
+                      stopAllNarration();
                       setSlideIndex(idx);
                     }}
                     style={{
-                      width: idx === slideIndex ? 26 : 12,
+                      width: idx === slideIndex ? 28 : 12,
                       height: 12,
                       borderRadius: 999,
                       background: idx === slideIndex ? 'var(--primary)' : '#cbd5e1',
@@ -381,10 +439,13 @@ export function SessionPlayer({
                 type="button"
                 className="kid-btn soft"
                 onClick={() => {
-                  miniMovieRef.current = false;
-                  setMiniMoviePlaying(false);
+                  stopAllNarration();
                   const txt = isAge5 ? currentSlide.textAge5 : currentSlide.textAge8;
-                  speak(`${currentSlide.title}. ${txt}`);
+                  setIsSpeaking(true);
+                  speak(`${currentSlide.title}. ${txt}`, {
+                    onEnd: () => setIsSpeaking(false),
+                    onError: () => setIsSpeaking(false),
+                  });
                 }}
               >
                 <Volume2 size={20} />
@@ -404,7 +465,10 @@ export function SessionPlayer({
                 <button
                   type="button"
                   className="kid-btn soft"
-                  onClick={() => setShowVideoModal(true)}
+                  onClick={() => {
+                    stopAllNarration();
+                    setShowVideoModal(true);
+                  }}
                 >
                   <Video size={20} />
                   <span>Watch Video</span>
@@ -418,9 +482,7 @@ export function SessionPlayer({
                 className="kid-btn soft"
                 disabled={slideIndex === 0}
                 onClick={() => {
-                  miniMovieRef.current = false;
-                  setMiniMoviePlaying(false);
-                  stopSpeaking();
+                  stopAllNarration();
                   setSlideIndex((i) => Math.max(0, i - 1));
                 }}
               >
@@ -432,9 +494,7 @@ export function SessionPlayer({
                   type="button"
                   className="kid-btn"
                   onClick={() => {
-                    miniMovieRef.current = false;
-                    setMiniMoviePlaying(false);
-                    stopSpeaking();
+                    stopAllNarration();
                     playTap(soundEnabled);
                     setSlideIndex((i) => i + 1);
                   }}
@@ -447,9 +507,7 @@ export function SessionPlayer({
                   type="button"
                   className="kid-btn gold"
                   onClick={() => {
-                    miniMovieRef.current = false;
-                    setMiniMoviePlaying(false);
-                    stopSpeaking();
+                    stopAllNarration();
                     playTap(soundEnabled);
                     setStage('quiz');
                   }}
@@ -466,10 +524,10 @@ export function SessionPlayer({
       {/* WARMUP OR QUIZ STAGE */}
       {(stage === 'warmup' || stage === 'quiz') && activeQuestionObj && (
         <section className="quiz-box">
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12, flexWrap: 'wrap', gap: 8 }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14, flexWrap: 'wrap', gap: 8 }}>
             <span className="due-pill" style={{ background: '#eff6ff', color: '#1d4ed8', borderColor: '#bfdbfe' }}>
               {stage === 'warmup'
-                ? `🔁 Spaced Review ${warmupIndex + 1} of ${dueItems.length}`
+                ? `🔁 Spaced Review ${warmupIndex + 1} of ${warmupQueue.length}`
                 : `⭐ Mastery Check ${quizIndex + 1} of ${quizQueue.length}`}
             </span>
 
@@ -624,7 +682,7 @@ export function SessionPlayer({
 
           {/* Feedback & Continue */}
           {answeredCorrectly !== null && (
-            <div className={`feedback-banner ${answeredCorrectly ? 'ok' : 'retry'}`}>
+            <div className={`feedback-banner ${answeredCorrectly ? 'ok' : 'retry'}`} aria-live="polite">
               <div style={{ fontSize: '1.15rem', marginBottom: 4 }}>
                 {answeredCorrectly
                   ? '🌟 Awesome Memory! Card leveled up!'
@@ -650,28 +708,46 @@ export function SessionPlayer({
       {/* CELEBRATION STAGE */}
       {stage === 'celebrate' && (
         <section className="celebrate-box">
-          <div className="celebrate-emoji">{mission?.badgeEmoji ?? '🏆'}</div>
-          <h1 style={{ fontSize: '2.1rem', marginTop: 10, marginBottom: 8 }}>
-            {reviewOnly ? 'Memory Boost Complete!' : `You Earned: ${mission?.badgeName}!`}
-          </h1>
-          <p style={{ fontSize: '1.12rem', color: 'var(--text-muted)', maxWidth: 520, margin: '0 auto 22px' }}>
-            {reviewOnly
-              ? 'Great spaced-repetition practice! Those history facts are locked into your long-term memory.'
-              : `Way to go, ${profile.name.split(' ')[0]}! Your daily streak is glowing and your facts are scheduled for smart spaced review.`}
-          </p>
+          <ConfettiBurst />
+          <div style={{ position: 'relative', zIndex: 2 }}>
+            <div className="celebrate-emoji">{mission?.badgeEmoji ?? '🏆'}</div>
+            <h1 style={{ fontSize: '2.2rem', marginTop: 10, marginBottom: 8 }}>
+              {reviewOnly
+                ? warmupQueue.length === 0
+                  ? 'All Caught Up!'
+                  : 'Memory Boost Complete!'
+                : `You Earned: ${mission?.badgeName}!`}
+            </h1>
+            <p style={{ fontSize: '1.12rem', color: 'var(--text-muted)', maxWidth: 540, margin: '0 auto 20px' }}>
+              {reviewOnly
+                ? warmupQueue.length === 0
+                  ? 'No spaced-repetition cards are due right now. Try exploring a new day on the map!'
+                  : 'Great spaced-repetition practice! Those history facts are locked into your long-term memory.'
+                : `Way to go, ${profile.name.split(' ')[0]}! Your daily streak is glowing and your facts are scheduled for smart spaced review.`}
+            </p>
 
-          <div style={{ display: 'inline-flex', gap: 12, flexWrap: 'wrap', justifyContent: 'center' }}>
-            <div className="stat-chip">
-              <Sparkles size={18} />
-              <span>+{reviewOnly ? 4 : (mission?.estimatedMinutes ?? 8)} mins learned today</span>
+            <div style={{ display: 'inline-flex', gap: 12, flexWrap: 'wrap', justifyContent: 'center' }}>
+              {attemptTotal > 0 && (
+                <div className="stat-chip">
+                  <Sparkles size={18} />
+                  <span>
+                    {correctTotal}/{attemptTotal} answers right
+                  </span>
+                </div>
+              )}
+              {(!reviewOnly || warmupQueue.length > 0) && (
+                <div className="stat-chip time">
+                  <span>+{reviewOnly ? 4 : (mission?.estimatedMinutes ?? 8)} mins learned today</span>
+                </div>
+              )}
             </div>
-          </div>
 
-          <div style={{ marginTop: 24 }}>
-            <button type="button" className="kid-btn gold" onClick={onExit}>
-              <span>Back to Adventure Map</span>
-              <ArrowRight size={20} />
-            </button>
+            <div style={{ marginTop: 26 }}>
+              <button type="button" className="kid-btn gold" onClick={onExit}>
+                <span>Back to Adventure Map</span>
+                <ArrowRight size={20} />
+              </button>
+            </div>
           </div>
         </section>
       )}

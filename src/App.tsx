@@ -152,6 +152,7 @@ export function App() {
 
       {route.type === 'session' && (
         <SessionPlayer
+          key={`${activeProfile.id}-${route.segmentId ?? 'all'}-${route.missionId ?? 'review'}-${route.reviewOnly ? 'r' : 'm'}`}
           profile={activeProfile}
           segment={selectedSegment}
           mission={selectedMission}

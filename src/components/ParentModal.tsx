@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Lock, RotateCcw, X } from 'lucide-react';
 import type { AgeMode, AppState, HistorySegment } from '../types/history';
 import { getSegmentMastery } from '../utils/srs';
@@ -26,6 +26,14 @@ export function ParentModal({
   const [answer, setAnswer] = useState('');
   const [gateError, setGateError] = useState(false);
   const [confirmReset, setConfirmReset] = useState(false);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [onClose]);
 
   const handleUnlock = (e: React.FormEvent) => {
     e.preventDefault();

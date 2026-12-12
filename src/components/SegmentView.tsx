@@ -1,6 +1,7 @@
 import { ArrowLeft, Play, RotateCcw, CheckCircle2 } from 'lucide-react';
 import type { ChildProfile, HistorySegment } from '../types/history';
 import { getSegmentMastery } from '../utils/srs';
+import { SceneIllustration } from './SceneIllustration';
 
 interface SegmentViewProps {
   segment: HistorySegment;
@@ -28,43 +29,53 @@ export function SegmentView({
         </button>
       </div>
 
-      <section className="segment-header" style={{ background: segment.gradient }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 16, flexWrap: 'wrap' }}>
-          <div style={{ maxWidth: 640 }}>
-            <span className="world-era">{segment.era}</span>
-            <h1 style={{ fontSize: '2rem', marginBottom: 8 }}>
-              {segment.emoji} {segment.title}
-            </h1>
-            <p style={{ margin: 0, fontSize: '1.05rem', lineHeight: 1.5, opacity: 0.95 }}>
-              {profile.ageMode === 'age5' ? segment.descriptionAge5 : segment.descriptionAge8}
-            </p>
-          </div>
+      <section className="segment-hero-banner">
+        <div className="segment-hero-bg">
+          <SceneIllustration id={segment.heroIllustrationId} />
+        </div>
+        <div className="segment-hero-overlay">
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 18, flexWrap: 'wrap' }}>
+            <div style={{ maxWidth: 620 }}>
+              <span className="world-era">{segment.era}</span>
+              <h1 style={{ fontSize: '2.1rem', marginTop: 8, marginBottom: 8 }}>
+                {segment.emoji} {segment.title}
+              </h1>
+              <p style={{ margin: 0, fontSize: '1.06rem', lineHeight: 1.55, opacity: 0.95 }}>
+                {profile.ageMode === 'age5' ? segment.descriptionAge5 : segment.descriptionAge8}
+              </p>
+            </div>
 
-          <div
-            style={{
-              background: 'rgba(255,255,255,0.16)',
-              borderRadius: 20,
-              padding: '14px 18px',
-              minWidth: 210,
-            }}
-          >
-            <div style={{ fontWeight: 800, fontSize: '0.92rem', marginBottom: 4 }}>
-              Mastery Score: {mastery.percent}%
+            <div
+              style={{
+                background: 'rgba(15, 23, 42, 0.62)',
+                backdropFilter: 'blur(10px)',
+                border: '1px solid rgba(255,255,255,0.22)',
+                borderRadius: 22,
+                padding: '16px 20px',
+                minWidth: 230,
+              }}
+            >
+              <div style={{ fontWeight: 800, fontSize: '1rem', marginBottom: 6 }}>
+                Mastery Score: {mastery.percent}%
+              </div>
+              <div className="progress-track" style={{ marginBottom: 10, background: 'rgba(255,255,255,0.2)' }}>
+                <div className="progress-fill" style={{ width: `${mastery.percent}%` }} />
+              </div>
+              <div style={{ fontSize: '0.86rem', opacity: 0.94 }}>
+                ⭐ Mastered: {mastery.masteredCount} • 🌱 Learning: {mastery.learningCount} • 🆕 New: {mastery.newCount}
+              </div>
+              {mastery.dueCount > 0 && (
+                <button
+                  type="button"
+                  className="kid-btn gold"
+                  style={{ marginTop: 12, width: '100%', minHeight: 46 }}
+                  onClick={onStartSegmentReview}
+                >
+                  <RotateCcw size={17} />
+                  <span>Review {mastery.dueCount} Due Card{mastery.dueCount > 1 ? 's' : ''}</span>
+                </button>
+              )}
             </div>
-            <div style={{ fontSize: '0.86rem', opacity: 0.92 }}>
-              ⭐ Mastered: {mastery.masteredCount} • 🌱 Learning: {mastery.learningCount} • 🆕 New: {mastery.newCount}
-            </div>
-            {mastery.dueCount > 0 && (
-              <button
-                type="button"
-                className="kid-btn gold"
-                style={{ marginTop: 10, width: '100%', minHeight: 46 }}
-                onClick={onStartSegmentReview}
-              >
-                <RotateCcw size={17} />
-                <span>Review {mastery.dueCount} Due Card{mastery.dueCount > 1 ? 's' : ''}</span>
-              </button>
-            )}
           </div>
         </div>
       </section>
@@ -76,19 +87,22 @@ export function SegmentView({
       <section className="missions-list">
         {segment.missions.map((mission) => {
           const isDone = profile.completedMissionIds.includes(mission.id);
+          const thumbId = mission.slides[0]?.illustrationId ?? segment.heroIllustrationId;
           return (
             <article key={mission.id} className={`mission-row ${isDone ? 'done' : ''}`}>
               <div className="mission-left">
-                <div className="day-bubble">
-                  <span style={{ fontSize: '0.7rem', textTransform: 'uppercase' }}>Day</span>
-                  <span style={{ fontSize: '1.25rem', lineHeight: 1 }}>{mission.dayNumber}</span>
+                <div className="mission-thumb">
+                  <SceneIllustration id={thumbId} animate={false} />
                 </div>
                 <div>
-                  <h3 style={{ fontSize: '1.22rem', marginBottom: 2 }}>
+                  <div style={{ fontSize: '0.8rem', fontWeight: 800, color: isDone ? '#15803d' : 'var(--primary)' }}>
+                    DAY {mission.dayNumber} • ~{mission.estimatedMinutes} MIN • {mission.questions.length} MASTERY CARDS
+                  </div>
+                  <h3 style={{ fontSize: '1.24rem', margin: '2px 0' }}>
                     {mission.badgeEmoji} {mission.title}
                   </h3>
                   <div style={{ color: 'var(--text-muted)', fontWeight: 700, fontSize: '0.94rem' }}>
-                    {mission.subtitle} • ~{mission.estimatedMinutes} min • {mission.questions.length} Mastery Cards
+                    {mission.subtitle}
                   </div>
                 </div>
               </div>
@@ -105,7 +119,7 @@ export function SegmentView({
                       fontSize: '0.9rem',
                     }}
                   >
-                    <CheckCircle2 size={18} /> Completed
+                    <CheckCircle2 size={18} /> Done
                   </span>
                 )}
 

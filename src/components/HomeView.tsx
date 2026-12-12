@@ -29,6 +29,42 @@ function getNextRecommendedMission(
   };
 }
 
+function DailyGoalRing({ minutes }: { minutes: number }) {
+  const goal = 10;
+  const pct = Math.min(1, minutes / goal);
+  const radius = 15;
+  const circumference = 2 * Math.PI * radius;
+  const offset = circumference * (1 - pct);
+
+  return (
+    <div className="goal-ring-pill">
+      <svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true">
+        <circle cx="19" cy="19" r={radius} fill="none" stroke="rgba(255,255,255,0.22)" strokeWidth="4" />
+        <circle
+          cx="19"
+          cy="19"
+          r={radius}
+          fill="none"
+          stroke="#fde047"
+          strokeWidth="4"
+          strokeLinecap="round"
+          strokeDasharray={circumference}
+          strokeDashoffset={offset}
+          transform="rotate(-90 19 19)"
+        />
+      </svg>
+      <div>
+        <div style={{ lineHeight: 1.1 }}>
+          {minutes >= 8 ? 'Daily Goal Met!' : `${minutes} / 10 min today`}
+        </div>
+        <div style={{ fontSize: '0.75rem', opacity: 0.8 }}>
+          {minutes >= 8 ? 'Awesome daily habit ⭐' : 'Goal: 8–10 min daily'}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function HomeView({
   profile,
   segments,
@@ -45,21 +81,23 @@ export function HomeView({
     <main>
       {/* Today's 8-10 Minute Adventure */}
       <section className="hero-card">
-        <div>
+        <div style={{ position: 'relative', zIndex: 2 }}>
           <div className="hero-badge">
             <Sparkles size={16} />
             <span>
-              Today’s 8–10 Minute Adventure • {profile.ageMode === 'age5' ? 'Age 5 Mode (Read-Aloud)' : 'Age 8 Mode'}
+              Today’s Adventure • {profile.ageMode === 'age5' ? 'Age 5 Read-Aloud' : 'Age 8 Explorer'}
             </span>
           </div>
-          <h1>
-            Ready to time-hop, {profile.name.split(' ')[0]}?
-          </h1>
+          <h1>Ready to time-hop, {profile.name.split(' ')[0]}?</h1>
           <p>
             {dueAll.length > 0
               ? `You have ${dueAll.length} quick memory review card${dueAll.length > 1 ? 's' : ''} ready, plus Day ${nextPick.mission.dayNumber} of ${nextPick.segment.title}: "${nextPick.mission.title}"!`
-              : `Next up: Day ${nextPick.mission.dayNumber} of ${nextPick.segment.title} — "${nextPick.mission.title}" (${nextPick.mission.estimatedMinutes} min)!`}
+              : `Next up: Day ${nextPick.mission.dayNumber} of ${nextPick.segment.title} — "${nextPick.mission.title}" (~${nextPick.mission.estimatedMinutes} min)!`}
           </p>
+
+          <div className="hero-meta-row">
+            <DailyGoalRing minutes={profile.minutesToday} />
+          </div>
 
           <div className="hero-actions">
             <button
@@ -85,7 +123,10 @@ export function HomeView({
         </div>
 
         <div className="hero-visual-box">
-          <SceneIllustration id={nextPick.segment.heroIllustrationId} />
+          <SceneIllustration id={nextPick.mission.slides[0]?.illustrationId ?? nextPick.segment.heroIllustrationId} kenBurns />
+          <div className="hero-visual-caption">
+            {nextPick.segment.emoji} Day {nextPick.mission.dayNumber}: {nextPick.mission.title}
+          </div>
         </div>
       </section>
 
@@ -103,21 +144,26 @@ export function HomeView({
           const completedInSeg = seg.missions.filter((m) =>
             profile.completedMissionIds.includes(m.id),
           ).length;
+          const nextInSeg =
+            seg.missions.find((m) => !profile.completedMissionIds.includes(m.id)) ?? seg.missions[0];
 
           return (
             <article key={seg.id} className="world-card">
-              <div className="world-banner" style={{ background: seg.gradient }}>
-                <span className="world-era">{seg.era}</span>
-                <div className="world-title-row">
-                  <div>
-                    <h3>{seg.title}</h3>
-                    <div style={{ opacity: 0.9, fontSize: '0.92rem', fontWeight: 700 }}>
-                      {seg.subtitle}
+              <div className="world-art-header">
+                <SceneIllustration id={seg.heroIllustrationId} />
+                <div className="world-art-scrim">
+                  <span className="world-era">{seg.era}</span>
+                  <div className="world-title-row">
+                    <div>
+                      <h3>{seg.title}</h3>
+                      <div style={{ opacity: 0.94, fontSize: '0.92rem', fontWeight: 700 }}>
+                        {seg.subtitle}
+                      </div>
                     </div>
+                    <span className="world-emoji" aria-hidden="true">
+                      {seg.emoji}
+                    </span>
                   </div>
-                  <span className="world-emoji" aria-hidden="true">
-                    {seg.emoji}
-                  </span>
                 </div>
               </div>
 
@@ -138,24 +184,36 @@ export function HomeView({
                   </div>
                 </div>
 
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center', justifyContent: 'space-between' }}>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'center', justifyContent: 'space-between', marginTop: 'auto' }}>
                   {stats.dueCount > 0 ? (
                     <span className="due-pill">
                       🔁 {stats.dueCount} due for review
                     </span>
                   ) : (
-                    <span style={{ fontSize: '0.86rem', color: 'var(--text-muted)', fontWeight: 700 }}>
-                      ⭐ {stats.masteredCount}/{stats.totalCards} facts mastered
+                    <span style={{ fontSize: '0.88rem', color: 'var(--text-muted)', fontWeight: 800 }}>
+                      ⭐ {stats.masteredCount}/{stats.totalCards} mastered
                     </span>
                   )}
 
-                  <button
-                    type="button"
-                    className="kid-btn"
-                    onClick={() => onOpenSegment(seg.id)}
-                  >
-                    Explore Map →
-                  </button>
+                  <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                    <button
+                      type="button"
+                      className="kid-btn soft"
+                      style={{ minHeight: 46, padding: '8px 14px', fontSize: '0.96rem' }}
+                      onClick={() => onOpenSegment(seg.id)}
+                    >
+                      Map
+                    </button>
+                    <button
+                      type="button"
+                      className="kid-btn"
+                      style={{ minHeight: 46, padding: '8px 16px', fontSize: '0.96rem' }}
+                      onClick={() => onStartMission(seg.id, nextInSeg.id)}
+                    >
+                      <Play size={16} fill="currentColor" />
+                      <span>Day {nextInSeg.dayNumber}</span>
+                    </button>
+                  </div>
                 </div>
               </div>
             </article>
@@ -184,9 +242,9 @@ export function HomeView({
             return (
               <div key={m.id} className={`badge-tile ${earned ? 'earned' : 'locked'}`}>
                 <span className="emoji">{m.badgeEmoji}</span>
-                <div style={{ fontWeight: 800, fontSize: '0.92rem' }}>{m.badgeName}</div>
-                <div style={{ fontSize: '0.76rem', opacity: 0.8 }}>
-                  {earned ? 'Earned!' : `Day ${m.dayNumber}`}
+                <div style={{ fontWeight: 800, fontSize: '0.94rem' }}>{m.badgeName}</div>
+                <div style={{ fontSize: '0.78rem', opacity: 0.82 }}>
+                  {earned ? 'Earned! ⭐' : `Day ${m.dayNumber}`}
                 </div>
               </div>
             );
