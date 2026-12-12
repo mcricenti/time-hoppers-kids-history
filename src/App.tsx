@@ -10,6 +10,8 @@ import {
   saveAppState,
 } from './utils/storage';
 import { findQuestionsForCardIds, getDueCardIds, recordCardAnswer } from './utils/srs';
+import { playCorrect, unlockAudio } from './utils/sound';
+import { unlockSpeech } from './utils/speech';
 import { TopBar } from './components/TopBar';
 import { HomeView } from './components/HomeView';
 import { SegmentView } from './components/SegmentView';
@@ -29,6 +31,22 @@ export function App() {
   useEffect(() => {
     saveAppState(state);
   }, [state]);
+
+  // Unlock iOS/iPadOS Web Audio & Speech Synthesis on the very first touch anywhere in the app
+  useEffect(() => {
+    const handleFirstGesture = () => {
+      unlockAudio();
+      unlockSpeech();
+    };
+    window.addEventListener('pointerdown', handleFirstGesture, { passive: true });
+    window.addEventListener('touchstart', handleFirstGesture, { passive: true });
+    window.addEventListener('click', handleFirstGesture, { passive: true });
+    return () => {
+      window.removeEventListener('pointerdown', handleFirstGesture);
+      window.removeEventListener('touchstart', handleFirstGesture);
+      window.removeEventListener('click', handleFirstGesture);
+    };
+  }, []);
 
   const activeProfile =
     state.profiles.find((p) => p.id === state.activeProfileId) ?? state.profiles[0];
@@ -128,12 +146,17 @@ export function App() {
         activeProfile={activeProfile}
         soundEnabled={state.settings.soundEnabled}
         onSelectProfile={handleSelectProfile}
-        onToggleSound={() =>
+        onToggleSound={() => {
+          const nextEnabled = !state.settings.soundEnabled;
           setState((prev) => ({
             ...prev,
-            settings: { ...prev.settings, soundEnabled: !prev.settings.soundEnabled },
-          }))
-        }
+            settings: { ...prev.settings, soundEnabled: nextEnabled },
+          }));
+          if (nextEnabled) {
+            unlockAudio();
+            playCorrect(true);
+          }
+        }}
         onOpenParent={() => setShowParent(true)}
         onGoHome={() => setRoute({ type: 'home' })}
       />

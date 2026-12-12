@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
-import { Lock, RotateCcw, X } from 'lucide-react';
+import { Lock, RotateCcw, Volume2, X } from 'lucide-react';
 import type { AgeMode, AppState, HistorySegment } from '../types/history';
 import { getSegmentMastery } from '../utils/srs';
+import { getAudioDebugState, playFanfare, unlockAudio } from '../utils/sound';
+import { getSpeechDebugInfo, speak, unlockSpeech } from '../utils/speech';
 
 interface ParentModalProps {
   state: AppState;
@@ -31,6 +33,7 @@ export function ParentModal({
   const [gateError, setGateError] = useState(false);
   const [confirmResetAll, setConfirmResetAll] = useState(false);
   const [confirmResetId, setConfirmResetId] = useState<string | null>(null);
+  const [audioDiag, setAudioDiag] = useState<string | null>(null);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -87,22 +90,50 @@ export function ParentModal({
           </form>
         ) : (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 22 }}>
-            {/* Narration Preference */}
-            <section style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, background: '#f8fafc', padding: '12px 14px', borderRadius: 16, border: '2px solid #e2e8f0' }}>
-              <div>
-                <div style={{ fontWeight: 800 }}>🔊 Auto Read-Aloud in Age 5 Mode</div>
-                <div style={{ fontSize: '0.84rem', color: 'var(--text-muted)' }}>
-                  Automatically reads story slides and quiz questions aloud for young readers.
+            {/* Narration & Audio Test */}
+            <section style={{ display: 'flex', flexDirection: 'column', gap: 10, background: '#f8fafc', padding: '12px 14px', borderRadius: 16, border: '2px solid #e2e8f0' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12 }}>
+                <div>
+                  <div style={{ fontWeight: 800 }}>🔊 Auto Read-Aloud in Age 5 Mode</div>
+                  <div style={{ fontSize: '0.84rem', color: 'var(--text-muted)' }}>
+                    Automatically reads story slides and quiz questions aloud for young readers.
+                  </div>
                 </div>
+                <button
+                  type="button"
+                  className={`kid-btn ${state.settings.autoNarrateAge5 ? 'green' : 'soft'}`}
+                  style={{ minHeight: 42, padding: '8px 16px', fontSize: '0.92rem' }}
+                  onClick={onToggleAutoNarrateAge5}
+                >
+                  {state.settings.autoNarrateAge5 ? 'ON' : 'OFF'}
+                </button>
               </div>
-              <button
-                type="button"
-                className={`kid-btn ${state.settings.autoNarrateAge5 ? 'green' : 'soft'}`}
-                style={{ minHeight: 42, padding: '8px 16px', fontSize: '0.92rem' }}
-                onClick={onToggleAutoNarrateAge5}
-              >
-                {state.settings.autoNarrateAge5 ? 'ON' : 'OFF'}
-              </button>
+
+              <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+                <button
+                  type="button"
+                  className="kid-btn soft"
+                  style={{ minHeight: 40, padding: '6px 14px', fontSize: '0.88rem' }}
+                  onClick={() => {
+                    unlockAudio();
+                    unlockSpeech();
+                    playFanfare(true);
+                    speak('Hello Time Hoppers! Sound and voice are working!');
+                    const speechInfo = getSpeechDebugInfo();
+                    setAudioDiag(
+                      `Audio: ${getAudioDebugState()} • Speech: ${speechInfo.supported ? `${speechInfo.voiceCount} voices` : 'unsupported'}`,
+                    );
+                  }}
+                >
+                  <Volume2 size={16} />
+                  <span>Test Sound & Voice</span>
+                </button>
+                {audioDiag && (
+                  <span style={{ fontSize: '0.8rem', fontWeight: 800, color: 'var(--text-muted)' }}>
+                    {audioDiag}
+                  </span>
+                )}
+              </div>
             </section>
 
             {/* Kid Profiles & Mastery Summary */}

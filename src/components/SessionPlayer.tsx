@@ -24,8 +24,8 @@ import { SceneIllustration } from './SceneIllustration';
 import { InteractiveWidget } from './InteractiveWidget';
 import { ConfettiBurst } from './ConfettiBurst';
 import { BOX_LABELS } from '../utils/srs';
-import { speak, stopSpeaking } from '../utils/speech';
-import { playCorrect, playFanfare, playTap, playTryAgain } from '../utils/sound';
+import { speak, stopSpeaking, unlockSpeech } from '../utils/speech';
+import { playCorrect, playFanfare, playTap, playTryAgain, unlockAudio } from '../utils/sound';
 import { getYouTubeEmbedUrl } from '../utils/video';
 
 type SessionStage = 'warmup' | 'story' | 'quiz' | 'celebrate';
@@ -292,6 +292,8 @@ export function SessionPlayer({
   };
 
   const toggleMiniMovie = () => {
+    unlockAudio();
+    unlockSpeech();
     if (miniMoviePlaying) {
       stopAllNarration();
     } else {
@@ -585,6 +587,8 @@ export function SessionPlayer({
                 type="button"
                 className="kid-btn soft"
                 onClick={() => {
+                  unlockAudio();
+                  unlockSpeech();
                   stopAllNarration();
                   const txt = isAge5 ? currentSlide.textAge5 : currentSlide.textAge8;
                   setIsSpeaking(true);
