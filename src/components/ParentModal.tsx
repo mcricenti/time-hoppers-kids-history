@@ -3,7 +3,7 @@ import { Lock, RotateCcw, Volume2, X } from 'lucide-react';
 import type { AgeMode, AppState, HistorySegment } from '../types/history';
 import { getSegmentMastery } from '../utils/srs';
 import { getAudioDebugState, playFanfare, unlockAudio } from '../utils/sound';
-import { getSpeechDebugInfo, speak, unlockSpeech } from '../utils/speech';
+import { getSpeechDebugInfo, speak } from '../utils/speech';
 
 interface ParentModalProps {
   state: AppState;
@@ -116,13 +116,14 @@ export function ParentModal({
                   style={{ minHeight: 40, padding: '6px 14px', fontSize: '0.88rem' }}
                   onClick={() => {
                     unlockAudio();
-                    unlockSpeech();
                     playFanfare(true);
                     speak('Hello Time Hoppers! Sound and voice are working!');
-                    const speechInfo = getSpeechDebugInfo();
-                    setAudioDiag(
-                      `Audio: ${getAudioDebugState()} • Speech: ${speechInfo.supported ? `${speechInfo.voiceCount} voices` : 'unsupported'}`,
-                    );
+                    window.setTimeout(() => {
+                      const speechInfo = getSpeechDebugInfo();
+                      setAudioDiag(
+                        `Chime: ${getAudioDebugState()} • Voice: ${speechInfo.status} (${speechInfo.voiceCount} voices)`,
+                      );
+                    }, 300);
                   }}
                 >
                   <Volume2 size={16} />

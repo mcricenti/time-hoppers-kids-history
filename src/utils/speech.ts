@@ -1,24 +1,26 @@
 let cachedVoices: SpeechSynthesisVoice[] = [];
 let voicesListenerAttached = false;
-let speechUnlocked = false;
 /** Module-level reference prevents Chrome & Safari from garbage-collecting utterances mid-speech. */
 let activeUtterance: SpeechSynthesisUtterance | null = null;
 let keepAliveTimer: number | null = null;
-let pendingSpeakTimer: number | null = null;
-let speechGeneration = 0;
+let lastSpeechStatus = 'idle';
 
 export function isSpeechSupported(): boolean {
   return typeof window !== 'undefined' && 'speechSynthesis' in window;
 }
 
-function clearTimers(): void {
+function isAppleMobileDevice(): boolean {
+  if (typeof navigator === 'undefined') return false;
+  const ua = navigator.userAgent || '';
+  if (/iPad|iPhone|iPod/i.test(ua)) return true;
+  // iPadOS 13+ reports Macintosh in UA with multi-touch support
+  return /Macintosh/i.test(ua) && (navigator.maxTouchPoints ?? 0) > 1;
+}
+
+function clearKeepAlive(): void {
   if (keepAliveTimer !== null) {
     window.clearInterval(keepAliveTimer);
     keepAliveTimer = null;
-  }
-  if (pendingSpeakTimer !== null) {
-    window.clearTimeout(pendingSpeakTimer);
-    pendingSpeakTimer = null;
   }
 }
 
@@ -42,38 +44,17 @@ function ensureVoicesLoaded(): SpeechSynthesisVoice[] {
   return cachedVoices;
 }
 
-/**
- * Unlocks Web Speech API inside the user's first tap on iOS/iPadOS Safari
- * so subsequent auto-narration and Mini-Movie scene transitions are permitted.
- */
-export function unlockSpeech(): void {
-  if (!isSpeechSupported() || speechUnlocked) return;
-  speechUnlocked = true;
-  ensureVoicesLoaded();
-  try {
-    const nav = navigator as unknown as { audioSession?: { type: string } };
-    if (nav.audioSession && nav.audioSession.type !== 'playback') {
-      nav.audioSession.type = 'playback';
-    }
-    if (!window.speechSynthesis.speaking && !window.speechSynthesis.pending) {
-      const primer = new SpeechSynthesisUtterance('');
-      primer.volume = 0;
-      primer.lang = 'en-US';
-      window.speechSynthesis.speak(primer);
-    }
-  } catch {
-    // Ignore Safari priming quirks
-  }
-}
-
-export function getSpeechDebugInfo(): { supported: boolean; voiceCount: number } {
-  if (!isSpeechSupported()) return { supported: false, voiceCount: 0 };
-  return { supported: true, voiceCount: ensureVoicesLoaded().length };
+export function getSpeechDebugInfo(): { supported: boolean; voiceCount: number; status: string } {
+  if (!isSpeechSupported()) return { supported: false, voiceCount: 0, status: 'unsupported' };
+  return {
+    supported: true,
+    voiceCount: ensureVoicesLoaded().length,
+    status: lastSpeechStatus,
+  };
 }
 
 export function stopSpeaking(): void {
-  speechGeneration += 1;
-  clearTimers();
+  clearKeepAlive();
   activeUtterance = null;
   if (!isSpeechSupported()) return;
   try {
@@ -85,22 +66,23 @@ export function stopSpeaking(): void {
   }
 }
 
-function pickFriendlyEnglishVoice(): SpeechSynthesisVoice | null {
+function pickDesktopEnglishVoice(): SpeechSynthesisVoice | null {
   const voices = ensureVoicesLoaded();
   if (!voices.length) return null;
 
-  // Prefer on-device local English voices (remote voices often stay silent on iPadOS)
-  const localEnglish = voices.filter((v) => v.localService && v.lang.toLowerCase().startsWith('en'));
-  const pool = localEnglish.length > 0 ? localEnglish : voices.filter((v) => v.lang.toLowerCase().startsWith('en'));
+  const localEnglish = voices.filter(
+    (v) => v.localService && v.lang.toLowerCase().startsWith('en'),
+  );
+  const pool =
+    localEnglish.length > 0
+      ? localEnglish
+      : voices.filter((v) => v.lang.toLowerCase().startsWith('en'));
   if (!pool.length) return null;
 
   const preferred = pool.find((v) =>
-    /samantha|ava|allison|karen|nicky|daniel|aria|jenny|google us english|natural/i.test(v.name),
+    /samantha|ava|allison|karen|aria|jenny|google us english|natural/i.test(v.name),
   );
   if (preferred) return preferred;
-
-  const usDefault = pool.find((v) => v.default && v.lang.toLowerCase().startsWith('en-us'));
-  if (usDefault) return usDefault;
 
   return pool.find((v) => v.lang.toLowerCase().startsWith('en-us')) ?? pool[0];
 }
@@ -115,6 +97,10 @@ export function cleanTextForSpeech(raw: string): string {
     .trim();
 }
 
+/**
+ * Speaks text synchronously inside the caller's event stack (critical for iPadOS/iOS Safari!).
+ * Never uses a setTimeout delay or empty-string primer that breaks Safari user-gesture activation.
+ */
 export function speak(
   text: string,
   options?: {
@@ -124,6 +110,7 @@ export function speak(
   },
 ): void {
   if (!isSpeechSupported()) {
+    lastSpeechStatus = 'unsupported';
     options?.onEnd?.();
     return;
   }
@@ -134,64 +121,72 @@ export function speak(
     return;
   }
 
-  const wasBusy = window.speechSynthesis.speaking || window.speechSynthesis.pending;
-  stopSpeaking();
-  const gen = speechGeneration;
+  try {
+    const nav = navigator as unknown as { audioSession?: { type: string } };
+    if (nav.audioSession && nav.audioSession.type !== 'playback') {
+      nav.audioSession.type = 'playback';
+    }
+  } catch {
+    // Ignore
+  }
 
-  const startUtterance = () => {
-    if (gen !== speechGeneration) return;
-    try {
-      if (window.speechSynthesis.paused) {
+  stopSpeaking();
+
+  try {
+    if (window.speechSynthesis.paused) {
+      window.speechSynthesis.resume();
+    }
+
+    const utterance = new SpeechSynthesisUtterance(cleaned);
+    utterance.lang = 'en-US';
+    utterance.rate = options?.rate ?? 0.95;
+    utterance.pitch = 1.02;
+    utterance.volume = 1;
+
+    // On iPadOS/iOS, leaving `voice` unset and setting `lang = 'en-US'` lets iOS pick its
+    // guaranteed on-device system voice instead of a potentially unloaded voice entry.
+    if (!isAppleMobileDevice()) {
+      const voice = pickDesktopEnglishVoice();
+      if (voice) utterance.voice = voice;
+    }
+
+    activeUtterance = utterance;
+    lastSpeechStatus = 'queued';
+
+    let finished = false;
+    const finish = (isError: boolean, reason: string) => {
+      if (finished) return;
+      finished = true;
+      clearKeepAlive();
+      lastSpeechStatus = reason;
+      if (activeUtterance === utterance) {
+        activeUtterance = null;
+      }
+      if (isError) {
+        options?.onError?.();
+      } else {
+        options?.onEnd?.();
+      }
+    };
+
+    utterance.onstart = () => {
+      lastSpeechStatus = 'speaking';
+    };
+    utterance.onend = () => finish(false, 'done');
+    utterance.onerror = (ev) => finish(true, `error:${ev.error || 'unknown'}`);
+
+    // Keep-alive prevents the Chrome/Safari 15-second silent pause bug on longer passages
+    keepAliveTimer = window.setInterval(() => {
+      if (window.speechSynthesis.speaking && !window.speechSynthesis.paused) {
         window.speechSynthesis.resume();
       }
+    }, 9000);
 
-      const utterance = new SpeechSynthesisUtterance(cleaned);
-      utterance.lang = 'en-US';
-      const voice = pickFriendlyEnglishVoice();
-      if (voice) utterance.voice = voice;
-      utterance.rate = options?.rate ?? 0.95;
-      utterance.pitch = 1.03;
-      utterance.volume = 1;
-
-      activeUtterance = utterance;
-
-      let finished = false;
-      const finish = (isError: boolean) => {
-        if (finished) return;
-        finished = true;
-        clearTimers();
-        if (activeUtterance === utterance) {
-          activeUtterance = null;
-        }
-        if (isError) {
-          options?.onError?.();
-        } else {
-          options?.onEnd?.();
-        }
-      };
-
-      utterance.onend = () => finish(false);
-      utterance.onerror = () => finish(true);
-
-      // Keep-alive prevents the Chrome/Safari 15-second silent pause bug on longer passages
-      keepAliveTimer = window.setInterval(() => {
-        if (window.speechSynthesis.speaking && !window.speechSynthesis.paused) {
-          window.speechSynthesis.resume();
-        }
-      }, 9000);
-
-      window.speechSynthesis.speak(utterance);
-    } catch {
-      clearTimers();
-      activeUtterance = null;
-      options?.onError?.();
-    }
-  };
-
-  // Avoid Safari/Chrome bug where cancel() synchronously followed by speak() drops the new utterance
-  if (wasBusy) {
-    pendingSpeakTimer = window.setTimeout(startUtterance, 60);
-  } else {
-    startUtterance();
+    window.speechSynthesis.speak(utterance);
+  } catch (err) {
+    clearKeepAlive();
+    activeUtterance = null;
+    lastSpeechStatus = `exception:${err instanceof Error ? err.name : 'err'}`;
+    options?.onError?.();
   }
 }

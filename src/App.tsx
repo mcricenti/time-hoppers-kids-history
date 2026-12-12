@@ -11,7 +11,6 @@ import {
 } from './utils/storage';
 import { findQuestionsForCardIds, getDueCardIds, recordCardAnswer } from './utils/srs';
 import { playCorrect, unlockAudio } from './utils/sound';
-import { unlockSpeech } from './utils/speech';
 import { TopBar } from './components/TopBar';
 import { HomeView } from './components/HomeView';
 import { SegmentView } from './components/SegmentView';
@@ -32,19 +31,14 @@ export function App() {
     saveAppState(state);
   }, [state]);
 
-  // Unlock iOS/iPadOS Web Audio & Speech Synthesis on the very first touch anywhere in the app
+  // Configure iOS/iPadOS audioSession on the first touch
   useEffect(() => {
     const handleFirstGesture = () => {
       unlockAudio();
-      unlockSpeech();
     };
-    window.addEventListener('pointerdown', handleFirstGesture, { passive: true });
-    window.addEventListener('touchstart', handleFirstGesture, { passive: true });
-    window.addEventListener('click', handleFirstGesture, { passive: true });
+    window.addEventListener('pointerdown', handleFirstGesture, { passive: true, once: true });
     return () => {
       window.removeEventListener('pointerdown', handleFirstGesture);
-      window.removeEventListener('touchstart', handleFirstGesture);
-      window.removeEventListener('click', handleFirstGesture);
     };
   }, []);
 
