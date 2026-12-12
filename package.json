@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "deploy": "cf deploy",
     "preview": "vite preview",
     "test": "vitest run"
   },
@@ -15,11 +16,13 @@
     "react-dom": "^19.0.0"
   },
   "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.0.3",
     "@types/react": "^19.0.8",
     "@types/react-dom": "^19.0.3",
     "@vitejs/plugin-react": "^4.3.4",
+    "cf": "^1.1.0",
     "typescript": "~5.7.2",
-    "vite": "^6.0.7",
+    "vite": "^7.3.8",
     "vitest": "^3.0.4"
   }
 }
