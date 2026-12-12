@@ -1,0 +1,192 @@
+import { useEffect, useState } from 'react';
+import { SEGMENTS } from './data/segments';
+import { FUTURE_SEGMENT_IDEAS } from './data/futureSegments';
+import type { AgeMode, AppState } from './types/history';
+import {
+  applySessionCompletionToProfile,
+  createDefaultState,
+  loadAppState,
+  saveAppState,
+} from './utils/storage';
+import { findQuestionsForCardIds, getDueCardIds, recordCardAnswer } from './utils/srs';
+import { TopBar } from './components/TopBar';
+import { HomeView } from './components/HomeView';
+import { SegmentView } from './components/SegmentView';
+import { SessionPlayer } from './components/SessionPlayer';
+import { ParentModal } from './components/ParentModal';
+
+type RouteView =
+  | { type: 'home' }
+  | { type: 'segment'; segmentId: string }
+  | { type: 'session'; segmentId?: string; missionId?: string; reviewOnly?: boolean };
+
+export function App() {
+  const [state, setState] = useState<AppState>(() => loadAppState());
+  const [route, setRoute] = useState<RouteView>({ type: 'home' });
+  const [showParent, setShowParent] = useState(false);
+
+  useEffect(() => {
+    saveAppState(state);
+  }, [state]);
+
+  const activeProfile =
+    state.profiles.find((p) => p.id === state.activeProfileId) ?? state.profiles[0];
+
+  const handleSelectProfile = (profileId: string) => {
+    setState((prev) => ({ ...prev, activeProfileId: profileId }));
+    setRoute({ type: 'home' });
+  };
+
+  const handleRecordAnswer = (cardId: string, segmentId: string, isCorrect: boolean) => {
+    setState((prev) => ({
+      ...prev,
+      profiles: prev.profiles.map((p) =>
+        p.id === prev.activeProfileId
+          ? { ...p, reviews: recordCardAnswer(p.reviews, cardId, segmentId, isCorrect) }
+          : p,
+      ),
+    }));
+  };
+
+  const handleCompleteSession = (
+    minutesEarned: number,
+    missionId?: string,
+    badgeLabel?: string,
+  ) => {
+    setState((prev) => ({
+      ...prev,
+      profiles: prev.profiles.map((p) =>
+        p.id === prev.activeProfileId
+          ? applySessionCompletionToProfile(p, minutesEarned, missionId, badgeLabel)
+          : p,
+      ),
+    }));
+  };
+
+  const handleUpdateProfile = (
+    profileId: string,
+    patch: { name?: string; avatar?: string; ageMode?: AgeMode },
+  ) => {
+    setState((prev) => ({
+      ...prev,
+      profiles: prev.profiles.map((p) => (p.id === profileId ? { ...p, ...patch } : p)),
+    }));
+  };
+
+  const handleSetVideoUrl = (missionId: string, url: string) => {
+    setState((prev) => ({
+      ...prev,
+      settings: {
+        ...prev.settings,
+        customVideoUrls: {
+          ...prev.settings.customVideoUrls,
+          [missionId]: url.trim(),
+        },
+      },
+    }));
+  };
+
+  const selectedSegment =
+    route.type === 'segment' || route.type === 'session'
+      ? SEGMENTS.find((s) => s.id === route.segmentId)
+      : undefined;
+
+  const selectedMission =
+    route.type === 'session' && selectedSegment && route.missionId
+      ? selectedSegment.missions.find((m) => m.id === route.missionId)
+      : undefined;
+
+  const dueItemsForSession =
+    route.type === 'session'
+      ? findQuestionsForCardIds(
+          SEGMENTS,
+          getDueCardIds(activeProfile.reviews, route.segmentId).slice(0, 5),
+        )
+      : [];
+
+  return (
+    <div className="app-shell">
+      <TopBar
+        profiles={state.profiles}
+        activeProfile={activeProfile}
+        soundEnabled={state.settings.soundEnabled}
+        onSelectProfile={handleSelectProfile}
+        onToggleSound={() =>
+          setState((prev) => ({
+            ...prev,
+            settings: { ...prev.settings, soundEnabled: !prev.settings.soundEnabled },
+          }))
+        }
+        onOpenParent={() => setShowParent(true)}
+        onGoHome={() => setRoute({ type: 'home' })}
+      />
+
+      {route.type === 'home' && (
+        <HomeView
+          profile={activeProfile}
+          segments={SEGMENTS}
+          futureSegments={FUTURE_SEGMENT_IDEAS}
+          onOpenSegment={(segmentId) => setRoute({ type: 'segment', segmentId })}
+          onStartMission={(segmentId, missionId) =>
+            setRoute({ type: 'session', segmentId, missionId })
+          }
+          onStartDueReview={(segmentId) =>
+            setRoute({ type: 'session', segmentId, reviewOnly: true })
+          }
+        />
+      )}
+
+      {route.type === 'segment' && selectedSegment && (
+        <SegmentView
+          segment={selectedSegment}
+          profile={activeProfile}
+          onBack={() => setRoute({ type: 'home' })}
+          onStartMission={(missionId) =>
+            setRoute({ type: 'session', segmentId: selectedSegment.id, missionId })
+          }
+          onStartSegmentReview={() =>
+            setRoute({ type: 'session', segmentId: selectedSegment.id, reviewOnly: true })
+          }
+        />
+      )}
+
+      {route.type === 'session' && (
+        <SessionPlayer
+          profile={activeProfile}
+          segment={selectedSegment}
+          mission={selectedMission}
+          dueItems={dueItemsForSession}
+          reviewOnly={route.reviewOnly}
+          customVideoUrl={
+            selectedMission ? state.settings.customVideoUrls[selectedMission.id] : undefined
+          }
+          soundEnabled={state.settings.soundEnabled}
+          autoNarrateAge5={state.settings.autoNarrateAge5}
+          onRecordAnswer={handleRecordAnswer}
+          onCompleteSession={handleCompleteSession}
+          onExit={() =>
+            selectedSegment
+              ? setRoute({ type: 'segment', segmentId: selectedSegment.id })
+              : setRoute({ type: 'home' })
+          }
+        />
+      )}
+
+      {showParent && (
+        <ParentModal
+          state={state}
+          segments={SEGMENTS}
+          onClose={() => setShowParent(false)}
+          onUpdateProfile={handleUpdateProfile}
+          onSetVideoUrl={handleSetVideoUrl}
+          onResetAll={() => {
+            setState(createDefaultState());
+            setRoute({ type: 'home' });
+          }}
+        />
+      )}
+    </div>
+  );
+}
+
+export default App;

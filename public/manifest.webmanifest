@@ -1,0 +1,17 @@
+{
+  "name": "Time Hoppers — Kids History",
+  "short_name": "Time Hoppers",
+  "description": "8-10 minute daily history adventures with spaced repetition and mastery for ages 5 and 8.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4f7ff",
+  "theme_color": "#0f2b5b",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
