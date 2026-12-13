@@ -3,7 +3,7 @@ import { SEGMENTS } from './index';
 
 describe('History Segments Data Integrity', () => {
   it('validates all segments, missions, slides, and unique SRS cardIds', () => {
-    expect(SEGMENTS.length).toBeGreaterThanOrEqual(2);
+    expect(SEGMENTS.length).toBeGreaterThanOrEqual(4);
     const seenCardIds = new Set<string>();
     const seenMissionIds = new Set<string>();
 
@@ -43,7 +43,7 @@ describe('History Segments Data Integrity', () => {
       }
     }
 
-    // 20 unique SRS cards per segment x 2 segments = 40 unique SRS cards
-    expect(seenCardIds.size).toBe(40);
+    // 20 unique SRS cards per segment x 4 segments = 80 unique SRS cards
+    expect(seenCardIds.size).toBe(80);
   });
 });

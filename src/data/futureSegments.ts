@@ -2,12 +2,12 @@ import type { FutureSegmentIdea } from '../types/history';
 
 export const FUTURE_SEGMENT_IDEAS: FutureSegmentIdea[] = [
   {
-    id: 'apollo-11',
-    title: 'Apollo 11 Moon Landing',
-    era: 'July 1969',
-    emoji: '🚀',
-    teaser: 'Blast off on the Saturn V rocket, fly the Eagle lander, and take the first footprints on the Moon!',
-    themeColor: '#312e81',
+    id: 'inca-machu-picchu',
+    title: 'Inca Empire & Machu Picchu',
+    era: '1400s – 1500s',
+    emoji: '🦙',
+    teaser: 'Climb stone mountain trails in the Andes, tie colorful quipu knots, and meet fluffy llamas!',
+    themeColor: '#0f766e',
   },
   {
     id: 'dinosaurs-fossils',

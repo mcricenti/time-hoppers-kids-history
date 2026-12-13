@@ -610,5 +610,320 @@ export function InteractiveWidget({
         </div>
       );
     }
+
+    case 'texas-six-flags': {
+      const flags = [
+        { name: '1. Spain (1519)', emoji: '🇪🇸', info: 'Spanish explorers mapped the Texas coast and built missions like the Alamo.' },
+        { name: '2. France (1685)', emoji: '🇫🇷', info: 'Explorer La Salle built Fort St. Louis on the Texas coast by accident while looking for the Mississippi!' },
+        { name: '3. Mexico (1821)', emoji: '🇲🇽', info: 'After winning independence from Spain, Texas became part of Mexico — home to skilled vaquero ranchers!' },
+        { name: '4. Republic of Texas (1836)', emoji: '⭐', info: 'For nearly 10 years (1836–1845), Texas was its own independent country with its own president & Lone Star flag!' },
+        { name: '5. United States (1845)', emoji: '🇺🇸', info: 'In 1845, Texas joined the USA as the 28th state! (A 6th historic flag flew during the 1861–1865 Civil War.)' },
+      ];
+      return (
+        <div className="widget-box">
+          <div className="widget-title">🏳️ Why Is It Called "Six Flags Over Texas"? Tap Each Era!</div>
+          <div className="pill-tabs">
+            {flags.map((f, idx) => (
+              <button
+                key={f.name}
+                type="button"
+                className={`pill-tab ${selectedIdx === idx ? 'active' : ''}`}
+                onClick={() => {
+                  playTap(soundEnabled);
+                  setSelectedIdx(idx);
+                }}
+              >
+                {f.emoji} {f.name}
+              </button>
+            ))}
+          </div>
+          <div className="widget-caption">⭐ {flags[selectedIdx]?.info}</div>
+        </div>
+      );
+    }
+
+    case 'texas-timeline-1836': {
+      const stops = [
+        { title: '1. Gonzales (Oct 1835)', emoji: '🔔', desc: 'Texans stood up for their small town cannon with the famous "Come and Take It" flag!' },
+        { title: '2. The Alamo (Feb–Mar 1836)', emoji: '🏛️', desc: 'For 13 days, ~200 defenders at San Antonio’s old stone mission held strong and inspired all of Texas.' },
+        { title: '3. Independence Day (Mar 2, 1836)', emoji: '📜', desc: 'Leaders met at Washington-on-the-Brazos and signed the Texas Declaration of Independence!' },
+        { title: '4. San Jacinto (Apr 21, 1836)', emoji: '⭐', desc: 'General Sam Houston’s army won a famous 18-minute victory shouting "Remember the Alamo!" — creating the Republic of Texas!' },
+      ];
+      return (
+        <div className="widget-box">
+          <div className="widget-title">🗺️ 1836 Texas Independence Trail — Tap Each Stop!</div>
+          <div className="deck-stack">
+            {stops.map((s, idx) => (
+              <button
+                key={s.title}
+                type="button"
+                className={`deck-btn ${selectedIdx === idx ? 'active' : ''}`}
+                onClick={() => {
+                  playTap(soundEnabled);
+                  setSelectedIdx(idx);
+                }}
+              >
+                <span>{s.emoji}</span>
+                <strong>{s.title}</strong>
+              </button>
+            ))}
+          </div>
+          <div className="widget-caption">🤠 {stops[selectedIdx]?.desc}</div>
+        </div>
+      );
+    }
+
+    case 'texas-vaquero-gear': {
+      const gear = [
+        { item: 'Wide-Brim Hat', emoji: '🤠', use: 'Shielded cowboys from blazing Texas sun and pouring prairie rain!' },
+        { item: 'Bandana Scarf', emoji: '🧣', use: 'Pulled up over the nose to block dusty trail clouds kicked up by 2,000 Longhorns!' },
+        { item: 'Lariat (Lasso)', emoji: '🪢', use: 'From the Spanish word "la reata" — braided rope vaqueros invented to gently catch stray calves!' },
+        { item: 'Leather Chaps & Boots', emoji: '🥾', use: 'Protected riders’ legs from thorny mesquite brush and cactus spines!' },
+      ];
+      return (
+        <div className="widget-box">
+          <div className="widget-title">🤠 Vaquero & Cowboy Gear Locker — Tap to Inspect!</div>
+          <div className="pill-tabs">
+            {gear.map((g, idx) => (
+              <button
+                key={g.item}
+                type="button"
+                className={`pill-tab ${selectedIdx === idx ? 'active' : ''}`}
+                onClick={() => {
+                  playTap(soundEnabled);
+                  setSelectedIdx(idx);
+                }}
+              >
+                {g.emoji} {g.item}
+              </button>
+            ))}
+          </div>
+          <div className="widget-caption">✨ {gear[selectedIdx]?.use}</div>
+        </div>
+      );
+    }
+
+    case 'texas-size-compare': {
+      const items = [
+        { label: 'Texas (268,596 sq mi)', pct: 100, color: '#b45309', emoji: '⭐', note: 'Second-largest U.S. state — bigger than the entire country of France!' },
+        { label: 'France (213,011 sq mi)', pct: 79, color: '#2563eb', emoji: '🇫🇷', note: 'You could fit all of mainland France inside Texas with room to spare!' },
+        { label: 'California (163,695 sq mi)', pct: 61, color: '#0d9488', emoji: '🌴', note: 'Driving across Texas east-to-west takes more than 12 hours non-stop!' },
+        { label: 'Rhode Island (1,214 sq mi)', pct: 4, color: '#16a34a', emoji: '⚓', note: 'Over 220 Rhode Islands could fit inside the borders of Texas!' },
+      ];
+      return (
+        <div className="widget-box">
+          <div className="widget-title">📏 "Everything’s Bigger in Texas!" — Tap to Compare!</div>
+          <div className="bar-compare-list">
+            {items.map((item, idx) => (
+              <button
+                key={item.label}
+                type="button"
+                className={`bar-compare-row ${selectedIdx === idx ? 'active' : ''}`}
+                onClick={() => {
+                  playTap(soundEnabled);
+                  setSelectedIdx(idx);
+                }}
+              >
+                <div className="bar-compare-head">
+                  <span>
+                    {item.emoji} {item.label}
+                  </span>
+                </div>
+                <div className="bar-track">
+                  <div className="bar-fill" style={{ width: `${item.pct}%`, background: item.color }} />
+                </div>
+              </button>
+            ))}
+          </div>
+          <div className="widget-caption">🤠 {items[selectedIdx]?.note}</div>
+        </div>
+      );
+    }
+
+    case 'texas-symbols-explorer': {
+      const symbols = [
+        { name: 'Bluebonnet (Flower)', emoji: '🪻', fact: 'Blankets Texas highways in bright blue-purple petals every spring!' },
+        { name: 'Nine-Banded Armadillo', emoji: '🐾', fact: 'Texas’s small state mammal — wears flexible bony armor plates and can jump straight up when startled!' },
+        { name: 'Northern Mockingbird', emoji: '🐦', fact: 'State bird of Texas — can copy over 200 different bird songs!' },
+        { name: 'Houston Mission Control', emoji: '🛰️', fact: '"Houston" was the very first word spoken from the surface of the Moon in 1969!' },
+      ];
+      return (
+        <div className="widget-box">
+          <div className="widget-title">⭐ Lone Star Treasure Box — Tap Each Symbol!</div>
+          <div className="pill-tabs">
+            {symbols.map((s, idx) => (
+              <button
+                key={s.name}
+                type="button"
+                className={`pill-tab ${selectedIdx === idx ? 'active' : ''}`}
+                onClick={() => {
+                  playTap(soundEnabled);
+                  setSelectedIdx(idx);
+                }}
+              >
+                {s.emoji} {s.name}
+              </button>
+            ))}
+          </div>
+          <div className="widget-caption">✨ {symbols[selectedIdx]?.fact}</div>
+        </div>
+      );
+    }
+
+    case 'apollo-rocket-stages': {
+      const stages = [
+        { name: 'Stage 1 (Bottom • 5 F-1 Engines)', emoji: '🔥', info: 'Burned 20 tons of fuel PER SECOND for 2.5 minutes to lift 6.5 million pounds off Florida!' },
+        { name: 'Stage 2 (Middle • 5 J-2 Engines)', emoji: '🚀', info: 'Took over once Stage 1 dropped away, pushing Apollo 11 almost into Earth orbit!' },
+        { name: 'Stage 3 (Moon Slingshot)', emoji: '🌍', info: 'Fired twice — first to enter orbit, then a huge boost ("TLI") shooting them 24,000 mph toward the Moon!' },
+        { name: 'Top Spacecraft (Columbia + Eagle)', emoji: '🛸', info: 'Only this tiny top cone & spider-legged lander actually flew all the way to the Moon!' },
+      ];
+      return (
+        <div className="widget-box">
+          <div className="widget-title">🚀 Saturn V Stage Separator — Tap Bottom to Top!</div>
+          <div className="deck-stack">
+            {stages.map((st, idx) => (
+              <button
+                key={st.name}
+                type="button"
+                className={`deck-btn ${selectedIdx === idx ? 'active' : ''}`}
+                onClick={() => {
+                  playTap(soundEnabled);
+                  setSelectedIdx(idx);
+                }}
+              >
+                <span>{st.emoji}</span>
+                <strong>{st.name}</strong>
+              </button>
+            ))}
+          </div>
+          <div className="widget-caption">✨ {stages[selectedIdx]?.info}</div>
+        </div>
+      );
+    }
+
+    case 'apollo-crew-roles': {
+      const crew = [
+        { name: 'Neil Armstrong', emoji: '👨‍🚀', role: 'Commander! Flew the Eagle lander safely past giant boulders and took the very first step on the Moon.' },
+        { name: 'Buzz Aldrin', emoji: '🌕', role: 'Lunar Module Pilot! Second person to walk on the Moon — called the view "Magnificent desolation!"' },
+        { name: 'Michael Collins', emoji: '🛰️', role: 'Command Module Pilot! Flew Columbia solo around the Moon so his teammates had a ride home!' },
+        { name: 'Katherine Johnson & Margaret Hamilton', emoji: '💻', role: 'Brilliant NASA math & software pioneers whose orbital equations and crash-proof code saved the landing!' },
+      ];
+      return (
+        <div className="widget-box">
+          <div className="widget-title">🌟 Meet the Apollo 11 Dream Team — Tap Each Hero!</div>
+          <div className="pill-tabs">
+            {crew.map((c, idx) => (
+              <button
+                key={c.name}
+                type="button"
+                className={`pill-tab ${selectedIdx === idx ? 'active' : ''}`}
+                onClick={() => {
+                  playTap(soundEnabled);
+                  setSelectedIdx(idx);
+                }}
+              >
+                {c.emoji} {c.name}
+              </button>
+            ))}
+          </div>
+          <div className="widget-caption">🚀 {crew[selectedIdx]?.role}</div>
+        </div>
+      );
+    }
+
+    case 'apollo-moon-distance': {
+      const legs = [
+        { step: 'Day 1: Liftoff (0 mi)', emoji: '🔥', note: 'Blasted off Kennedy Space Center, Florida at 9:32 AM on July 16, 1969!' },
+        { step: 'Day 2–3: Deep Space (120,000 mi)', emoji: '🌌', note: 'Halfway to the Moon! Earth shrank to the size of a bright blue marble in the window.' },
+        { step: 'Day 4: Lunar Orbit (238,900 mi)', emoji: '🌕', note: 'Entered Moon orbit! Eagle undocked from Columbia and fired its descent engine.' },
+        { step: 'Touchdown! (<30s fuel left!)', emoji: '🦅', note: '"Houston, Tranquility Base here. The Eagle has landed!" — July 20, 1969!' },
+      ];
+      return (
+        <div className="widget-box">
+          <div className="widget-title">📡 238,900-Mile Flight Tracker — Tap Each Milestone!</div>
+          <div className="pill-tabs">
+            {legs.map((l, idx) => (
+              <button
+                key={l.step}
+                type="button"
+                className={`pill-tab ${selectedIdx === idx ? 'active' : ''}`}
+                onClick={() => {
+                  playTap(soundEnabled);
+                  setSelectedIdx(idx);
+                }}
+              >
+                {l.emoji} {l.step}
+              </button>
+            ))}
+          </div>
+          <div className="widget-caption">🛰️ {legs[selectedIdx]?.note}</div>
+        </div>
+      );
+    }
+
+    case 'apollo-moon-weight': {
+      const presets = [
+        { label: '5-Year-Old (42 lbs)', earth: 42, jumpEarth: '1 foot', jumpMoon: '6 feet high!' },
+        { label: '8-Year-Old (60 lbs)', earth: 60, jumpEarth: '1.5 feet', jumpMoon: '9 feet high!' },
+        { label: 'Grown-Up (168 lbs)', earth: 168, jumpEarth: '1.5 feet', jumpMoon: '9 feet high!' },
+        { label: 'Astronaut + Spacesuit (360 lbs)', earth: 360, jumpEarth: 'Barely hop!', jumpMoon: 'Feels like only 60 lbs!' },
+      ];
+      const pick = presets[selectedIdx] ?? presets[0];
+      const moonLbs = Math.round(pick.earth / 6);
+      return (
+        <div className="widget-box">
+          <div className="widget-title">⚖️ Moon Gravity Lab (1/6th Gravity!) — Tap to Test!</div>
+          <div className="pill-tabs" style={{ marginBottom: 10 }}>
+            {presets.map((p, idx) => (
+              <button
+                key={p.label}
+                type="button"
+                className={`pill-tab ${selectedIdx === idx ? 'active' : ''}`}
+                onClick={() => {
+                  playTap(soundEnabled);
+                  setSelectedIdx(idx);
+                }}
+              >
+                {p.label}
+              </button>
+            ))}
+          </div>
+          <div className="widget-caption">
+            🌕 On Earth: <strong>{pick.earth} lbs</strong> → On the Moon: only <strong>~{moonLbs} lbs!</strong> Jump height: <strong>{pick.jumpMoon}</strong>
+          </div>
+        </div>
+      );
+    }
+
+    case 'apollo-splashdown-seq': {
+      const steps = [
+        { name: '1. Moon Liftoff', emoji: '🚀', info: 'Eagle’s top half blasted off the Moon and docked back with Michael Collins in Columbia!' },
+        { name: '2. 5,000°F Heat Shield', emoji: '☄️', info: 'Slamming into Earth’s air at 25,000 mph glowed super hot — Columbia’s thick heat shield kept the crew cool inside!' },
+        { name: '3. Three Giant Parachutes', emoji: '🪂', info: 'At 10,000 feet, three huge orange-and-white parachutes opened to slow the capsule to a gentle 20 mph!' },
+        { name: '4. Pacific Splashdown!', emoji: '🌊', info: 'SPLASH! July 24, 1969 — Navy helicopters from USS Hornet lifted the three heroes safely aboard!' },
+      ];
+      return (
+        <div className="widget-box">
+          <div className="widget-title">🪂 Return-to-Earth Sequence — Tap Step 1 to 4!</div>
+          <div className="deck-stack">
+            {steps.map((s, idx) => (
+              <button
+                key={s.name}
+                type="button"
+                className={`deck-btn ${selectedIdx === idx ? 'active' : ''}`}
+                onClick={() => {
+                  playTap(soundEnabled);
+                  setSelectedIdx(idx);
+                }}
+              >
+                <span>{s.emoji}</span>
+                <strong>{s.name}</strong>
+              </button>
+            ))}
+          </div>
+          <div className="widget-caption">✨ {steps[selectedIdx]?.info}</div>
+        </div>
+      );
+    }
   }
 }

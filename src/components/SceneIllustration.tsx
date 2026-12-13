@@ -27,6 +27,16 @@ const SCENE_LABELS: Record<IllustrationId, string> = {
   'egypt-pyramids': 'Great Pyramids of Giza, the Great Sphinx, and ancient Egyptian builders',
   'egypt-mummies': 'Painted turquoise-and-gold Egyptian sarcophagus beside a sacred black cat',
   'egypt-hieroglyphs': 'Ancient Egyptian papyrus scroll, reed brushes, and glowing hieroglyphic stone',
+  'texas-caddo': 'Peaceful historic Caddo village in East Texas beside a river and blooming bluebonnets',
+  'texas-alamo': 'Iconic limestone Alamo mission chapel in San Antonio under a golden Texas sky',
+  'texas-cowboys': 'Vaqueros and Texas cowboys herding wide-horned Longhorn cattle across a sunset prairie',
+  'texas-spindletop': '1901 Spindletop wooden oil derrick gushing high into the sunlit Texas sky',
+  'texas-space': '1960s NASA Mission Control in Houston cheering as a rocket flies to the Moon',
+  'apollo-saturnv': 'Giant Saturn V moon rocket lifting off from Florida on July 16, 1969',
+  'apollo-crew': 'Three Apollo 11 astronauts floating weightlessly inside the spacecraft overlooking Earth',
+  'apollo-lander': 'Golden spider-legged Eagle Lunar Module descending toward the Sea of Tranquility',
+  'apollo-moonwalk': 'Two Apollo 11 astronauts bouncing in low Moon gravity with Earth glowing above',
+  'apollo-splashdown': 'Apollo 11 capsule descending under three giant orange-and-white parachutes over the Pacific',
 };
 
 export function SceneIllustration({
@@ -137,7 +147,13 @@ export function SceneIllustration({
   return (
     <div className={`scene-fallback ${className}`} role="img" aria-label={alt ?? SCENE_LABELS[id]}>
       <span className="scene-fallback-emoji" aria-hidden="true">
-        {id.startsWith('titanic') ? '🚢' : '🐪'}
+        {id.startsWith('titanic')
+          ? '🚢'
+          : id.startsWith('egypt')
+            ? '🐪'
+            : id.startsWith('texas')
+              ? '🤠'
+              : '🚀'}
       </span>
       <span className="scene-fallback-text">{SCENE_LABELS[id]}</span>
     </div>

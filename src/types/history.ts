@@ -12,7 +12,17 @@ export type IllustrationId =
   | 'egypt-pharaoh'
   | 'egypt-pyramids'
   | 'egypt-mummies'
-  | 'egypt-hieroglyphs';
+  | 'egypt-hieroglyphs'
+  | 'texas-caddo'
+  | 'texas-alamo'
+  | 'texas-cowboys'
+  | 'texas-spindletop'
+  | 'texas-space'
+  | 'apollo-saturnv'
+  | 'apollo-crew'
+  | 'apollo-lander'
+  | 'apollo-moonwalk'
+  | 'apollo-splashdown';
 
 /** Distinct camera crop/framing so consecutive slides on a scene feel visually fresh. */
 export type CameraFocus = 'wide' | 'left' | 'right' | 'center-zoom' | 'top' | 'bottom';
@@ -33,7 +43,17 @@ export type InteractiveWidgetId =
   | 'egypt-pyramid-scale'
   | 'egypt-wet-sand-lab'
   | 'egypt-canopic-cats'
-  | 'egypt-cartouche-maker';
+  | 'egypt-cartouche-maker'
+  | 'texas-six-flags'
+  | 'texas-timeline-1836'
+  | 'texas-vaquero-gear'
+  | 'texas-size-compare'
+  | 'texas-symbols-explorer'
+  | 'apollo-rocket-stages'
+  | 'apollo-crew-roles'
+  | 'apollo-moon-distance'
+  | 'apollo-moon-weight'
+  | 'apollo-splashdown-seq';
 
 export interface SceneHotspot {
   id: string;
