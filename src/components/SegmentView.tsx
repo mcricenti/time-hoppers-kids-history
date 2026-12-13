@@ -108,6 +108,23 @@ export function SegmentView({
                     {mission.subtitle}
                     {mission.locationLabel ? ` • 📍 ${mission.locationLabel}` : ''}
                   </div>
+                  <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 6 }}>
+                    {mission.historicalPhotos && mission.historicalPhotos.length > 0 && (
+                      <span className="pill-tab" style={{ minHeight: 26, padding: '2px 9px', fontSize: '0.75rem', cursor: 'default' }}>
+                        📸 Real Photo
+                      </span>
+                    )}
+                    {mission.videoUrl && (
+                      <span className="pill-tab" style={{ minHeight: 26, padding: '2px 9px', fontSize: '0.75rem', cursor: 'default' }}>
+                        🎬 Video
+                      </span>
+                    )}
+                    {mission.deepFacts && mission.deepFacts.length > 0 && (
+                      <span className="pill-tab" style={{ minHeight: 26, padding: '2px 9px', fontSize: '0.75rem', cursor: 'default' }}>
+                        🤩 {mission.deepFacts.length} Bonus Facts
+                      </span>
+                    )}
+                  </div>
                 </div>
               </div>
 

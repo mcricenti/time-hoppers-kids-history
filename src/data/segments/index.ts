@@ -3,16 +3,31 @@ import { titanicSegment } from './titanic';
 import { ancientEgyptSegment } from './ancientEgypt';
 import { texasHistorySegment } from './texasHistory';
 import { apollo11Segment } from './apollo11';
+import { MISSION_ENRICHMENTS } from '../missionEnrichments';
 
-/**
- * Master list of active History Segments in Time Hoppers.
- * To add a new segment:
- * 1. Create src/data/segments/<yourSegment>.ts matching HistorySegment.
- * 2. Import and append it to SEGMENTS below.
- */
-export const SEGMENTS: HistorySegment[] = [
+const RAW_SEGMENTS: HistorySegment[] = [
   titanicSegment,
   ancientEgyptSegment,
   texasHistorySegment,
   apollo11Segment,
 ];
+
+/**
+ * Master list of active History Segments in Time Hoppers, enriched with verified
+ * real historical photos, curated kid-safe educational videos, and bonus fun fact decks.
+ */
+export const SEGMENTS: HistorySegment[] = RAW_SEGMENTS.map((segment) => ({
+  ...segment,
+  missions: segment.missions.map((mission) => {
+    const extra = MISSION_ENRICHMENTS[mission.id];
+    if (!extra) return mission;
+    return {
+      ...mission,
+      videoUrl: mission.videoUrl ?? extra.videoUrl,
+      videoTitle: mission.videoTitle ?? extra.videoTitle,
+      videoChannel: mission.videoChannel ?? extra.videoChannel,
+      historicalPhotos: mission.historicalPhotos ?? extra.historicalPhotos,
+      deepFacts: mission.deepFacts ?? extra.deepFacts,
+    };
+  }),
+}));

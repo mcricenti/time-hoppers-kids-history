@@ -1,0 +1,859 @@
+import type { DeepFact, HistoricalPhoto } from '../types/history';
+
+export interface MissionEnrichment {
+  videoUrl: string;
+  videoTitle: string;
+  videoChannel: string;
+  historicalPhotos: HistoricalPhoto[];
+  deepFacts: DeepFact[];
+}
+
+export const MISSION_ENRICHMENTS: Record<string, MissionEnrichment> = {
+  // ================= RMS TITANIC =================
+  'titanic-day-1': {
+    videoUrl: 'https://www.youtube.com/watch?v=8loL2UT0xVE',
+    videoTitle: 'Why Did the Titanic Sink? Titanic Facts for Kids',
+    videoChannel: 'Oliver & Lucas — Educational Videos for Kids',
+    historicalPhotos: [
+      {
+        src: '/photos/titanic-departing.jpg',
+        year: 'April 10, 1912',
+        credit: 'Francis Godolphin Osbourne Stuart / Wikimedia Commons (Public Domain)',
+        captionAge8:
+          'A real photograph of RMS Titanic steaming out of Southampton, England on April 10, 1912 — look closely at the 4th funnel at the back with no dark coal smoke!',
+        captionAge5:
+          'A real photo of Titanic sailing away in 1912! Count the 4 tall chimneys on top!',
+      },
+    ],
+    deepFacts: [
+      {
+        emoji: '🧼',
+        title: '22 Tons of Soap & Tallow to Launch Her!',
+        detailAge8:
+          'When Titanic slid down the wooden slipway into the river in Belfast on May 31, 1911, workers coated the wooden tracks with 22 tons of soap, tallow, and train oil so the 26,000-ton steel hull could glide into the water in just 62 seconds!',
+        detailAge5:
+          'Builders smeared 22 TONS of slippery soap on the ramp so giant Titanic could slide smoothly into the water!',
+      },
+      {
+        emoji: '🚂',
+        title: '600 Tons of Coal Every Single Day!',
+        detailAge8:
+          'To keep Titanic moving at 22 knots (25 mph), 175 hardworking firemen shoveled 600 tons of coal into 159 roaring furnaces every day — enough coal to fill 6 entire railroad cars daily!',
+        detailAge5:
+          'Workers shoveled 600 tons of coal into the hot furnaces every single day to make steam!',
+      },
+      {
+        emoji: '🐕',
+        title: 'Titanic’s Giant Whistle Could Be Heard 11 Miles Away!',
+        detailAge8:
+          'Mounted on the front funnels were the largest brass steam whistles ever built — 4 feet tall! When Captain Smith blew them at departure, people 11 miles inland heard the deep rumble.',
+        detailAge5:
+          'Titanic’s giant brass horn was so loud that people 11 miles away could hear her say goodbye!',
+      },
+    ],
+  },
+  'titanic-day-2': {
+    videoUrl: 'https://www.youtube.com/watch?v=8loL2UT0xVE',
+    videoTitle: 'Inside the Titanic & Facts for Kids',
+    videoChannel: 'Oliver & Lucas — Educational Videos for Kids',
+    historicalPhotos: [
+      {
+        src: '/photos/titanic-staircase.jpg',
+        year: 'c. 1911',
+        credit: 'Bedford Lemere & Co. / Wikimedia Commons (Public Domain)',
+        captionAge8:
+          'The real Grand Staircase aboard Titanic’s identical twin sister ship RMS Olympic — no photos of Titanic’s own staircase survived, so historians study Olympic’s identical carved oak room!',
+        captionAge5:
+          'A real photo of the twin sister ship’s Grand Staircase — Titanic’s staircase looked just like this!',
+      },
+    ],
+    deepFacts: [
+      {
+        emoji: '🐎',
+        title: 'Electric Mechanical Horse in the Gym!',
+        detailAge8:
+          'Titanic’s gymnasium had a real exercise instructor, punching bags, stationary bicycles, and an electric "mechanical camel" and "mechanical horse" that bounced riders up and down for fun workouts!',
+        detailAge5:
+          'Titanic’s gym actually had an electric bumpy robot horse and camel that kids and grown-ups could ride for exercise!',
+      },
+      {
+        emoji: '🍽️',
+        title: '10-Course Dinner & 15,000 Plates!',
+        detailAge8:
+          'First-Class dinner lasted hours with 10 fancy courses — from oysters and roasted duck to chocolate éclairs! Even Third-Class families ate fresh oatmeal, roast beef, and plum pudding prepared by 60 chefs.',
+        detailAge5:
+          'Sixty busy chefs baked fresh bread, pancakes, and chocolate éclairs every day for over 2,200 hungry passengers!',
+      },
+      {
+        emoji: '🐶',
+        title: 'Three Tiny Dogs Survived!',
+        detailAge8:
+          'Twelve pet dogs sailed aboard Titanic (mostly in heated kennels on deck). Three tiny lapdogs — two Pomeranians and one Pekingese — were wrapped in blankets by their owners and rescued safely in lifeboats!',
+        detailAge5:
+          'Three tiny fluffy puppies were tucked inside warm blankets and rescued safely in the lifeboats!',
+      },
+    ],
+  },
+  'titanic-day-3': {
+    videoUrl: 'https://www.youtube.com/watch?v=4pywFRpEcZA',
+    videoTitle: 'How Did the "Unsinkable" Titanic Sink?',
+    videoChannel: 'National Geographic',
+    historicalPhotos: [
+      {
+        src: '/photos/titanic-iceberg.jpg',
+        year: 'April 15, 1912',
+        credit: 'Steward aboard SS Prinz Adalbert / Wikimedia Commons (Public Domain)',
+        captionAge8:
+          'Photographed the very next morning (April 15, 1912) near the wreck site by a steward on the ship Prinz Adalbert — notice the dark scrape mark along the waterline believed to be red hull paint from Titanic!',
+        captionAge5:
+          'A real 1912 photo of the giant icy mountain spotted right where Titanic sailed the night before!',
+      },
+    ],
+    deepFacts: [
+      {
+        emoji: '❄️',
+        title: 'An Iceberg Born 3,000 Years Earlier!',
+        detailAge8:
+          'Glaciologists estimate the iceberg Titanic struck broke off a massive glacier in Greenland around 1910 — made of compressed snow that had fallen on Greenland over 3,000 years ago, around the time of King Tut!',
+        detailAge5:
+          'That giant iceberg was made of ancient snow that fell in icy Greenland thousands of years before Titanic was even built!',
+      },
+      {
+        emoji: '🔑',
+        title: 'The Missing Locker Key Sold for $100,000+!',
+        detailAge8:
+          'Second Officer David Blair was reassigned to another ship right before Titanic sailed and accidentally left with the Crow’s Nest binocular locker key in his pocket — that tiny brass key sold at auction nearly 100 years later for over $130,000!',
+        detailAge5:
+          'The tiny lost key to the lookouts’ binocular cabinet was kept for 95 years and later sold at a museum auction!',
+      },
+      {
+        emoji: '⏱️',
+        title: 'Only 37 Seconds to Turn an 882-Foot Ship!',
+        detailAge8:
+          'From the moment Frederick Fleet spotted the iceberg to the grazing impact took just 37 seconds! Because a 52,000-ton ship has huge momentum, Titanic needed half a mile to come to a complete stop.',
+        detailAge5:
+          'Giant ships take a super long time to turn — the crew only had 37 seconds after spotting the iceberg!',
+      },
+    ],
+  },
+  'titanic-day-4': {
+    videoUrl: 'https://www.youtube.com/watch?v=4pywFRpEcZA',
+    videoTitle: 'Titanic Rescue & Lessons Learned',
+    videoChannel: 'National Geographic',
+    historicalPhotos: [
+      {
+        src: '/photos/titanic-lifeboat.jpg',
+        year: 'April 15, 1912',
+        credit: 'Passenger aboard RMS Carpathia / Wikimedia Commons (Public Domain)',
+        captionAge8:
+          'A real photograph snapped from the deck of rescue ship RMS Carpathia on the morning of April 15, 1912 as one of Titanic’s crowded wooden lifeboats rowed up to safety!',
+        captionAge5:
+          'A real 1912 photo taken from rescue ship Carpathia as a Titanic lifeboat arrived safely at sunrise!',
+      },
+    ],
+    deepFacts: [
+      {
+        emoji: '🧒',
+        title: 'The Youngest Survivor Was Only 2 Months Old!',
+        detailAge8:
+          'Millvina Dean was just 9 weeks old when her parents placed her in a mail sack to lift her safely onto Carpathia! She grew up in England and lived to age 97, sharing Titanic’s story until 2009.',
+        detailAge5:
+          'The tiniest baby rescued from Titanic, Millvina Dean, was only 2 months old — lifted up gently in a cozy canvas bag!',
+      },
+      {
+        emoji: '🍞',
+        title: 'Chief Baker Charles Joughin Tossed Deck Chairs!',
+        detailAge8:
+          'Titanic’s Chief Baker Charles Joughin helped women into lifeboats, then threw dozens of wooden deck chairs overboard so swimmers had floating wood to grab onto — and survived 2 hours in freezing water himself!',
+        detailAge5:
+          'Titanic’s friendly head baker tossed floating wooden chairs into the sea to help people stay afloat!',
+      },
+      {
+        emoji: '🏅',
+        title: 'Survivors Gifted Captain Rostron a Loving Cup!',
+        detailAge8:
+          'Grateful survivors — led by Margaret "Molly" Brown — presented Carpathia’s Captain Arthur Rostron with a gleaming silver cup and medals for every single crew member who stayed awake all night to rescue them.',
+        detailAge5:
+          'Thankful families gave Carpathia’s brave captain a shiny silver trophy cup and medals for his whole crew!',
+      },
+    ],
+  },
+  'titanic-day-5': {
+    videoUrl: 'https://www.youtube.com/watch?v=4pywFRpEcZA',
+    videoTitle: 'Discovering Titanic on the Ocean Floor',
+    videoChannel: 'National Geographic',
+    historicalPhotos: [
+      {
+        src: '/photos/titanic-wreck-real.jpg',
+        year: 'June 2004',
+        credit: 'NOAA / Institute for Exploration / University of Rhode Island (Public Domain)',
+        captionAge8:
+          'A real deep-sea photograph of RMS Titanic’s famous bow resting 12,500 feet underwater in the North Atlantic, draped in orange "rusticles" formed by iron-eating sea microbes!',
+        captionAge5:
+          'A real underwater robot photo of Titanic’s front bow resting peacefully two miles under the ocean!',
+      },
+    ],
+    deepFacts: [
+      {
+        emoji: '🕵️',
+        title: 'Ballard’s Discovery Was Actually a Top-Secret Mission!',
+        detailAge8:
+          'Dr. Robert Ballard used a clever trick to find Titanic: he didn’t hunt for the giant hull — he hunted for the 1-mile-long trail of lighter debris scattered by ocean currents, which led Argo straight to the ship!',
+        detailAge5:
+          'Smart detective trick: Dr. Ballard followed a trail of tiny scattered ship pieces on the ocean floor straight to Titanic!',
+      },
+      {
+        emoji: '✈️',
+        title: 'International Ice Patrol Has Zero Iceberg Losses!',
+        detailAge8:
+          'Operated by the U.S. Coast Guard since 1914, the International Ice Patrol flies radar-equipped Hercules airplanes over the North Atlantic every spring to broadcast daily iceberg maps to every ship at sea.',
+        detailAge5:
+          'Every spring since 1914, Coast Guard airplanes fly over the ocean spotting icebergs so ships steer safely around them!',
+      },
+      {
+        emoji: '👞',
+        title: 'Why Leather Shoes Still Rest on the Seafloor',
+        detailAge8:
+          'While wood and cloth dissolved decades ago, tannic acid in 1912 leather shoes kept deep-sea microbes from eating them — quiet reminders of the real people who sailed aboard Titanic.',
+        detailAge5:
+          'Explorers treat the deep-sea site gently like a peaceful underwater museum to remember everyone who sailed in 1912.',
+      },
+    ],
+  },
+
+  // ================= ANCIENT EGYPT =================
+  'egypt-day-1': {
+    videoUrl: 'https://www.youtube.com/watch?v=lZOPWSXMvzI',
+    videoTitle: 'Introducing Ancient Egypt | Lost Lands',
+    videoChannel: 'BBC Bitesize',
+    historicalPhotos: [
+      {
+        src: '/photos/egypt-nile-real.jpg',
+        year: 'Modern Egypt',
+        credit: 'Wikimedia Commons (CC / Public Domain)',
+        captionAge8:
+          'Traditional triangular-sailed felucca boats still glide down Egypt’s sparkling Nile River today, framed by lush green palm groves and golden desert hills beyond!',
+        captionAge5:
+          'A real photo of white sailboats gliding down the blue Nile River past green palm trees in Egypt!',
+      },
+    ],
+    deepFacts: [
+      {
+        emoji: '🐊',
+        title: 'Hippos & Crocodiles Shared the River!',
+        detailAge8:
+          'Ancient Nile boatmen had to watch out for giant 15-foot Nile crocodiles and grumpy 3,000-pound hippopotamuses snoozing in the reeds! Egyptians even honored the crocodile god Sobek for river strength.',
+        detailAge5:
+          'Giant splashing hippos and sneaky crocodiles lived right in the Nile River alongside the reed boats!',
+      },
+      {
+        emoji: '🍞',
+        title: 'Ancient Egyptians Invented Puffy Bread & Toothpaste!',
+        detailAge8:
+          'Egyptians discovered wild yeast to bake fluffy risen loaves — and because desert wind blew tiny sand grains into their flour, they invented early mint-and-rock-salt toothpaste and breath mints made of cinnamon and honey!',
+        detailAge5:
+          'Ancient Egyptians invented puffy baked bread AND sweet honey-and-cinnamon breath mints!',
+      },
+      {
+        emoji: '📅',
+        title: 'Egyptians Created the 365-Day Solar Calendar!',
+        detailAge8:
+          'By watching the bright star Sirius reappear in the dawn sky right before the yearly Nile flood, Egyptian astronomers calculated a 365-day year divided into twelve 30-day months plus 5 festival days!',
+        detailAge5:
+          'Watching the bright morning star helped Ancient Egyptians invent our 365-day year calendar!',
+      },
+    ],
+  },
+  'egypt-day-2': {
+    videoUrl: 'https://www.youtube.com/watch?v=hO1tzmi1V5g',
+    videoTitle: 'Ancient Egypt 101',
+    videoChannel: 'National Geographic',
+    historicalPhotos: [
+      {
+        src: '/photos/egypt-tut-mask.jpg',
+        year: 'c. 1323 BCE (Found 1922)',
+        credit: 'Egyptian Museum, Cairo / Wikimedia Commons',
+        captionAge8:
+          'The real 24-pound solid gold burial mask of boy Pharaoh Tutankhamun, inlaid with blue lapis lazuli, turquoise, quartz, and obsidian — over 3,300 years old!',
+        captionAge5:
+          'A real photo of King Tut’s sparkling 3,300-year-old solid gold mask!',
+      },
+    ],
+    deepFacts: [
+      {
+        emoji: '☄️',
+        title: 'King Tut Owned a Dagger Made From a Space Meteorite!',
+        detailAge8:
+          'Modern X-ray scans proved that a shiny iron dagger found wrapped beside King Tut was forged from real nickel-rich iron that fell to Earth inside a meteorite — Egyptians called it "iron from the sky"!',
+        detailAge5:
+          'Whoa! King Tut actually had a shiny royal dagger made out of metal from a real shooting-star space rock!',
+      },
+      {
+        emoji: '👸',
+        title: 'Cleopatra Lived Closer to iPhones Than to the Great Pyramid!',
+        detailAge8:
+          'Mind-blowing timeline fact: the Great Pyramid was built around 2560 BCE, Cleopatra ruled around 50 BCE (2,510 years later!), and we live ~2,075 years after Cleopatra — Ancient Egypt lasted THAT long!',
+        detailAge5:
+          'Ancient Egypt lasted SO long that when Queen Cleopatra lived, the Great Pyramids were already over 2,500 years old!',
+      },
+      {
+        emoji: '🎲',
+        title: 'Senet Is One of the World’s Oldest Board Games!',
+        detailAge8:
+          'Over 5,000 years old, Senet had 30 squares and wooden game pieces shaped like cones and spools. Both pharaohs and everyday kids loved playing Senet on sunny evenings!',
+        detailAge5:
+          'Egyptian kids and kings both loved playing a 30-square board game called Senet!',
+      },
+    ],
+  },
+  'egypt-day-3': {
+    videoUrl: 'https://www.youtube.com/watch?v=hO1tzmi1V5g',
+    videoTitle: 'Pyramids & Wonders of Ancient Egypt',
+    videoChannel: 'National Geographic',
+    historicalPhotos: [
+      {
+        src: '/photos/egypt-giza-real.jpg',
+        year: 'c. 2560 BCE',
+        credit: 'Wikimedia Commons (CC / Public Domain)',
+        captionAge8:
+          'A real photograph of the Great Sphinx guarding the colossal Pyramids of Giza on the edge of the desert — still standing proud more than 4,500 years after Pharaoh Khufu!',
+        captionAge5:
+          'A real photo of the giant Great Sphinx and the tall Pyramids of Giza still standing today!',
+      },
+    ],
+    deepFacts: [
+      {
+        emoji: '❄️',
+        title: 'Natural Air Conditioning Inside the Pyramid!',
+        detailAge8:
+          'Even when scorching desert temperatures outside top 110°F, the massive 6-million-ton stone walls keep the inner chambers of the Great Pyramid at a steady, comfortable 68°F all year round!',
+        detailAge5:
+          'Even on super hot desert days, the super-thick pyramid stones keep the inside cool like air conditioning!',
+      },
+      {
+        emoji: '🏗️',
+        title: 'Builders Left Funny Team Nicknames on Hidden Stones!',
+        detailAge8:
+          'Inside secret relieving chambers above the King’s Chamber, archaeologists found red-paint graffiti left by proud work crews calling themselves "The Friends of Khufu" and "The Drunkards of Menkaure"!',
+        detailAge5:
+          'Pyramid builders painted proud team names like "The Friends of Khufu" right on the hidden stone blocks!',
+      },
+      {
+        emoji: '🚢',
+        title: 'A 143-Foot Full-Size Wooden Boat Was Buried Beside It!',
+        detailAge8:
+          'In 1954, archaeologists discovered a sealed stone pit beside Khufu’s pyramid holding 1,224 cedarwood puzzle pieces of a 143-foot royal solar ship — built without a single metal nail, held together entirely by ropes!',
+        detailAge5:
+          'Builders buried a giant 143-foot wooden ship puzzle right beside the Great Pyramid — tied together with ropes and zero nails!',
+      },
+    ],
+  },
+  'egypt-day-4': {
+    videoUrl: 'https://www.youtube.com/watch?v=lZOPWSXMvzI',
+    videoTitle: 'Mummies, Temples & Life in Ancient Egypt',
+    videoChannel: 'BBC Bitesize',
+    historicalPhotos: [
+      {
+        src: '/photos/egypt-bastet-cat.jpg',
+        year: 'c. 600 BCE',
+        credit: 'British Museum / Wikimedia Commons',
+        captionAge8:
+          'The famous bronze "Gayer-Anderson Cat" statue of goddess Bastet wearing a real gold nose ring, earrings, and carved silver pectoral collar — proof of how deeply Egyptians honored cats!',
+        captionAge5:
+          'A real 2,600-year-old bronze statue of a royal Egyptian cat wearing fancy gold earrings!',
+      },
+    ],
+    deepFacts: [
+      {
+        emoji: '🧵',
+        title: 'Over 1,000 Yards of Linen Cloth Per Mummy!',
+        detailAge8:
+          'Wrapping a single royal mummy took 15 days and over 1,000 yards of fine woven linen — longer than TEN football fields of bandages carefully wrapped around every single finger and toe!',
+        detailAge5:
+          'Wrapping a royal mummy took TEN football fields of soft white cloth strips — wrapping every single toe!',
+      },
+      {
+        emoji: '🔥',
+        title: 'People Saved Cats First in a House Fire!',
+        detailAge8:
+          'Greek traveler Herodotus wrote that if an Egyptian house caught fire, families ran inside to rescue their pet cats FIRST — and hurting a cat was strictly against the law!',
+        detailAge5:
+          'Egyptians loved their pet kitties so much that there were strict laws protecting every cat in the land!',
+      },
+      {
+        emoji: '👁️',
+        title: 'Both Boys & Girls Wore Cool Eyeliner ("Kohl")!',
+        detailAge8:
+          'Egyptian men, women, and children painted dark green or black eyeliner around their eyes — not just for style, it blocked blinding desert sun glare (just like football players’ eye black!) and kept dust infections away!',
+        detailAge5:
+          'Egyptians painted dark eyeliner around their eyes like natural sunglasses to block bright desert glare!',
+      },
+    ],
+  },
+  'egypt-day-5': {
+    videoUrl: 'https://www.youtube.com/watch?v=hO1tzmi1V5g',
+    videoTitle: 'Hieroglyphics & The Rosetta Stone',
+    videoChannel: 'National Geographic',
+    historicalPhotos: [
+      {
+        src: '/photos/egypt-rosetta-real.jpg',
+        year: '196 BCE (Found 1799)',
+        credit: 'British Museum / Wikimedia Commons',
+        captionAge8:
+          'The real 1,680-pound Rosetta Stone on display in London — look closely to see the three bands of carving: Hieroglyphics at the top, Demotic in the middle, and Ancient Greek at the bottom!',
+        captionAge5:
+          'A real photo of the giant Rosetta Stone — the magic clue rock that unlocked secret Egyptian picture writing!',
+      },
+    ],
+    deepFacts: [
+      {
+        emoji: '🦉',
+        title: 'Why There Are Zero Vowels in Hieroglyphs!',
+        detailAge8:
+          'Like texting "C U L8R", Egyptian scribes left out most vowels — writing only consonant sounds! That’s why Egyptologists sometimes guess vowels when pronouncing 4,000-year-old names.',
+        detailAge5:
+          'Ancient Egyptian scribes took shortcuts by leaving out vowels — kind of like spelling "cat" as just "C-T"!',
+      },
+      {
+        emoji: '👧',
+        title: 'Did Kids Go to School in Ancient Egypt?',
+        detailAge8:
+          'Only about 1 in 100 people learned to read and write — mostly future scribes, doctors, and royal princesses! Scribes were respected so highly they didn’t even have to pay taxes or haul heavy rocks!',
+        detailAge5:
+          'Kids who mastered all 700 picture signs grew up to have one of the coolest, most respected jobs in Egypt!',
+      },
+      {
+        emoji: '📐',
+        title: 'Egyptians Used Fractions & Geometry 4,000 Years Ago!',
+        detailAge8:
+          'A famous 18-foot papyrus scroll called the Rhind Mathematical Papyrus is actually an ancient math textbook filled with 84 word problems about dividing bread loaves fairly and measuring pyramid slopes!',
+        detailAge5:
+          'Historians found an 18-foot-long ancient scroll that was literally a 3,600-year-old math homework book!',
+      },
+    ],
+  },
+
+  // ================= HISTORY OF TEXAS =================
+  'texas-day-1': {
+    videoUrl: 'https://www.youtube.com/watch?v=2Jpgd8yKpUI',
+    videoTitle: 'Texas for Kids | US States Learning Video',
+    videoChannel: 'Homeschool Pop',
+    historicalPhotos: [
+      {
+        src: '/photos/texas-bluebonnets-real.jpg',
+        year: 'Texas Springtime',
+        credit: 'Wikimedia Commons (CC / Public Domain)',
+        captionAge8:
+          'A real Texas meadow carpeted in wild bluebonnets — the beloved state flower that has bloomed across East and Central Texas since the days of Caddo villages!',
+        captionAge5:
+          'A real photo of a sunny Texas field covered in bright bluebonnet flowers!',
+      },
+    ],
+    deepFacts: [
+      {
+        emoji: '🦕',
+        title: 'Real Dinosaur Footprints Cross Texas Rivers!',
+        detailAge8:
+          'Long before humans arrived, giant 70-foot sauropods and meat-eating Acrocanthosaurus walked through muddy Texas lagoons! Today you can still wade beside their real fossilized footprints in Dinosaur Valley State Park near Glen Rose, Texas!',
+        detailAge5:
+          'You can actually visit a Texas river park today and stand right inside real giant dinosaur footprints in the rock!',
+      },
+      {
+        emoji: '🥤',
+        title: 'Dr Pepper Was Invented in Waco, Texas in 1885!',
+        detailAge8:
+          'Before Coca-Cola even existed, pharmacist Charles Alderton mixed 23 fruity soda-fountain flavors at Morrison’s Old Corner Drug Store in Waco, Texas in 1885 — creating Dr Pepper!',
+        detailAge5:
+          'Fun Texas treat: Dr Pepper soda was invented in Waco, Texas over 140 years ago — even older than Coca-Cola!',
+      },
+      {
+        emoji: '🦇',
+        title: '1.5 Million Bats Live Under One Bridge in Austin!',
+        detailAge8:
+          'Every summer sunset in Texas’s capital city Austin, 1.5 million Mexican free-tailed bats fly out from beneath the Congress Avenue Bridge — eating 20,000 pounds of mosquitoes every single night!',
+        detailAge5:
+          'Every summer night in Austin, Texas, over a million friendly little bats swoop out from under a bridge to eat pesky bugs!',
+      },
+    ],
+  },
+  'texas-day-2': {
+    videoUrl: 'https://www.youtube.com/watch?v=jU4oEL5yo50',
+    videoTitle: 'The Alamo and the Texas Revolution | For Kids',
+    videoChannel: 'History For Humans',
+    historicalPhotos: [
+      {
+        src: '/photos/texas-alamo-real.jpg',
+        year: 'Built 1718 • San Antonio',
+        credit: 'Wikimedia Commons (CC / Public Domain)',
+        captionAge8:
+          'A real photograph of the historic Alamo mission chapel in San Antonio, Texas — standing over 300 years old right in the center of the city!',
+        captionAge5:
+          'A real photo of the famous stone Alamo in San Antonio, Texas!',
+      },
+    ],
+    deepFacts: [
+      {
+        emoji: '🏛️',
+        title: 'The Texas Capitol Is Taller Than the U.S. Capitol!',
+        detailAge8:
+          'Built out of rosy pink Texas granite in Austin in 1888, the Texas State Capitol rises 302.6 feet tall — roughly 14 feet taller than the U.S. Capitol building in Washington, D.C.!',
+        detailAge5:
+          'Texas’s pink stone Capitol building in Austin is actually even taller than the U.S. Capitol in Washington, D.C.!',
+      },
+      {
+        emoji: '🇨🇱',
+        title: 'Don’t Mix Up Texas’s Flag With Chile’s Flag!',
+        detailAge8:
+          'Texas’s Lone Star flag (1839) and the country of Chile’s flag (1817) look almost like twins! Spot the difference: Texas’s blue bar runs ALL the way down the left side, while Chile’s blue is just a top-left square.',
+        detailAge5:
+          'Look closely at the Texas flag: the blue stripe with the big white star goes all the way from top to bottom!',
+      },
+      {
+        emoji: '⏰',
+        title: 'The 18-Minute Battle That Won a Country!',
+        detailAge8:
+          'At San Jacinto on April 21, 1836, Sam Houston’s troops marched quietly across tall prairie grass at 3:30 PM while Santa Anna’s camp rested — winning one of the fastest decisive victories in world history in just 18 minutes!',
+        detailAge5:
+          'Sam Houston’s surprise victory at San Jacinto lasted only 18 minutes — shorter than one cartoon episode!',
+      },
+    ],
+  },
+  'texas-day-3': {
+    videoUrl: 'https://www.youtube.com/watch?v=xlSRw9c4xZw',
+    videoTitle: 'Fun Facts About Texas | The Lone Star State',
+    videoChannel: 'Learn Bright',
+    historicalPhotos: [
+      {
+        src: '/photos/texas-longhorn-real.jpg',
+        year: 'Texas Prairie',
+        credit: 'Wikimedia Commons (CC / Public Domain)',
+        captionAge8:
+          'A real Texas Longhorn steer showing off its unmistakable wide curving horns — descendants of hardy Spanish cattle brought to Texas over 500 years ago!',
+        captionAge5:
+          'A real photo of a gentle Texas Longhorn with super-wide curved horns!',
+      },
+    ],
+    deepFacts: [
+      {
+        emoji: '🤠',
+        title: '1 in 4 Trail Cowboys Was Black or Mexican!',
+        detailAge8:
+          'Old movies often forgot this true fact: historians estimate that roughly 25% of Texas cattle-trail cowboys were Black cowboys (like legendary roper Nat Love) and another huge share were Mexican Tejano vaqueros!',
+        detailAge5:
+          'Cowboy teams were super diverse — Black cowboys, Mexican vaqueros, and settlers all rode and worked together as a team!',
+      },
+      {
+        emoji: '🐎',
+        title: 'How the Word "Mustang" Came From Spanish!',
+        detailAge8:
+          'Wild prairie horses were called "mesteño" in Spanish (meaning "ownerless/stray"), which Texas cowboys pronounced "mustang"! Mustangs were fast, tough, and needed far less water than eastern farm horses.',
+        detailAge5:
+          'Wild Texas prairie horses got the cool name "mustang" from a Spanish word for roaming free!',
+      },
+      {
+        emoji: '🔔',
+        title: 'The Chuckwagon Cook Was Second Only to the Trail Boss!',
+        detailAge8:
+          'Nicknamed "Cookie", the chuckwagon chef woke up at 3:00 AM every morning to bake sourdough biscuits in iron Dutch ovens, steer the four-mule wagon over bumpy creeks, and even act as the trail’s barber and first-aid doctor!',
+        detailAge5:
+          'The rolling kitchen cook — called "Cookie" — woke up before sunrise to bake warm biscuits and even patched up scraped knees!',
+      },
+    ],
+  },
+  'texas-day-4': {
+    videoUrl: 'https://www.youtube.com/watch?v=xlSRw9c4xZw',
+    videoTitle: 'Texas History, Energy & Big State Facts',
+    videoChannel: 'Learn Bright',
+    historicalPhotos: [
+      {
+        src: '/photos/texas-spindletop-real.jpg',
+        year: 'January 10, 1901',
+        credit: 'John Trost / Library of Congress (Public Domain)',
+        captionAge8:
+          'The REAL 1901 photograph of the Spindletop Lucas Gusher near Beaumont, Texas — blasting a 150-foot black pillar of oil high above the wooden derrick tower!',
+        captionAge5:
+          'A REAL photo from 1901 of the giant Spindletop oil fountain shooting way up into the Texas sky!',
+      },
+    ],
+    deepFacts: [
+      {
+        emoji: '🚗',
+        title: 'Oil Dropped From $2 a Barrel to 3 Cents!',
+        detailAge8:
+          'Spindletop gushed so much oil so fast that oil suddenly became cheaper than drinking water in Beaumont! That affordable fuel helped make Henry Ford’s Model T car affordable for everyday families across America.',
+        detailAge5:
+          'So much oil burst out of Spindletop that it helped power the very first family cars and airplanes!',
+      },
+      {
+        emoji: '⚡',
+        title: 'Texas Has Its Own Power Grid & #1 Wind Power!',
+        detailAge8:
+          'Texas generates over a quarter of ALL wind electricity in the entire United States — with some West Texas wind turbine blades stretching longer than a Boeing 747 wing!',
+        detailAge5:
+          'Some spinning wind turbines in West Texas have white blades longer than a giant jumbo jet’s wings!',
+      },
+      {
+        emoji: '🗺️',
+        title: 'El Paso Is Closer to California Than to Houston!',
+        detailAge8:
+          'Texas is so wide (nearly 800 miles across!) that El Paso in West Texas is closer to San Diego, California than it is to Beaumont or Houston on the east side of Texas!',
+        detailAge5:
+          'Texas is SO wide that driving from one side to the other takes more than 12 whole hours!',
+      },
+    ],
+  },
+  'texas-day-5': {
+    videoUrl: 'https://www.youtube.com/watch?v=2Jpgd8yKpUI',
+    videoTitle: 'Texas Symbols & Space City Overview',
+    videoChannel: 'Homeschool Pop',
+    historicalPhotos: [
+      {
+        src: '/photos/texas-houston-real.jpg',
+        year: 'July 24, 1969',
+        credit: 'NASA Johnson Space Center (Public Domain)',
+        captionAge8:
+          'Real NASA photograph inside Houston’s Mission Control on July 24, 1969 — flight controllers waving flags and cheering in front of the giant glowing flight map as Apollo 11 splashed down safely!',
+        captionAge5:
+          'A real 1969 NASA photo of Houston’s Mission Control team cheering and waving flags when the astronauts made it home!',
+      },
+    ],
+    deepFacts: [
+      {
+        emoji: '🏊',
+        title: 'Astronauts Train Underwater in Houston’s 6.2-Million-Gallon Pool!',
+        detailAge8:
+          'Inside NASA’s Neutral Buoyancy Lab in Houston sits one of the world’s largest indoor pools — holding a full-size replica of the International Space Station underwater so astronauts can practice weightless spacewalks!',
+        detailAge5:
+          'In Houston, astronauts actually practice spacewalks inside a gigantic indoor swimming pool with a full-size space station underwater!',
+      },
+      {
+        emoji: '🐾',
+        title: 'Armadillos Can Hold Their Breath & Walk Underwater!',
+        detailAge8:
+          'Texas’s state small mammal, the nine-banded armadillo, can hold its breath for up to 6 minutes to walk straight across the bottom of a creek — OR gulp air into its stomach to float like a balloon!',
+        detailAge5:
+          'Silly Texas armadillos can jump straight up in the air when surprised AND even swim across creeks!',
+      },
+      {
+        emoji: '🌳',
+        title: 'The Pecan Tree Is Texas’s State Tree!',
+        detailAge8:
+          'Governor James Hogg loved pecan trees so much he asked for a pecan tree to be planted at his grave instead of a stone monument so squirrels and kids could enjoy the nuts forever!',
+        detailAge5:
+          'Texas’s state tree is the yummy pecan tree — great for shade and delicious pecan pie!',
+      },
+    ],
+  },
+
+  // ================= APOLLO 11 =================
+  'apollo-day-1': {
+    videoUrl: 'https://www.youtube.com/watch?v=CbTaDOuSePk',
+    videoTitle: 'Apollo 11 — The First Moon Walk | Things You Wanna Know',
+    videoChannel: 'Nat Geo Kids',
+    historicalPhotos: [
+      {
+        src: '/photos/apollo-saturnv-real.jpg',
+        year: 'July 16, 1969',
+        credit: 'NASA Kennedy Space Center (Public Domain)',
+        captionAge8:
+          'Real NASA photograph of the towering 363-foot Saturn V rocket lifting off Launch Pad 39A in Florida at 9:32 AM on July 16, 1969!',
+        captionAge5:
+          'A REAL NASA photo of the giant Saturn V rocket blasting off with glowing golden fire in 1969!',
+      },
+    ],
+    deepFacts: [
+      {
+        emoji: '🐛',
+        title: 'A Giant "Crawler" Carried Saturn V at 1 MPH!',
+        detailAge8:
+          'Saturn V was assembled indoors inside a building so huge it had its own rain clouds near the ceiling! A 6-million-pound tracked Crawler-Transporter crept along a crushed-rock road at just 1 mile per hour to carry the rocket 3.5 miles to the launch pad.',
+        detailAge5:
+          'A gigantic 8-track monster truck called the Crawler carried the standing rocket super slowly — slower than you walk!',
+      },
+      {
+        emoji: '🧮',
+        title: 'Katherine Johnson Checked the Computer’s Math by Hand!',
+        detailAge8:
+          'NASA mathematician Katherine Johnson calculated orbital paths so accurately that astronauts trusted her hand-checked numbers even more than the brand-new electronic computers!',
+        detailAge5:
+          'NASA math hero Katherine Johnson checked rocket trajectories by hand so astronauts knew their flight path was 100% safe!',
+      },
+      {
+        emoji: '💧',
+        title: '300,000 Gallons of Water Kept the Launch Pad From Melting!',
+        detailAge8:
+          'Seconds before liftoff, NASA flooded the launch pad with 300,000 gallons of water — not just to cool the flames, but to muffle the 204-decibel sound waves so the noise wouldn’t shake the rocket apart!',
+        detailAge5:
+          'That giant white cloud at liftoff wasn’t all smoke — it was mostly steam from 300,000 gallons of water cooling the launch pad!',
+      },
+    ],
+  },
+  'apollo-day-2': {
+    videoUrl: 'https://www.youtube.com/watch?v=CbTaDOuSePk',
+    videoTitle: 'Meet the Apollo 11 Crew & Journey to the Moon',
+    videoChannel: 'Nat Geo Kids',
+    historicalPhotos: [
+      {
+        src: '/photos/apollo-crew-real.jpg',
+        year: 'May 1969',
+        credit: 'NASA (Public Domain)',
+        captionAge8:
+          'The real official NASA portrait of the Apollo 11 crew in their white A7L spacesuits: Neil Armstrong (left), Michael Collins (center), and Buzz Aldrin (right)!',
+        captionAge5:
+          'A real NASA photo of our three Apollo 11 heroes: Neil Armstrong, Michael Collins, and Buzz Aldrin!',
+      },
+    ],
+    deepFacts: [
+      {
+        emoji: '📱',
+        title: 'Your iPad Is Millions of Times More Powerful Than Apollo’s Computer!',
+        detailAge8:
+          'The Apollo Guidance Computer had just 72 kilobytes of read-only memory — a single photo on your iPad takes 50 times more memory than the entire computer that flew humans to the Moon!',
+        detailAge5:
+          'The tablet or phone you’re holding right now is MILLIONS of times faster than the computer that flew Apollo 11 to the Moon!',
+      },
+      {
+        emoji: '🪡',
+        title: 'Spacesuits Were Hand-Sewn by Seamstresses to 1/64th of an Inch!',
+        detailAge8:
+          'Each 21-layer Apollo spacesuit was stitched by hand at Playtex in Delaware using heat-resistant Beta cloth, Mylar insulation, and water-cooled underwear tubes so astronauts didn’t overheat!',
+        detailAge5:
+          'Astronaut spacesuits had 21 protective layers AND cool-water tubes woven inside like tiny wearable air conditioners!',
+      },
+      {
+        emoji: '🎵',
+        title: 'They Brought Cassette Tapes to Listen to in Space!',
+        detailAge8:
+          'Buzz Aldrin brought a tiny Sony cassette player and played Frank Sinatra’s "Fly Me to the Moon" while floating through deep space toward the real Moon!',
+        detailAge5:
+          'Buzz Aldrin actually played the song "Fly Me to the Moon" while really flying to the Moon!',
+      },
+    ],
+  },
+  'apollo-day-3': {
+    videoUrl: 'https://www.youtube.com/watch?v=S9HdPi9Ikhk',
+    videoTitle: 'Restored Apollo 11 Moonwalk — Original NASA Video',
+    videoChannel: 'NASA',
+    historicalPhotos: [
+      {
+        src: '/photos/apollo-eagle-real.jpg',
+        year: 'July 21, 1969',
+        credit: 'Michael Collins / NASA (Public Domain)',
+        captionAge8:
+          'One of the most famous photos ever taken: Michael Collins snapped Eagle soaring above the Moon with a glowing blue half-Earth rising in the black sky behind — every human alive except Michael was in this frame!',
+        captionAge5:
+          'A REAL NASA photo taken by Michael Collins showing the golden Eagle lander with planet Earth shining in the dark sky!',
+      },
+    ],
+    deepFacts: [
+      {
+        emoji: '💓',
+        title: 'Neil Armstrong’s Heartbeat Jumped to 150 BPM!',
+        detailAge8:
+          'Normally calm at 75 beats per minute, Neil’s medical sensors showed his heart racing at 150 beats per minute as he steered Eagle over the boulder field with less than 25 seconds of hover fuel left!',
+        detailAge5:
+          'As Neil dodged giant Moon boulders with seconds of fuel left, his heart beat twice as fast — just like sprinting in a race!',
+      },
+      {
+        emoji: '✏️',
+        title: 'Buzz Aldrin Fixed a Broken Switch With a Felt-Tip Pen!',
+        detailAge8:
+          'When a bulky spacesuit backpack accidentally snapped off the plastic circuit-breaker switch needed to fire Eagle’s liftoff engine, clever Buzz Aldrin jammed the plastic barrel of a felt-tip marker into the slot — and it worked!',
+        detailAge5:
+          'When a tiny button snapped off inside Eagle, smart Buzz Aldrin used the back of a marker pen to push the switch so they could blast off home!',
+      },
+      {
+        emoji: '🪶',
+        title: 'Eagle’s Walls Were as Thin as Two Soda Cans!',
+        detailAge8:
+          'Because there is zero wind or air resistance on the Moon, Eagle didn’t need heavy aerodynamic wings or thick metal — in some spots its aluminum skin was thinner than two stacked soda cans to save weight!',
+        detailAge5:
+          'Because there is no wind in space, Eagle’s shiny walls could be super thin and lightweight — like two soda cans!',
+      },
+    ],
+  },
+  'apollo-day-4': {
+    videoUrl: 'https://www.youtube.com/watch?v=S9HdPi9Ikhk',
+    videoTitle: 'Restored Apollo 11 Moonwalk — Original NASA Footage',
+    videoChannel: 'NASA',
+    historicalPhotos: [
+      {
+        src: '/photos/apollo-footprint-real.jpg',
+        year: 'July 20, 1969',
+        credit: 'Buzz Aldrin / NASA (Public Domain)',
+        captionAge8:
+          'Buzz Aldrin photographed his own crisp ribbed bootprint in the powdery Sea of Tranquility dust so geologists could study how tightly lunar soil packs together!',
+        captionAge5:
+          'A REAL NASA photo of Buzz Aldrin’s boot footprint pressed into gray powdery Moon dust in 1969!',
+      },
+    ],
+    deepFacts: [
+      {
+        emoji: '👃',
+        title: 'Moon Dust Smelled Like Wet Fireplace Ashes!',
+        detailAge8:
+          'When Neil and Buzz climbed back inside Eagle and took off their helmets, gray Moon dust clinging to their boots smelled strongly like damp fireplace ashes or spent sparklers!',
+        detailAge5:
+          'When the astronauts took off their helmets inside Eagle, they noticed Moon dust smelled just like campfire ashes!',
+      },
+      {
+        emoji: '🌕',
+        title: 'The Moon’s Daytime Sky Is Pitch Black!',
+        detailAge8:
+          'Even though the Sun shone blindingly bright on the gray Moon ground, the sky overhead stayed completely black because the Moon has no air atmosphere to scatter blue sunlight like Earth does!',
+        detailAge5:
+          'Even in bright daytime on the Moon, the sky looks pitch-black because there’s no air to turn the sky blue!',
+      },
+      {
+        emoji: '🦘',
+        title: 'Later Apollo Astronauts Actually Drove Electric Moon Cars!',
+        detailAge8:
+          'Apollo 15, 16, and 17 packed foldable battery-powered Lunar Rovers on the side of the lander — driving up to 22 miles across craters and hills at 8 mph!',
+        detailAge5:
+          'On later Moon trips, astronauts folded out real electric Moon buggies and drove right across the dusty craters!',
+      },
+    ],
+  },
+  'apollo-day-5': {
+    videoUrl: 'https://www.youtube.com/watch?v=CbTaDOuSePk',
+    videoTitle: 'Apollo 11 Splashdown & Return to Earth',
+    videoChannel: 'Nat Geo Kids',
+    historicalPhotos: [
+      {
+        src: '/photos/apollo-splashdown-real.jpg',
+        year: 'July 24, 1969',
+        credit: 'NASA (Public Domain)',
+        captionAge8:
+          'Real NASA photograph of Navy divers in yellow rafts helping Neil, Buzz, and Michael out of Command Module Columbia right after splashing down in the Pacific Ocean on July 24, 1969!',
+        captionAge5:
+          'A REAL NASA photo of Navy helpers greeting Neil, Buzz, and Michael right after splashing down in the Pacific Ocean!',
+      },
+    ],
+    deepFacts: [
+      {
+        emoji: '🛂',
+        title: 'The Astronauts Had to Fill Out a Customs Form for Moon Rocks!',
+        detailAge8:
+          'As a playful joke when landing back in Hawaii, U.S. Customs asked Neil, Buzz, and Michael to sign an official travel form: Departed from "Moon", Arriving at "Honolulu", Cargo Declared: "Moon rock and Moon dust samples"!',
+        detailAge5:
+          'Funny joke: when the astronauts returned to Earth, airport officers had them sign a travel form saying they flew in from "THE MOON" carrying "Moon rocks"!',
+      },
+      {
+        emoji: '🚐',
+        title: 'Three Weeks Inside a Shiny Silver Airstream Trailer!',
+        detailAge8:
+          'Just in case unknown Moon germs existed (there weren’t any!), the three heroes spent 21 days quarantined inside a custom silver Airstream camper aboard USS Hornet and then in Houston — waving to cheering crowds through the glass window!',
+        detailAge5:
+          'Just to be extra safe from imaginary "Moon germs", the astronauts hung out in a shiny silver camper for 3 weeks while doctors checked them!',
+      },
+      {
+        emoji: '🏛️',
+        title: 'You Can See the Real Columbia Capsule Today!',
+        detailAge8:
+          'The actual scorched Command Module Columbia that flew around the Moon and plunged through 5,000°F reentry heat is preserved on display at the Smithsonian National Air and Space Museum in Washington, D.C.!',
+        detailAge5:
+          'You can still see the real Apollo 11 spaceship Columbia up close at the Smithsonian museum in Washington, D.C.!',
+      },
+    ],
+  },
+};

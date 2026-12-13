@@ -18,6 +18,9 @@ describe('History Segments Data Integrity', () => {
 
         expect(mission.slides.length).toBeGreaterThanOrEqual(4);
         expect(mission.questions.length).toBeGreaterThanOrEqual(4);
+        expect(mission.historicalPhotos?.length).toBeGreaterThanOrEqual(1);
+        expect(mission.deepFacts?.length).toBeGreaterThanOrEqual(3);
+        expect(mission.videoUrl).toBeTruthy();
 
         for (const slide of mission.slides) {
           expect(slide.textAge8.length).toBeGreaterThan(25);

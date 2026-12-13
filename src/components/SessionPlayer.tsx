@@ -83,6 +83,9 @@ export function SessionPlayer({
 
   const [stage, setStage] = useState<SessionStage>(initialStage);
   const [slideIndex, setSlideIndex] = useState(0);
+  const [mediaTab, setMediaTab] = useState<'storybook' | 'photo' | 'video'>('storybook');
+  const [photoIndex, setPhotoIndex] = useState(0);
+  const [factIndex, setFactIndex] = useState(0);
   const [miniMoviePlaying, setMiniMoviePlaying] = useState(false);
   const [isSpeaking, setIsSpeaking] = useState(false);
   const miniMovieRef = useRef(false);
@@ -296,6 +299,7 @@ export function SessionPlayer({
     if (miniMoviePlaying) {
       stopAllNarration();
     } else {
+      setMediaTab('storybook');
       miniMovieRef.current = true;
       setMiniMoviePlaying(true);
       startMiniMovieFrom(slideIndex);
@@ -414,6 +418,10 @@ export function SessionPlayer({
   };
 
   const currentSlide = mission?.slides[slideIndex];
+  const historicalPhotos = mission?.historicalPhotos ?? [];
+  const activePhoto = historicalPhotos[photoIndex] ?? historicalPhotos[0];
+  const deepFacts = mission?.deepFacts ?? [];
+  const activeDeepFact = deepFacts[factIndex] ?? deepFacts[0];
   const currentCardBox: LeitnerBox = activeQuestionObj
     ? (profile.reviews[activeQuestionObj.question.cardId]?.box ?? 1)
     : 1;
@@ -473,29 +481,167 @@ export function SessionPlayer({
       {stage === 'story' && mission && currentSlide && (
         <section className="story-stage">
           <div>
+            {/* Visual Media Switcher: Storybook Art vs Real Historical Photos vs Real Video */}
+            {(historicalPhotos.length > 0 || videoUrl) && (
+              <div className="media-tab-bar" role="tablist" aria-label="Visual learning mode">
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={mediaTab === 'storybook'}
+                  className={`media-tab-btn ${mediaTab === 'storybook' ? 'active' : ''}`}
+                  onClick={() => {
+                    playTap(soundEnabled);
+                    setMediaTab('storybook');
+                  }}
+                >
+                  🎨 Storybook Art
+                </button>
+                {historicalPhotos.length > 0 && (
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={mediaTab === 'photo'}
+                    className={`media-tab-btn ${mediaTab === 'photo' ? 'active' : ''}`}
+                    onClick={() => {
+                      playTap(soundEnabled);
+                      stopAllNarration();
+                      setMediaTab('photo');
+                    }}
+                  >
+                    📸 Real Photo{historicalPhotos.length > 1 ? `s (${historicalPhotos.length})` : ''}
+                  </button>
+                )}
+                {videoUrl && (
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={mediaTab === 'video'}
+                    className={`media-tab-btn ${mediaTab === 'video' ? 'active' : ''}`}
+                    onClick={() => {
+                      playTap(soundEnabled);
+                      stopAllNarration();
+                      setMediaTab('video');
+                    }}
+                  >
+                    🎬 Watch Video
+                  </button>
+                )}
+              </div>
+            )}
+
             <div className="scene-frame">
-              <SceneIllustration
-                id={currentSlide.illustrationId}
-                cameraFocus={currentSlide.cameraFocus}
-                hotspots={currentSlide.hotspots}
-                ageMode={profile.ageMode}
-                soundEnabled={soundEnabled}
-                animate
-                kenBurns={miniMoviePlaying || isSpeaking}
-              />
-              {(miniMoviePlaying || isSpeaking) && (
-                <div className="speaking-pill">
-                  <span className="eq-bars" aria-hidden="true">
-                    <span />
-                    <span />
-                    <span />
-                  </span>
-                  <span>{miniMoviePlaying ? 'Playing Mini-Movie...' : 'Reading Aloud...'}</span>
+              {mediaTab === 'storybook' && (
+                <>
+                  <SceneIllustration
+                    id={currentSlide.illustrationId}
+                    cameraFocus={currentSlide.cameraFocus}
+                    hotspots={currentSlide.hotspots}
+                    ageMode={profile.ageMode}
+                    soundEnabled={soundEnabled}
+                    animate
+                    kenBurns={miniMoviePlaying || isSpeaking}
+                  />
+                  {(miniMoviePlaying || isSpeaking) && (
+                    <div className="speaking-pill">
+                      <span className="eq-bars" aria-hidden="true">
+                        <span />
+                        <span />
+                        <span />
+                      </span>
+                      <span>{miniMoviePlaying ? 'Playing Mini-Movie...' : 'Reading Aloud...'}</span>
+                    </div>
+                  )}
+                  {currentSlide.hotspots && currentSlide.hotspots.length > 0 && !(miniMoviePlaying || isSpeaking) && (
+                    <div className="hotspot-hint-pill">
+                      👆 Tap {currentSlide.hotspots.length} glowing pins on the picture!
+                    </div>
+                  )}
+                </>
+              )}
+
+              {mediaTab === 'photo' && activePhoto && (
+                <div className="real-photo-stage">
+                  <img
+                    src={activePhoto.src}
+                    alt={isAge5 ? activePhoto.captionAge5 : activePhoto.captionAge8}
+                    className="real-photo-img"
+                  />
+                  <div className="real-photo-badge">
+                    📸 REAL HISTORY PHOTO • {activePhoto.year}
+                  </div>
+                  <div className="real-photo-caption">
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 10 }}>
+                      <p style={{ margin: 0 }}>
+                        {isAge5 ? activePhoto.captionAge5 : activePhoto.captionAge8}
+                      </p>
+                      <button
+                        type="button"
+                        className="hotspot-mini-btn"
+                        aria-label="Read photo caption aloud"
+                        onClick={() =>
+                          speak(isAge5 ? activePhoto.captionAge5 : activePhoto.captionAge8)
+                        }
+                      >
+                        <Volume2 size={15} />
+                      </button>
+                    </div>
+                    <div style={{ fontSize: '0.74rem', opacity: 0.8, marginTop: 4 }}>
+                      Archive Credit: {activePhoto.credit}
+                    </div>
+                    {historicalPhotos.length > 1 && (
+                      <div style={{ display: 'flex', gap: 6, marginTop: 8 }}>
+                        {historicalPhotos.map((ph, idx) => (
+                          <button
+                            key={ph.src}
+                            type="button"
+                            className={`pill-tab ${idx === photoIndex ? 'active' : ''}`}
+                            style={{ minHeight: 30, padding: '3px 10px', fontSize: '0.78rem' }}
+                            onClick={() => {
+                              playTap(soundEnabled);
+                              setPhotoIndex(idx);
+                            }}
+                          >
+                            Photo {idx + 1}
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
                 </div>
               )}
-              {currentSlide.hotspots && currentSlide.hotspots.length > 0 && !(miniMoviePlaying || isSpeaking) && (
-                <div className="hotspot-hint-pill">
-                  👆 Tap {currentSlide.hotspots.length} glowing pins on the picture!
+
+              {mediaTab === 'video' && videoUrl && (
+                <div className="inline-video-stage">
+                  {youtubeEmbed ? (
+                    <iframe
+                      src={youtubeEmbed}
+                      title={mission.videoTitle ?? `${mission.title} History Video`}
+                      className="inline-video-iframe"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
+                    />
+                  ) : (
+                    <div className="scene-fallback">
+                      <span className="scene-fallback-emoji">🎬</span>
+                      <a href={videoUrl} target="_blank" rel="noreferrer" className="kid-btn gold">
+                        Open History Video ↗
+                      </a>
+                    </div>
+                  )}
+                  <div className="inline-video-bar">
+                    <span>
+                      🎬 <strong>{mission.videoTitle ?? 'Curated History Video'}</strong>
+                      {mission.videoChannel ? ` • ${mission.videoChannel}` : ''}
+                    </span>
+                    <a
+                      href={videoUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      style={{ color: '#fde047', fontWeight: 800, fontSize: '0.82rem', textDecoration: 'none' }}
+                    >
+                      Open in YouTube ↗
+                    </a>
+                  </div>
                 </div>
               )}
             </div>
@@ -513,6 +659,7 @@ export function SessionPlayer({
                     aria-label={`Go to scene ${idx + 1}`}
                     onClick={() => {
                       stopAllNarration();
+                      setMediaTab('storybook');
                       setSlideIndex(idx);
                     }}
                     style={{
@@ -534,6 +681,53 @@ export function SessionPlayer({
                 childName={profile.name}
                 soundEnabled={soundEnabled}
               />
+            )}
+
+            {/* Bonus Mega Fun Facts Deck */}
+            {deepFacts.length > 0 && activeDeepFact && (
+              <div className="deep-facts-deck">
+                <div className="deep-facts-head">
+                  <span>
+                    🤩 <strong>Bonus Fun Facts ({factIndex + 1}/{deepFacts.length})</strong>
+                  </span>
+                  <div style={{ display: 'flex', gap: 6 }}>
+                    <button
+                      type="button"
+                      className="mini-speak-btn"
+                      aria-label="Read fun fact aloud"
+                      onClick={() =>
+                        speak(
+                          `${activeDeepFact.title}. ${
+                            isAge5 ? activeDeepFact.detailAge5 : activeDeepFact.detailAge8
+                          }`,
+                        )
+                      }
+                    >
+                      <Volume2 size={15} />
+                    </button>
+                    <button
+                      type="button"
+                      className="pill-tab active"
+                      style={{ minHeight: 32, padding: '4px 11px', fontSize: '0.82rem' }}
+                      onClick={() => {
+                        playTap(soundEnabled);
+                        setFactIndex((i) => (i + 1) % deepFacts.length);
+                      }}
+                    >
+                      Next Fact →
+                    </button>
+                  </div>
+                </div>
+                <div className="deep-fact-body">
+                  <span style={{ fontSize: '1.55rem', flexShrink: 0 }}>{activeDeepFact.emoji}</span>
+                  <div>
+                    <div style={{ fontWeight: 800, marginBottom: 2 }}>{activeDeepFact.title}</div>
+                    <div style={{ fontSize: '0.92rem', lineHeight: 1.46, color: 'var(--text-main)' }}>
+                      {isAge5 ? activeDeepFact.detailAge5 : activeDeepFact.detailAge8}
+                    </div>
+                  </div>
+                </div>
+              </div>
             )}
           </div>
 
@@ -644,6 +838,7 @@ export function SessionPlayer({
                   onClick={() => {
                     stopAllNarration();
                     playTap(soundEnabled);
+                    setMediaTab('storybook');
                     setSlideIndex((i) => i + 1);
                   }}
                 >

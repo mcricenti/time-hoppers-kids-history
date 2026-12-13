@@ -128,6 +128,21 @@ export interface QuizQuestion {
   explanationAge5: string;
 }
 
+export interface HistoricalPhoto {
+  src: string;
+  captionAge8: string;
+  captionAge5: string;
+  year: string;
+  credit: string;
+}
+
+export interface DeepFact {
+  emoji: string;
+  title: string;
+  detailAge8: string;
+  detailAge5: string;
+}
+
 export interface Mission {
   id: string;
   dayNumber: number;
@@ -139,6 +154,10 @@ export interface Mission {
   locationLabel?: string;
   yearLabel?: string;
   videoUrl?: string;
+  videoTitle?: string;
+  videoChannel?: string;
+  historicalPhotos?: HistoricalPhoto[];
+  deepFacts?: DeepFact[];
   slides: StorySlide[];
   questions: QuizQuestion[];
 }
