@@ -1,3 +1,9 @@
+import {
+  getSelectedFamilyVoice,
+  playWithFamilyVoice,
+  stopFamilyVoiceAudio,
+} from './familyVoice';
+
 let cachedVoices: SpeechSynthesisVoice[] = [];
 let voicesListenerAttached = false;
 /** Module-level reference prevents Chrome & Safari from garbage-collecting utterances mid-speech. */
@@ -54,6 +60,7 @@ export function getSpeechDebugInfo(): { supported: boolean; voiceCount: number; 
 }
 
 export function stopSpeaking(): void {
+  stopFamilyVoiceAudio();
   clearKeepAlive();
   activeUtterance = null;
   if (!isSpeechSupported()) return;
@@ -131,6 +138,35 @@ export function speak(
   }
 
   stopSpeaking();
+
+  const familyVoice = getSelectedFamilyVoice();
+  if (familyVoice && familyVoice.provider !== 'browser') {
+    lastSpeechStatus = `family-voice:${familyVoice.displayName}`;
+    void playWithFamilyVoice(cleaned, {
+      rate: options?.rate ?? 0.95,
+      onStart: () => {
+        lastSpeechStatus = 'speaking-family-voice';
+      },
+      onEnd: () => {
+        lastSpeechStatus = 'done';
+        options?.onEnd?.();
+      },
+      onFallback: () => {
+        lastSpeechStatus = 'fallback-browser';
+        try {
+          const utt = new SpeechSynthesisUtterance(cleaned);
+          utt.lang = 'en-US';
+          utt.rate = options?.rate ?? 0.95;
+          utt.onend = () => options?.onEnd?.();
+          utt.onerror = () => options?.onError?.();
+          window.speechSynthesis.speak(utt);
+        } catch {
+          options?.onError?.();
+        }
+      },
+    });
+    return;
+  }
 
   try {
     if (window.speechSynthesis.paused) {

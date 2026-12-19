@@ -1,9 +1,17 @@
 import { useEffect, useState } from 'react';
-import { Lock, RotateCcw, Volume2, X } from 'lucide-react';
+import { Lock, RefreshCw, RotateCcw, Volume2, X } from 'lucide-react';
 import type { AgeMode, AppState, HistorySegment } from '../types/history';
 import { getSegmentMastery } from '../utils/srs';
 import { getAudioDebugState, playFanfare, unlockAudio } from '../utils/sound';
 import { getSpeechDebugInfo, speak } from '../utils/speech';
+import {
+  type FamilyVoiceProfile,
+  fetchFamilyVoices,
+  getCachedFamilyVoices,
+  getSelectedFamilyVoice,
+  setSelectedFamilyVoice,
+  syncFamilyVoicesFromGoogle,
+} from '../utils/familyVoice';
 
 interface ParentModalProps {
   state: AppState;
@@ -34,6 +42,17 @@ export function ParentModal({
   const [confirmResetAll, setConfirmResetAll] = useState(false);
   const [confirmResetId, setConfirmResetId] = useState<string | null>(null);
   const [audioDiag, setAudioDiag] = useState<string | null>(null);
+  const [familyVoices, setFamilyVoices] = useState<FamilyVoiceProfile[]>(() => getCachedFamilyVoices());
+  const [selectedVoiceId, setSelectedVoiceId] = useState<string>(
+    () => getSelectedFamilyVoice()?.id || 'browser-default',
+  );
+  const [syncingVoices, setSyncingVoices] = useState(false);
+
+  useEffect(() => {
+    fetchFamilyVoices()
+      .then((list) => setFamilyVoices(list))
+      .catch(() => {});
+  }, []);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -110,6 +129,49 @@ export function ParentModal({
               </div>
 
               <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+                <select
+                  className="input-field"
+                  style={{ width: 'auto', minWidth: 190, padding: '6px 12px', fontSize: '0.88rem' }}
+                  value={selectedVoiceId}
+                  onChange={(e) => {
+                    const id = e.target.value;
+                    setSelectedVoiceId(id);
+                    const match = familyVoices.find((v) => v.id === id) ?? null;
+                    setSelectedFamilyVoice(match);
+                  }}
+                >
+                  <option value="browser-default">Device Narrator (Offline)</option>
+                  {familyVoices
+                    .filter((v) => v.provider !== 'browser')
+                    .map((v) => (
+                      <option key={v.id} value={v.id}>
+                        {v.provider === 'gemini-replicated' ? `❤️ ${v.displayName}` : v.displayName}
+                      </option>
+                    ))}
+                </select>
+                <button
+                  type="button"
+                  className="kid-btn soft"
+                  style={{ minHeight: 40, padding: '6px 14px', fontSize: '0.88rem' }}
+                  disabled={syncingVoices}
+                  onClick={async () => {
+                    setSyncingVoices(true);
+                    try {
+                      const res = await syncFamilyVoicesFromGoogle();
+                      setFamilyVoices(res.voices);
+                      const active = getSelectedFamilyVoice();
+                      if (active) setSelectedVoiceId(active.id);
+                      setAudioDiag(`✅ Synced ${res.totalRemote} parent voice(s) from Google!`);
+                    } catch (err) {
+                      setAudioDiag(err instanceof Error ? err.message : 'Could not sync voices.');
+                    } finally {
+                      setSyncingVoices(false);
+                    }
+                  }}
+                >
+                  <RefreshCw size={15} />
+                  <span>{syncingVoices ? 'Syncing...' : 'Sync Voices from Google'}</span>
+                </button>
                 <button
                   type="button"
                   className="kid-btn soft"
