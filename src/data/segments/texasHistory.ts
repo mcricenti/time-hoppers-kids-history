@@ -237,9 +237,9 @@ export const texasHistorySegment: HistorySegment = {
             meaningAge5: 'An independent country where people pick their own president and leaders!',
           },
           textAge8:
-            'Built in 1718 as Mission San Antonio de Valero, the stone fortress got the nickname "The Alamo" — the Spanish word for cottonwood trees growing beside it! In 1836, Texans wanted self-government and independence from Mexico’s harsh ruler, General Santa Anna.',
+            'The Alamo was built in 1718 as a church and home called Mission San Antonio de Valero. Later, Spanish soldiers from a town called Álamo de Parras lived there. Their nickname, "the Alamo company," is the most likely reason for the name. ("Álamo" is also the Spanish word for a cottonwood tree.) In 1836, Texans wanted to be free from Mexico’s ruler, General Santa Anna.',
           textAge5:
-            'In San Antonio stands a famous old stone building called the Alamo — named after the shady cottonwood trees around it! In 1836, Texans stood together hoping to start their own free country.',
+            'In San Antonio stands a famous old stone building called the Alamo! It got its name from soldiers who came from a town called Álamo. In 1836, Texans stood together hoping to start their own free country.',
           funFact: 'Tap the Alamo’s curved top and the Lone Star flag above for cool secrets!',
         },
         {
@@ -313,11 +313,11 @@ export const texasHistorySegment: HistorySegment = {
           id: 'tx2-q3',
           cardId: 'texas-alamo-meaning',
           type: 'true-false',
-          promptAge8: 'Fact or Fib: The nickname "Alamo" comes from the Spanish word for the cottonwood trees growing near the mission.',
+          promptAge8: 'Fact or Fib: The Alamo most likely got its name from Spanish soldiers who came from a town called Álamo de Parras.',
           promptAge5: 'Fact or Fib: Texas is nicknamed the "Lone Star State" because its flag has one big white star.',
           correctBool: true,
           explanationAge8:
-            'Fact! "Álamo" means cottonwood tree in Spanish — and soldiers stationed there in the 1800s also came from Alamo de Parras!',
+            'Fact! Soldiers from Álamo de Parras were stationed there starting around 1803, and people called them "the Alamo company." Some people think cottonwood trees (álamos in Spanish) gave the name, but the soldiers are the more likely reason.',
           explanationAge5:
             'Fact! One single bright white star gives Texas the nickname "The Lone Star State"!',
         },
@@ -580,9 +580,9 @@ export const texasHistorySegment: HistorySegment = {
           illustrationId: 'texas-spindletop',
           cameraFocus: 'top',
           textAge8:
-            'Higgins teamed up with mining engineer Anthony Lucas and drilling brothers Al and Curt Hamill. At 1,020 feet down on January 10, 1901, the ground rumbled like a freight train, six tons of iron pipe shot skyward, and a roaring 150-foot fountain of oil erupted into the Texas sky!',
+            'Higgins teamed up with mining engineer Anthony Lucas and drilling brothers Al and Curt Hamill. At 1,139 feet down on January 10, 1901, the ground rumbled like a freight train, six tons of iron pipe shot skyward, and a roaring 150-foot fountain of oil erupted into the Texas sky!',
           textAge5:
-            'On January 10, 1901, after drilling 1,000 feet down — WHOOSH! The ground rumbled and a 150-foot fountain of "Black Gold" oil blasted high into the sunny sky!',
+            'On January 10, 1901, after drilling more than 1,000 feet down — WHOOSH! The ground rumbled and a 150-foot fountain of "Black Gold" oil blasted high into the sunny sky!',
         },
         {
           id: 'tx4-s3',
@@ -742,13 +742,13 @@ export const texasHistorySegment: HistorySegment = {
         },
         {
           id: 'tx5-s2',
-          title: 'The Very First Word Spoken From the Moon!',
+          title: 'The First Word of the Landing Message!',
           illustrationId: 'texas-space',
           cameraFocus: 'center-zoom',
           textAge8:
-            'On July 20, 1969, when Apollo 11 touched down on the Moon, what was the VERY FIRST word Neil Armstrong radioed back to Earth? "Houston!" — "Houston, Tranquility Base here. The Eagle has landed!" Flight controllers in Texas cheered and waved tiny American flags!',
+            'On July 20, 1969, Apollo 11 landed on the Moon. Buzz Aldrin called out "Contact light!" as the lander touched down. Then Neil Armstrong sent the big news. His message started with one word: "Houston!" He said, "Houston, Tranquility Base here. The Eagle has landed!" People in Mission Control in Texas cheered!',
           textAge5:
-            'When astronauts landed on the Moon in 1969, the VERY FIRST word they said to Earth was "HOUSTON!" — and everyone in Texas jumped up and cheered!',
+            'When astronauts landed on the Moon in 1969, their big "We landed!" message started with the word "HOUSTON!" Everyone in Texas cheered!',
         },
         {
           id: 'tx5-s3',
@@ -777,8 +777,8 @@ export const texasHistorySegment: HistorySegment = {
           id: 'tx5-q1',
           cardId: 'texas-houston-moon-word',
           type: 'multiple-choice',
-          promptAge8: 'What Texas city’s name was the very first word spoken from the surface of the Moon in 1969?',
-          promptAge5: 'Which Texas city has NASA’s famous Mission Control and was the first word spoken from the Moon?',
+          promptAge8: 'Which Texas city’s name was the first word of Neil Armstrong’s "The Eagle has landed" message in 1969?',
+          promptAge5: 'Which Texas city has NASA’s famous Mission Control?',
           options: [
             { id: 'a', labelAge8: 'El Paso', labelAge5: 'El Paso', emoji: '🏜️' },
             { id: 'b', labelAge8: 'Houston', labelAge5: 'Houston!', emoji: '🛰️' },

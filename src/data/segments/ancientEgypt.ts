@@ -4,7 +4,7 @@ export const ancientEgyptSegment: HistorySegment = {
   id: 'ancient-egypt',
   title: 'Ancient Egypt',
   era: '3100 BCE – 30 BCE',
-  yearsAgoLabel: '3,000 to 5,000 years ago',
+  yearsAgoLabel: '2,000 to 5,000 years ago',
   regionLabel: 'Nile River • North Africa',
   subtitle: 'Pyramids, Pharaohs, Sacred Cats & Secret Writing',
   emoji: '🐪',
@@ -617,7 +617,7 @@ export const ancientEgyptSegment: HistorySegment = {
             'Egyptians honored Bastet — the joyful cat-headed goddess of home, music, and protection — and named cats using onomatopoeia (a word that sounds like the noise it makes): "Miu", spelled with hieroglyphs for M-I-W!',
           textAge5:
             'The Ancient Egyptian word for cat was "Miu" — pronounced just like "MEOW!" Even 4,000 years ago, cats talked the exact same way!',
-          funFact: 'Archaeologists even found tiny mummified pet cats buried with bowls of milk for the afterlife!',
+          funFact: 'Archaeologists have found huge ancient cat cemeteries in Egypt holding thousands of mummified cats!',
         },
       ],
       questions: [
@@ -781,7 +781,7 @@ export const ancientEgyptSegment: HistorySegment = {
           illustrationId: 'egypt-hieroglyphs',
           cameraFocus: 'right',
           textAge8:
-            'After ancient temples closed, the ability to read hieroglyphics was lost for 1,400 years! Then in 1799, the Rosetta Stone was uncovered with the SAME decree written in Hieroglyphics, Demotic, and Ancient Greek. By matching the Greek royal names "Ptolemy" and "Cleopatra" to the oval cartouches, French linguist Jean-François Champollion cracked the code in 1822!',
+            'After ancient temples closed, the ability to read hieroglyphics was lost for 1,400 years! Then in 1799, the Rosetta Stone was uncovered with the SAME decree written in Hieroglyphics, Demotic, and Ancient Greek. By matching the Greek royal name "Ptolemy" on the stone to its oval cartouche, plus the name "Cleopatra" from another stone called the Philae Obelisk, French linguist Jean-François Champollion cracked the code in 1822!',
           textAge5:
             'For 1,400 years nobody could read hieroglyphics! Then explorers found the Rosetta Stone with Greek letters AND Egyptian pictures of the same royal names — unlocking the secret code!',
           funFact: 'When Champollion solved the final clue in Paris in 1822, he ran to his brother’s office shouting "Je tiens mon affaire!" ("I’ve got it!")!',
@@ -818,7 +818,7 @@ export const ancientEgyptSegment: HistorySegment = {
           ],
           correctOptionId: 'b',
           explanationAge8:
-            'Brilliant code-breaking! Matching royal names like Ptolemy and Cleopatra between Greek and the oval cartouches proved hieroglyphs stood for sounds as well as ideas!',
+            'Brilliant code-breaking! Matching the name Ptolemy on the Rosetta Stone (and Cleopatra on the Philae Obelisk) between Greek and the oval cartouches proved hieroglyphs stood for sounds as well as ideas!',
           explanationAge5:
             'Smart detective work! Matching a language scholars already knew with the royal ovals unlocked every picture!',
         },

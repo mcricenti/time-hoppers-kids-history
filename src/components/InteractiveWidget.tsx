@@ -745,7 +745,7 @@ export function InteractiveWidget({
         { name: 'Bluebonnet (Flower)', emoji: '🪻', fact: 'Blankets Texas highways in bright blue-purple petals every spring!' },
         { name: 'Nine-Banded Armadillo', emoji: '🐾', fact: 'Texas’s small state mammal — wears flexible bony armor plates and can jump straight up when startled!' },
         { name: 'Northern Mockingbird', emoji: '🐦', fact: 'State bird of Texas — can copy over 200 different bird songs!' },
-        { name: 'Houston Mission Control', emoji: '🛰️', fact: '"Houston" was the very first word spoken from the surface of the Moon in 1969!' },
+        { name: 'Houston Mission Control', emoji: '🛰️', fact: 'Neil Armstrong’s 1969 landing message began with "Houston"!' },
       ];
       return (
         <div className="widget-box">
@@ -772,7 +772,7 @@ export function InteractiveWidget({
 
     case 'apollo-rocket-stages': {
       const stages = [
-        { name: 'Stage 1 (Bottom • 5 F-1 Engines)', emoji: '🔥', info: 'Burned 20 tons of fuel PER SECOND for 2.5 minutes to lift 6.5 million pounds off Florida!' },
+        { name: 'Stage 1 (Bottom • 5 F-1 Engines)', emoji: '🔥', info: 'Burned about 14 tons of fuel PER SECOND for about 2.5 minutes to lift 6.5 million pounds off Florida!' },
         { name: 'Stage 2 (Middle • 5 J-2 Engines)', emoji: '🚀', info: 'Took over once Stage 1 dropped away, pushing Apollo 11 almost into Earth orbit!' },
         { name: 'Stage 3 (Moon Slingshot)', emoji: '🌍', info: 'Fired twice — first to enter orbit, then a huge boost ("TLI") shooting them 24,000 mph toward the Moon!' },
         { name: 'Top Spacecraft (Columbia + Eagle)', emoji: '🛸', info: 'Only this tiny top cone & spider-legged lander actually flew all the way to the Moon!' },

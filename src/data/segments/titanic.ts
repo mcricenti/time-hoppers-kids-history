@@ -359,7 +359,7 @@ export const titanicSegment: HistorySegment = {
               leftEmoji: '🔥',
               leftAge8: 'Bottom Boiler Rooms',
               leftAge5: 'Boiler Basement',
-              rightAge8: '29 coal furnaces making steam power',
+              rightAge8: '29 boilers with 159 coal furnaces making steam',
               rightAge5: 'Hot furnaces making steam go!',
             },
             {
@@ -611,7 +611,7 @@ export const titanicSegment: HistorySegment = {
           cameraFocus: 'left',
           widgetId: 'titanic-lifeboats-math',
           textAge8:
-            'Designer Thomas Andrews had originally suggested 64 lifeboats, yet outdated 1894 British shipping laws only required 16! Titanic carried 20 boats — legally MORE than required, yet only enough for 1,178 of the 2,224 people aboard. Sadly, over 1,500 people perished before help could arrive.',
+            'Shipbuilder Alexander Carlisle had once planned room for 64 lifeboats, yet outdated 1894 British shipping laws only required 16! Titanic carried 20 boats — legally MORE than required, yet only enough for 1,178 of the 2,224 people aboard. Sadly, over 1,500 people perished before help could arrive.',
           textAge5:
             'Old ship rules were way out of date, so Titanic only carried 20 lifeboats — only enough seats for about half the people. Crew members helped mothers and children climb safely into the wooden boats.',
         },

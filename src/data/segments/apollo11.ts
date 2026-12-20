@@ -92,7 +92,7 @@ export const apollo11Segment: HistorySegment = {
           illustrationId: 'apollo-saturnv',
           cameraFocus: 'top',
           textAge8:
-            'After circling Earth once to check every switch, Stage 3 fired again — boosting Apollo 11 to 24,200 mph (more than 30 times faster than a passenger jet!) to escape Earth’s gravity and coast 238,900 miles toward the Moon.',
+            'After circling Earth one and a half times to check every switch, Stage 3 fired again — boosting Apollo 11 to 24,200 mph (more than 30 times faster than a passenger jet!) to escape Earth’s gravity and coast 238,900 miles toward the Moon.',
           textAge5:
             'One more rocket boost zipped Apollo 11 faster than 30 airplanes combined — aiming straight for the glowing silver Moon!',
         },
@@ -738,7 +738,7 @@ export const apollo11Segment: HistorySegment = {
           cameraFocus: 'center-zoom',
           widgetId: 'apollo-splashdown-seq',
           textAge8:
-            'Hitting Earth’s atmosphere at nearly 25,000 mph — faster than a meteor — turned the air outside Columbia into a glowing orange fireball! Inside, the thick bottom heat shield kept Neil, Buzz, and Michael safe and comfortable.',
+            'Hitting Earth’s atmosphere at nearly 25,000 mph — about as fast as the slowest shooting stars — turned the air outside Columbia into a glowing orange fireball! Inside, the thick bottom heat shield kept Neil, Buzz, and Michael safe and comfortable.',
           textAge5:
             'Zooming back into Earth’s air made bright glowing sparks outside the window, while Columbia’s strong bottom shield kept the astronauts safe and cool!',
         },
@@ -758,7 +758,7 @@ export const apollo11Segment: HistorySegment = {
           illustrationId: 'apollo-splashdown',
           cameraFocus: 'right',
           textAge8:
-            'Five more Apollo crews walked on the Moon — even driving electric Moon buggies! Apollo’s breakthroughs helped create microchips, cordless tools, GPS satellites, weather forecasting, the International Space Station, and today’s Artemis missions preparing to send astronauts back to the Moon and onward to Mars!',
+            'Five more Apollo crews walked on the Moon — even driving electric Moon buggies! Apollo’s guidance computer was one of the first to use tiny computer chips, which helped those chips catch on. Engineers also learned lessons that helped later spacecraft, like today’s Artemis missions preparing to send astronauts back to the Moon and onward to Mars!',
           textAge5:
             'After Apollo 11, astronauts even drove electric Moon buggies! Today’s space scientists are building brand-new Artemis rockets to return to the Moon and one day visit Mars!',
         },
