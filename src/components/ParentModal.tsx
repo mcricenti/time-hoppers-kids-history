@@ -1,9 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Lock, RefreshCw, RotateCcw, Volume2, X } from 'lucide-react';
 import type { AgeMode, AppState, HistorySegment } from '../types/history';
 import { getSegmentMastery } from '../utils/srs';
 import { getAudioDebugState, playFanfare, unlockAudio } from '../utils/sound';
 import { getSpeechDebugInfo, speak } from '../utils/speech';
+import { backupFileName, createBackupText, parseBackupText } from '../utils/storage';
 import {
   type FamilyVoiceProfile,
   fetchFamilyVoices,
@@ -12,16 +13,24 @@ import {
   setSelectedFamilyVoice,
   syncFamilyVoicesFromGoogle,
 } from '../utils/familyVoice';
+import {
+  type GateState,
+  checkParentAnswer,
+  createParentChallenge,
+  isGateLocked,
+  registerGateFailure,
+} from '../utils/parentGate';
 
 interface ParentModalProps {
   state: AppState;
   segments: HistorySegment[];
   onClose: () => void;
   onUpdateProfile: (profileId: string, patch: { name?: string; avatar?: string; ageMode?: AgeMode }) => void;
-  onToggleAutoNarrateAge5: () => void;
+  onToggleAutoNarrate: () => void;
   onSetVideoUrl: (missionId: string, url: string) => void;
   onResetProfile: (profileId: string) => void;
   onResetAll: () => void;
+  onRestoreBackup: (state: AppState) => void;
 }
 
 const AVATAR_CHOICES = ['🧭', '🦁', '🚀', '🦕', '👑', '⚓', '🐙', '🌟'];
@@ -31,15 +40,58 @@ export function ParentModal({
   segments,
   onClose,
   onUpdateProfile,
-  onToggleAutoNarrateAge5,
+  onToggleAutoNarrate,
   onSetVideoUrl,
   onResetProfile,
   onResetAll,
+  onRestoreBackup,
 }: ParentModalProps) {
   const [unlocked, setUnlocked] = useState(false);
   const [answer, setAnswer] = useState('');
   const [gateError, setGateError] = useState(false);
+  const [challenge, setChallenge] = useState(() => createParentChallenge());
+  const [gateState, setGateState] = useState<GateState>({ failures: 0, lockedUntil: null });
+  const [now, setNow] = useState(() => Date.now());
+  const locked = isGateLocked(gateState, now);
+
+  useEffect(() => {
+    if (gateState.lockedUntil === null) return;
+    const id = window.setInterval(() => setNow(Date.now()), 1000);
+    return () => window.clearInterval(id);
+  }, [gateState.lockedUntil]);
   const [confirmResetAll, setConfirmResetAll] = useState(false);
+  const [backupMessage, setBackupMessage] = useState<string | null>(null);
+  const [pendingRestore, setPendingRestore] = useState<AppState | null>(null);
+  const restoreInputRef = useRef<HTMLInputElement>(null);
+
+  const handleSaveBackup = () => {
+    try {
+      const blob = new Blob([createBackupText(state)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = backupFileName();
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      setBackupMessage('Backup saved. Keep it in Files, iCloud Drive, or email it to yourself.');
+    } catch {
+      setBackupMessage('Could not make the backup file on this device.');
+    }
+  };
+
+  const handleRestoreFile = async (file: File | undefined) => {
+    if (!file) return;
+    const restored = parseBackupText(await file.text());
+    if (!restored) {
+      setPendingRestore(null);
+      setBackupMessage('That file is not a Time Hoppers backup.');
+      return;
+    }
+    setPendingRestore(restored);
+    setBackupMessage(null);
+  };
   const [confirmResetId, setConfirmResetId] = useState<string | null>(null);
   const [audioDiag, setAudioDiag] = useState<string | null>(null);
   const [familyVoices, setFamilyVoices] = useState<FamilyVoiceProfile[]>(() => getCachedFamilyVoices());
@@ -64,19 +116,31 @@ export function ParentModal({
 
   const handleUnlock = (e: React.FormEvent) => {
     e.preventDefault();
-    if (answer.trim() === '24') {
+    const at = Date.now();
+    setNow(at);
+    if (isGateLocked(gateState, at)) return;
+    if (checkParentAnswer(challenge, answer)) {
       setUnlocked(true);
       setGateError(false);
     } else {
       setGateError(true);
+      setGateState((prev) => registerGateFailure(prev, at));
+      setChallenge(createParentChallenge());
+      setAnswer('');
     }
   };
 
   return (
     <div className="modal-backdrop" onClick={onClose}>
-      <div className="modal-panel" onClick={(e) => e.stopPropagation()}>
+      <div
+        className="modal-panel"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="parent-corner-title"
+        onClick={(e) => e.stopPropagation()}
+      >
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
-          <h2 style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+          <h2 id="parent-corner-title" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
             <Lock size={20} />
             <span>Parent Corner</span>
           </h2>
@@ -88,7 +152,11 @@ export function ParentModal({
         {!unlocked ? (
           <form onSubmit={handleUnlock} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
             <p style={{ margin: 0, color: 'var(--text-muted)', fontWeight: 700 }}>
-              Quick grown-up check: What is <strong>6 × 4</strong>?
+              Grown-up check: What is{' '}
+              <strong>
+                {challenge.a} × {challenge.b}
+              </strong>
+              ?
             </p>
             <input
               className="input-field"
@@ -96,14 +164,22 @@ export function ParentModal({
               placeholder="Enter answer..."
               value={answer}
               onChange={(e) => setAnswer(e.target.value)}
+              aria-label="Answer to the grown-up check"
+              disabled={locked}
               autoFocus
             />
-            {gateError && (
-              <span style={{ color: '#dc2626', fontWeight: 800, fontSize: '0.9rem' }}>
-                Try again! (Hint: 6 × 4 = 24)
+            {locked ? (
+              <span role="alert" style={{ color: '#dc2626', fontWeight: 800, fontSize: '0.9rem' }}>
+                Too many tries. Please wait {Math.max(1, Math.ceil(((gateState.lockedUntil ?? now) - now) / 1000))} seconds.
               </span>
+            ) : (
+              gateError && (
+                <span role="alert" style={{ color: '#dc2626', fontWeight: 800, fontSize: '0.9rem' }}>
+                  Not quite. Here is a new one to try.
+                </span>
+              )
             )}
-            <button type="submit" className="kid-btn">
+            <button type="submit" className="kid-btn" disabled={locked}>
               Unlock Parent Controls
             </button>
           </form>
@@ -113,18 +189,18 @@ export function ParentModal({
             <section style={{ display: 'flex', flexDirection: 'column', gap: 10, background: '#f8fafc', padding: '12px 14px', borderRadius: 16, border: '2px solid #e2e8f0' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12 }}>
                 <div>
-                  <div style={{ fontWeight: 800 }}>🔊 Auto Read-Aloud in Age 5 Mode</div>
+                  <div style={{ fontWeight: 800 }}>🔊 Auto Read-Aloud (Both Kids)</div>
                   <div style={{ fontSize: '0.84rem', color: 'var(--text-muted)' }}>
-                    Automatically reads story slides and quiz questions aloud for young readers.
+                    Automatically reads story slides and quiz questions aloud for both profiles.
                   </div>
                 </div>
                 <button
                   type="button"
-                  className={`kid-btn ${state.settings.autoNarrateAge5 ? 'green' : 'soft'}`}
+                  className={`kid-btn ${state.settings.autoNarrate ? 'green' : 'soft'}`}
                   style={{ minHeight: 42, padding: '8px 16px', fontSize: '0.92rem' }}
-                  onClick={onToggleAutoNarrateAge5}
+                  onClick={onToggleAutoNarrate}
                 >
-                  {state.settings.autoNarrateAge5 ? 'ON' : 'OFF'}
+                  {state.settings.autoNarrate ? 'ON' : 'OFF'}
                 </button>
               </div>
 
@@ -329,6 +405,59 @@ export function ParentModal({
                   )),
                 )}
               </div>
+            </section>
+
+            {/* Backup & Restore */}
+            <section style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+              <div style={{ fontWeight: 800 }}>💾 Backup Progress</div>
+              <div style={{ fontSize: '0.84rem', color: 'var(--text-muted)' }}>
+                Progress lives only in this browser. Save a backup file now and then so it can be restored on any device.
+              </div>
+              <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+                <button type="button" className="kid-btn soft" onClick={handleSaveBackup}>
+                  Save Backup File
+                </button>
+                <button type="button" className="kid-btn soft" onClick={() => restoreInputRef.current?.click()}>
+                  Restore From Backup
+                </button>
+                <input
+                  ref={restoreInputRef}
+                  type="file"
+                  accept="application/json,.json"
+                  aria-label="Choose a backup file to restore"
+                  style={{ display: 'none' }}
+                  onChange={(e) => {
+                    void handleRestoreFile(e.target.files?.[0]);
+                    e.target.value = '';
+                  }}
+                />
+              </div>
+              {pendingRestore && (
+                <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center' }}>
+                  <span style={{ fontWeight: 700 }}>
+                    Replace current progress with this backup ({pendingRestore.profiles.map((p) => p.name).join(', ')})?
+                  </span>
+                  <button
+                    type="button"
+                    className="kid-btn green"
+                    onClick={() => {
+                      onRestoreBackup(pendingRestore);
+                      setPendingRestore(null);
+                      setBackupMessage('Backup restored.');
+                    }}
+                  >
+                    Yes, Restore
+                  </button>
+                  <button type="button" className="kid-btn soft" onClick={() => setPendingRestore(null)}>
+                    Cancel
+                  </button>
+                </div>
+              )}
+              {backupMessage && (
+                <span role="status" style={{ fontWeight: 700, fontSize: '0.9rem' }}>
+                  {backupMessage}
+                </span>
+              )}
             </section>
 
             {/* Reset All Progress */}

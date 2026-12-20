@@ -4,7 +4,7 @@ export const ancientEgyptSegment: HistorySegment = {
   id: 'ancient-egypt',
   title: 'Ancient Egypt',
   era: '3100 BCE – 30 BCE',
-  yearsAgoLabel: '3,000 to 5,000 years ago',
+  yearsAgoLabel: '2,000 to 5,000 years ago',
   regionLabel: 'Nile River • North Africa',
   subtitle: 'Pyramids, Pharaohs, Sacred Cats & Secret Writing',
   emoji: '🐪',
@@ -69,7 +69,7 @@ export const ancientEgyptSegment: HistorySegment = {
             meaningAge5: 'Super rich, dark river mud that helps seeds grow into tall yummy plants!',
           },
           textAge8:
-            'Without the Nile — the longest river in Africa at over 4,100 miles — Ancient Egypt could never have existed! Surrounded by the scorching Sahara Desert, Egyptians lived along a narrow green strip watered by the river.',
+            'The Nile is the longest river in Africa. It runs over 4,100 miles. Without it, there could be no Ancient Egypt! Hot desert sand was all around. It was called the Sahara. So people lived on a thin green strip by the river.',
           textAge5:
             'Long ago, almost all of Egypt was hot, dry desert — except right beside the giant blue Nile River, where green palm trees and yummy food grew!',
           funFact: 'Tap the glowing pins on the river, reeds, and dunes above to explore!',
@@ -81,7 +81,7 @@ export const ancientEgyptSegment: HistorySegment = {
           cameraFocus: 'left',
           widgetId: 'egypt-nile-seasons',
           textAge8:
-            'Every summer, melting mountain rains far to the south caused the Nile to rise gently over its banks. When the water receded, it left behind fertile black silt ("Kemet") so farmers could grow wheat for bread, flax for cool linen clothes, figs, and melons.',
+            'Every summer, rain fell on mountains far to the south. This made the Nile rise gently over its banks. When the water went down, it left rich black mud called "Kemet." Then farmers grew wheat for bread and flax for cool linen clothes. They grew figs and melons too.',
           textAge5:
             'Every summer, the Nile gently flooded the fields and left behind soft dark mud — like plant vitamins — so farmers could grow wheat for warm puffy bread!',
         },
@@ -91,7 +91,7 @@ export const ancientEgyptSegment: HistorySegment = {
           illustrationId: 'egypt-nile',
           cameraFocus: 'center-zoom',
           textAge8:
-            'Because the Nile’s current flowed NORTH while Egypt’s breeze usually blew SOUTH, traveling was genius: boats folded their sails down to float north with the current, then raised big white sails to let the wind push them south!',
+            'The Nile flowed north. But the wind in Egypt mostly blew south. That made travel easy! Boats took their sails down to float north with the water. To go south, they raised big white sails and let the wind push them.',
           textAge5:
             'The Nile was Egypt’s boat highway! Boats floated north with the moving water, then raised a big white sail so the breeze blew them back south!',
         },
@@ -101,7 +101,7 @@ export const ancientEgyptSegment: HistorySegment = {
           illustrationId: 'egypt-nile',
           cameraFocus: 'right',
           textAge8:
-            'During dry months, farmers dug irrigation canals and invented the shaduf — a long wooden pole balanced like a playground see-saw with a leather bucket on one end and a heavy mud counterweight on the other to swing river water effortlessly onto high gardens!',
+            'In dry months, farmers dug canals to carry water. They also built a tool called a shaduf. It was a long wooden pole that worked like a see-saw. A leather bucket hung on one end. A heavy lump of mud on the other end helped swing water up to high gardens!',
           textAge5:
             'Farmers built a clever see-saw pole with a bucket on one end and a heavy weight on the other to scoop river water up onto dry gardens!',
           funFact: 'Ancient Greek historian Herodotus famously called Egypt "the Gift of the Nile."',
@@ -238,7 +238,7 @@ export const ancientEgyptSegment: HistorySegment = {
             meaningAge5: 'A history detective who carefully digs up ancient treasures and clues!',
           },
           textAge8:
-            'Around 3100 BCE, Upper and Lower Egypt united under one supreme ruler called a Pharaoh (meaning "Great House"). Remarkable women ruled as pharaohs too — Queen Hatshepsut launched peaceful trading fleets to East Africa, and brilliant Cleopatra spoke up to nine languages!',
+            'Around 3100 BCE, Upper and Lower Egypt joined. One ruler, called a Pharaoh, led them all. The name means "Great House." Strong women ruled as pharaohs too. Queen Hatshepsut sent trade ships to East Africa in peace. Smart Cleopatra could speak up to nine languages!',
           textAge5:
             'Egypt’s kings and queens were called Pharaohs! Powerful queens like Hatshepsut and Cleopatra ruled Egypt too!',
           funFact: 'Tap King Tut’s golden mask and treasure chest above to inspect his royal artifacts!',
@@ -250,7 +250,7 @@ export const ancientEgyptSegment: HistorySegment = {
           cameraFocus: 'top',
           widgetId: 'egypt-double-crown',
           textAge8:
-            'To show that northern and southern Egypt belonged together as one peaceful kingdom, pharaohs nested the White Crown of Upper Egypt inside the Red Crown of Lower Egypt — creating the famous Double Crown ("Pschent")!',
+            'Northern and southern Egypt were one kingdom. Pharaohs wanted to show that. So they set the White Crown of the south inside the Red Crown of the north. Together they made the famous Double Crown, called the "Pschent."',
           textAge5:
             'Pharaohs combined a tall White Crown and a bright Red Crown together into one super Double Crown! Try fusing them below!',
         },
@@ -260,7 +260,7 @@ export const ancientEgyptSegment: HistorySegment = {
           illustrationId: 'egypt-pharaoh',
           cameraFocus: 'center-zoom',
           textAge8:
-            'Around 1332 BCE, young Tutankhamun — nicknamed "King Tut" — took the throne at just 9 years old! With royal advisors helping him govern, he restored beloved old temples until his early death at age 19, when priests hid his tomb underground in the Valley of the Kings.',
+            'Around 1332 BCE, young Tutankhamun became pharaoh at just 9 years old! People call him "King Tut." Royal advisors helped him rule. He fixed up old temples that people loved. He died young, at age 19. Priests hid his tomb underground in the Valley of the Kings.',
           textAge5:
             'Tutankhamun — "King Tut" — became Pharaoh when he was only NINE years old! That’s the age of a 3rd or 4th grader!',
         },
@@ -270,7 +270,7 @@ export const ancientEgyptSegment: HistorySegment = {
           illustrationId: 'egypt-pharaoh',
           cameraFocus: 'right',
           textAge8:
-            'For years, British archaeologist Howard Carter and Egyptian dig crews searched the hot desert valley. On November 26, 1922, Carter chipped a small peek-hole into a sealed doorway, held up a flickering candle, and gasped at 5,398 glittering golden artifacts untouched for 3,200 years!',
+            'Howard Carter was a British archaeologist. For years, he and Egyptian crews dug in the hot desert valley. On November 26, 1922, Carter chipped a small hole in a sealed door. He held up a candle and gasped. Inside were 5,398 gold treasures! No one had touched them for 3,200 years.',
           textAge5:
             'In 1922, history detective Howard Carter uncovered hidden stone steps under the sand! When he held up a candle, over 5,000 golden treasures sparkled back at him!',
           funFact: 'It took Carter’s team 10 full years just to photograph, draw, and safely pack every item in Tut’s four-room tomb!',
@@ -408,7 +408,7 @@ export const ancientEgyptSegment: HistorySegment = {
             },
           ],
           textAge8:
-            'Around 2560 BCE, Pharaoh Khufu commissioned the Great Pyramid of Giza as his eternal tomb. Built over ~20 years from 2.3 MILLION limestone and granite blocks, it rose 481 feet high — remaining the tallest structure on Earth for 3,800 years!',
+            'Around 2560 BCE, Pharaoh Khufu had the Great Pyramid built at Giza. It was to be his tomb forever. It took about 20 years to build. Workers used 2.3 million blocks of stone. It stood 481 feet tall. For 3,800 years, nothing on Earth was taller!',
           textAge5:
             'Over 4,500 years ago, builders stacked more than TWO MILLION giant stone blocks to build the Great Pyramid! Nothing taller was built for almost 4,000 years!',
           funFact: 'Tap the glowing pins on the pyramid peak, Sphinx, and ramp to zoom in!',
@@ -420,7 +420,7 @@ export const ancientEgyptSegment: HistorySegment = {
           cameraFocus: 'top',
           widgetId: 'egypt-pyramid-scale',
           textAge8:
-            'Even without compasses or lasers, Egyptian astronomers aligned the four sides of the Great Pyramid almost dead-on with True North, South, East, and West using the night stars — accurate to within a tiny fraction of one degree!',
+            'Egyptians had no compasses or lasers. Still, their sky watchers used the night stars to line up the Great Pyramid. Its four sides face almost exactly north, south, east, and west. They are off by only a tiny part of one degree!',
           textAge5:
             'Egyptian builders used the night stars to line up all four sides of the Great Pyramid super straight with North, South, East, and West!',
         },
@@ -437,7 +437,7 @@ export const ancientEgyptSegment: HistorySegment = {
             meaningAge5: 'The rubbing grip that makes heavy things hard to slide across dry ground!',
           },
           textAge8:
-            'An ancient tomb painting showed a worker standing on the front of a heavy statue sled pouring water onto the sand! Modern physicists tested it and proved that damp sand packs firm and cuts sliding friction in HALF — AND archaeologists found a well-fed builders’ village with bakeries and doctors right at Giza!',
+            'An old tomb painting shows a worker on the front of a sled. The sled holds a heavy statue, and the worker pours water on the sand. Scientists tested it. Wet sand packs firm and cuts the drag in half! Archaeologists also found a well-fed builders’ village at Giza, with bakeries and doctors.',
           textAge5:
             'How did workers slide rocks as heavy as cars without trucks? A helper poured water on the sand in front of the wooden sled so it glided twice as easily!',
         },
@@ -447,7 +447,7 @@ export const ancientEgyptSegment: HistorySegment = {
           illustrationId: 'egypt-pyramids',
           cameraFocus: 'left',
           textAge8:
-            'Guarding the pyramid causeway sits the Great Sphinx, likely bearing the face of Khufu’s son, Pharaoh Khafre, atop a crouching lion’s body. Over millennia, desert winds buried it to its chin in sand until ancient and modern excavators dug its giant paws free!',
+            'The Great Sphinx guards the road to the pyramid. It has the body of a crouching lion. Its face is likely Pharaoh Khafre, the son of Khufu. Over thousands of years, desert winds buried it up to its chin in sand. People long ago and today dug its giant paws free!',
           textAge5:
             'Guarding the pyramids sits the giant Great Sphinx — part strong lion, part wise king! Desert winds once buried its giant paws deep under the sand!',
           funFact: 'The Great Pyramid of Giza is the ONLY one of the Seven Wonders of the Ancient World still standing today!',
@@ -582,7 +582,7 @@ export const ancientEgyptSegment: HistorySegment = {
             meaningAge5: 'Special dry desert salt that soaked up moisture to keep mummies preserved for thousands of years!',
           },
           textAge8:
-            'Ancient Egyptians loved life so much they believed it continued forever in a sunny paradise called the "Field of Reeds." Because the spirit needed a preserved body to recognize, embalmers dried royal bodies in natural natron salt for 40 days before wrapping them in hundreds of yards of clean linen strips!',
+            'Ancient Egyptians loved life. They believed it went on forever in a sunny land called the "Field of Reeds." But the spirit needed its body kept safe so it could know it. So embalmers dried royal bodies in a natural salt called natron for 40 days. Then they wrapped them in hundreds of yards of clean linen strips!',
           textAge5:
             'Egyptians believed life kept going in a sunny forever-land! Special helpers dried a royal body with desert salt called natron and wrapped it neatly in long linen cloth strips to make a mummy.',
           funFact: 'Tap the painted mummy case and the collared black cat above to learn more!',
@@ -594,7 +594,7 @@ export const ancientEgyptSegment: HistorySegment = {
           cameraFocus: 'left',
           widgetId: 'egypt-canopic-cats',
           textAge8:
-            'Embalmers placed internal organs inside four carved stone Canopic Jars, leaving the heart inside the chest because Egyptians believed the heart held a person’s wisdom and kindness — weighed against Ma’at’s Feather of Truth!',
+            'Embalmers took out the organs inside the body. They put them in four carved stone jars called Canopic Jars. But they left the heart in the chest. Egyptians believed the heart held a person’s wisdom and kindness. It was weighed against Ma’at’s Feather of Truth!',
           textAge5:
             'Priests tucked shiny good-luck beetle charms called scarabs into the cloth wraps and believed a kind, helpful heart was as light as a feather!',
         },
@@ -604,7 +604,7 @@ export const ancientEgyptSegment: HistorySegment = {
           illustrationId: 'egypt-mummies',
           cameraFocus: 'right',
           textAge8:
-            'Why were cats treated like VIPs across Egypt? An entire kingdom feeding itself on stored wheat and barley needed fearless hunters to stop mice, rats, and venomous cobras! Graceful wildcats moved into Egyptian villages around 4,000+ years ago and became cherished family companions.',
+            'Why did Egyptians treat cats like VIPs? The whole kingdom lived on stored wheat and barley. So they needed brave hunters to stop mice, rats, and deadly cobras! Wildcats moved into Egyptian villages over 4,000 years ago. They became loved family pets.',
           textAge5:
             'Why did everyone in Egypt adore cats so much? Brave, speedy kitties chased hungry mice out of the bread barns and kept dangerous snakes out of gardens!',
         },
@@ -614,10 +614,10 @@ export const ancientEgyptSegment: HistorySegment = {
           illustrationId: 'egypt-mummies',
           cameraFocus: 'center-zoom',
           textAge8:
-            'Egyptians honored Bastet — the joyful cat-headed goddess of home, music, and protection — and named cats using onomatopoeia (a word that sounds like the noise it makes): "Miu", spelled with hieroglyphs for M-I-W!',
+            'Egyptians honored Bastet, the happy cat-headed goddess. She was the goddess of home, music, and keeping safe. Egyptians named cats with a word that sounds like their noise. That kind of word is called onomatopoeia. The word was "Miu," spelled with hieroglyphs for M-I-W!',
           textAge5:
             'The Ancient Egyptian word for cat was "Miu" — pronounced just like "MEOW!" Even 4,000 years ago, cats talked the exact same way!',
-          funFact: 'Archaeologists even found tiny mummified pet cats buried with bowls of milk for the afterlife!',
+          funFact: 'Archaeologists have found huge ancient cat cemeteries in Egypt holding thousands of mummified cats!',
         },
       ],
       questions: [
@@ -749,7 +749,7 @@ export const ancientEgyptSegment: HistorySegment = {
             meaningAge5: 'A special golden oval loop drawn around a king or queen’s royal name!',
           },
           textAge8:
-            'Over 5,000 years ago, Ancient Egyptians invented one of humanity’s earliest writing systems: hieroglyphics ("sacred carvings")! Some glyphs stood for whole words, while others stood for consonant sounds — like an owl for "M", water ripples for "N", or a lion for "L"!',
+            'Over 5,000 years ago, Ancient Egyptians made one of the first writing systems in the world. It is called hieroglyphics, which means "sacred carvings." Some pictures stood for whole words. Others stood for sounds. An owl meant "M," water ripples meant "N," and a lion meant "L"!',
           textAge5:
             'Instead of regular ABC letters, Ancient Egyptians wrote with over 700 cool pictures called hieroglyphics! An owl stood for "M" and a lion stood for "L"!',
           funFact: 'Tap the golden scroll and dark Rosetta slab above to inspect a scribe’s tools!',
@@ -761,7 +761,7 @@ export const ancientEgyptSegment: HistorySegment = {
           cameraFocus: 'center-zoom',
           widgetId: 'egypt-cartouche-maker',
           textAge8:
-            'How did readers know whether to read a line of hieroglyphics left-to-right or right-to-left? Easy: look at the birds, owls, and lions! You always read TOWARD the direction the animals’ faces are looking — and royal names were circled inside a protective oval cartouche!',
+            'Should you read hieroglyphics left to right, or right to left? Easy, just look at the animals! Always read toward the way their faces point. Royal names were circled inside an oval called a cartouche.',
           textAge5:
             'Kings and queens put their names inside a magic golden oval called a cartouche! Type your name or a sibling’s name below to see it in Egyptian symbols!',
         },
@@ -771,7 +771,7 @@ export const ancientEgyptSegment: HistorySegment = {
           illustrationId: 'egypt-hieroglyphs',
           cameraFocus: 'left',
           textAge8:
-            'Becoming a royal scribe took years of practice! Students practiced first on broken pottery shards ("ostraca") before earning real papyrus scrolls — dipping chewed reed brushes into black carbon ink and red iron-ochre ink for titles.',
+            'Becoming a royal scribe took years of practice. Students first practiced on broken bits of pottery, called "ostraca." Later they got to use real papyrus scrolls. They dipped chewed reed brushes into black ink made from carbon. For titles, they used red ink made from iron ochre.',
           textAge5:
             'Kids learning to be scribes practiced painting symbols on broken clay pieces first, then graduated to real papyrus scrolls with black and red ink!',
         },
@@ -781,7 +781,7 @@ export const ancientEgyptSegment: HistorySegment = {
           illustrationId: 'egypt-hieroglyphs',
           cameraFocus: 'right',
           textAge8:
-            'After ancient temples closed, the ability to read hieroglyphics was lost for 1,400 years! Then in 1799, the Rosetta Stone was uncovered with the SAME decree written in Hieroglyphics, Demotic, and Ancient Greek. By matching the Greek royal names "Ptolemy" and "Cleopatra" to the oval cartouches, French linguist Jean-François Champollion cracked the code in 1822!',
+            'After the old temples closed, people forgot how to read hieroglyphics. No one could read them for 1,400 years! In 1799, the Rosetta Stone was found. It had the same message in hieroglyphics, Demotic, and Ancient Greek. Then a French word expert, Jean-François Champollion, went to work. He matched the Greek royal name "Ptolemy" on the stone to its oval cartouche. He also used the name "Cleopatra" from a second stone, the Philae Obelisk. In 1822, he cracked the code.',
           textAge5:
             'For 1,400 years nobody could read hieroglyphics! Then explorers found the Rosetta Stone with Greek letters AND Egyptian pictures of the same royal names — unlocking the secret code!',
           funFact: 'When Champollion solved the final clue in Paris in 1822, he ran to his brother’s office shouting "Je tiens mon affaire!" ("I’ve got it!")!',
@@ -818,7 +818,7 @@ export const ancientEgyptSegment: HistorySegment = {
           ],
           correctOptionId: 'b',
           explanationAge8:
-            'Brilliant code-breaking! Matching royal names like Ptolemy and Cleopatra between Greek and the oval cartouches proved hieroglyphs stood for sounds as well as ideas!',
+            'Brilliant code-breaking! Matching the name Ptolemy on the Rosetta Stone (and Cleopatra on the Philae Obelisk) between Greek and the oval cartouches proved hieroglyphs stood for sounds as well as ideas!',
           explanationAge5:
             'Smart detective work! Matching a language scholars already knew with the royal ovals unlocked every picture!',
         },

@@ -1,9 +1,10 @@
 import type { DeepFact, HistoricalPhoto } from '../types/history';
 
 export interface MissionEnrichment {
-  videoUrl: string;
-  videoTitle: string;
-  videoChannel: string;
+  /** Only add a video after checking that the link plays the named video. */
+  videoUrl?: string;
+  videoTitle?: string;
+  videoChannel?: string;
   historicalPhotos: HistoricalPhoto[];
   deepFacts: DeepFact[];
 }
@@ -11,9 +12,6 @@ export interface MissionEnrichment {
 export const MISSION_ENRICHMENTS: Record<string, MissionEnrichment> = {
   // ================= RMS TITANIC =================
   'titanic-day-1': {
-    videoUrl: 'https://www.youtube.com/watch?v=8loL2UT0xVE',
-    videoTitle: 'Why Did the Titanic Sink? Titanic Facts for Kids',
-    videoChannel: 'Oliver & Lucas — Educational Videos for Kids',
     historicalPhotos: [
       {
         src: '/photos/titanic-departing.jpg',
@@ -53,9 +51,6 @@ export const MISSION_ENRICHMENTS: Record<string, MissionEnrichment> = {
     ],
   },
   'titanic-day-2': {
-    videoUrl: 'https://www.youtube.com/watch?v=8loL2UT0xVE',
-    videoTitle: 'Inside the Titanic & Facts for Kids',
-    videoChannel: 'Oliver & Lucas — Educational Videos for Kids',
     historicalPhotos: [
       {
         src: '/photos/titanic-staircase.jpg',
@@ -95,9 +90,6 @@ export const MISSION_ENRICHMENTS: Record<string, MissionEnrichment> = {
     ],
   },
   'titanic-day-3': {
-    videoUrl: 'https://www.youtube.com/watch?v=4pywFRpEcZA',
-    videoTitle: 'How Did the "Unsinkable" Titanic Sink?',
-    videoChannel: 'National Geographic',
     historicalPhotos: [
       {
         src: '/photos/titanic-iceberg.jpg',
@@ -137,9 +129,6 @@ export const MISSION_ENRICHMENTS: Record<string, MissionEnrichment> = {
     ],
   },
   'titanic-day-4': {
-    videoUrl: 'https://www.youtube.com/watch?v=4pywFRpEcZA',
-    videoTitle: 'Titanic Rescue & Lessons Learned',
-    videoChannel: 'National Geographic',
     historicalPhotos: [
       {
         src: '/photos/titanic-lifeboat.jpg',
@@ -179,9 +168,6 @@ export const MISSION_ENRICHMENTS: Record<string, MissionEnrichment> = {
     ],
   },
   'titanic-day-5': {
-    videoUrl: 'https://www.youtube.com/watch?v=4pywFRpEcZA',
-    videoTitle: 'Discovering Titanic on the Ocean Floor',
-    videoChannel: 'National Geographic',
     historicalPhotos: [
       {
         src: '/photos/titanic-wreck-real.jpg',
@@ -223,9 +209,10 @@ export const MISSION_ENRICHMENTS: Record<string, MissionEnrichment> = {
 
   // ================= ANCIENT EGYPT =================
   'egypt-day-1': {
-    videoUrl: 'https://www.youtube.com/watch?v=lZOPWSXMvzI',
-    videoTitle: 'Introducing Ancient Egypt | Lost Lands',
-    videoChannel: 'BBC Bitesize',
+    // Checked Dec 2026: this ID is National Geographic's "Ancient Egypt 101".
+    videoUrl: 'https://www.youtube.com/watch?v=hO1tzmi1V5g',
+    videoTitle: 'Ancient Egypt 101',
+    videoChannel: 'National Geographic',
     historicalPhotos: [
       {
         src: '/photos/egypt-nile-real.jpg',
@@ -265,9 +252,6 @@ export const MISSION_ENRICHMENTS: Record<string, MissionEnrichment> = {
     ],
   },
   'egypt-day-2': {
-    videoUrl: 'https://www.youtube.com/watch?v=hO1tzmi1V5g',
-    videoTitle: 'Ancient Egypt 101',
-    videoChannel: 'National Geographic',
     historicalPhotos: [
       {
         src: '/photos/egypt-tut-mask.jpg',
@@ -307,9 +291,6 @@ export const MISSION_ENRICHMENTS: Record<string, MissionEnrichment> = {
     ],
   },
   'egypt-day-3': {
-    videoUrl: 'https://www.youtube.com/watch?v=hO1tzmi1V5g',
-    videoTitle: 'Pyramids & Wonders of Ancient Egypt',
-    videoChannel: 'National Geographic',
     historicalPhotos: [
       {
         src: '/photos/egypt-giza-real.jpg',
@@ -334,7 +315,7 @@ export const MISSION_ENRICHMENTS: Record<string, MissionEnrichment> = {
         emoji: '🏗️',
         title: 'Builders Left Funny Team Nicknames on Hidden Stones!',
         detailAge8:
-          'Inside secret relieving chambers above the King’s Chamber, archaeologists found red-paint graffiti left by proud work crews calling themselves "The Friends of Khufu" and "The Drunkards of Menkaure"!',
+          'Builders at Giza painted their crew names on stones. One crew at the Great Pyramid called itself "The Friends of Khufu." At King Menkaure’s smaller pyramid nearby, another crew called itself "The Drunkards of Menkaure"!',
         detailAge5:
           'Pyramid builders painted proud team names like "The Friends of Khufu" right on the hidden stone blocks!',
       },
@@ -349,9 +330,6 @@ export const MISSION_ENRICHMENTS: Record<string, MissionEnrichment> = {
     ],
   },
   'egypt-day-4': {
-    videoUrl: 'https://www.youtube.com/watch?v=lZOPWSXMvzI',
-    videoTitle: 'Mummies, Temples & Life in Ancient Egypt',
-    videoChannel: 'BBC Bitesize',
     historicalPhotos: [
       {
         src: '/photos/egypt-bastet-cat.jpg',
@@ -391,9 +369,6 @@ export const MISSION_ENRICHMENTS: Record<string, MissionEnrichment> = {
     ],
   },
   'egypt-day-5': {
-    videoUrl: 'https://www.youtube.com/watch?v=hO1tzmi1V5g',
-    videoTitle: 'Hieroglyphics & The Rosetta Stone',
-    videoChannel: 'National Geographic',
     historicalPhotos: [
       {
         src: '/photos/egypt-rosetta-real.jpg',
@@ -435,9 +410,6 @@ export const MISSION_ENRICHMENTS: Record<string, MissionEnrichment> = {
 
   // ================= HISTORY OF TEXAS =================
   'texas-day-1': {
-    videoUrl: 'https://www.youtube.com/watch?v=2Jpgd8yKpUI',
-    videoTitle: 'Texas for Kids | US States Learning Video',
-    videoChannel: 'Homeschool Pop',
     historicalPhotos: [
       {
         src: '/photos/texas-bluebonnets-real.jpg',
@@ -470,16 +442,13 @@ export const MISSION_ENRICHMENTS: Record<string, MissionEnrichment> = {
         emoji: '🦇',
         title: '1.5 Million Bats Live Under One Bridge in Austin!',
         detailAge8:
-          'Every summer sunset in Texas’s capital city Austin, 1.5 million Mexican free-tailed bats fly out from beneath the Congress Avenue Bridge — eating 20,000 pounds of mosquitoes every single night!',
+          'Every summer sunset in Texas’s capital city Austin, 1.5 million Mexican free-tailed bats fly out from beneath the Congress Avenue Bridge — eating tons of flying insects like moths and beetles every single night!',
         detailAge5:
           'Every summer night in Austin, Texas, over a million friendly little bats swoop out from under a bridge to eat pesky bugs!',
       },
     ],
   },
   'texas-day-2': {
-    videoUrl: 'https://www.youtube.com/watch?v=jU4oEL5yo50',
-    videoTitle: 'The Alamo and the Texas Revolution | For Kids',
-    videoChannel: 'History For Humans',
     historicalPhotos: [
       {
         src: '/photos/texas-alamo-real.jpg',
@@ -519,9 +488,6 @@ export const MISSION_ENRICHMENTS: Record<string, MissionEnrichment> = {
     ],
   },
   'texas-day-3': {
-    videoUrl: 'https://www.youtube.com/watch?v=xlSRw9c4xZw',
-    videoTitle: 'Fun Facts About Texas | The Lone Star State',
-    videoChannel: 'Learn Bright',
     historicalPhotos: [
       {
         src: '/photos/texas-longhorn-real.jpg',
@@ -561,9 +527,6 @@ export const MISSION_ENRICHMENTS: Record<string, MissionEnrichment> = {
     ],
   },
   'texas-day-4': {
-    videoUrl: 'https://www.youtube.com/watch?v=xlSRw9c4xZw',
-    videoTitle: 'Texas History, Energy & Big State Facts',
-    videoChannel: 'Learn Bright',
     historicalPhotos: [
       {
         src: '/photos/texas-spindletop-real.jpg',
@@ -603,9 +566,6 @@ export const MISSION_ENRICHMENTS: Record<string, MissionEnrichment> = {
     ],
   },
   'texas-day-5': {
-    videoUrl: 'https://www.youtube.com/watch?v=2Jpgd8yKpUI',
-    videoTitle: 'Texas Symbols & Space City Overview',
-    videoChannel: 'Homeschool Pop',
     historicalPhotos: [
       {
         src: '/photos/texas-houston-real.jpg',
@@ -647,9 +607,6 @@ export const MISSION_ENRICHMENTS: Record<string, MissionEnrichment> = {
 
   // ================= APOLLO 11 =================
   'apollo-day-1': {
-    videoUrl: 'https://www.youtube.com/watch?v=CbTaDOuSePk',
-    videoTitle: 'Apollo 11 — The First Moon Walk | Things You Wanna Know',
-    videoChannel: 'Nat Geo Kids',
     historicalPhotos: [
       {
         src: '/photos/apollo-saturnv-real.jpg',
@@ -674,24 +631,21 @@ export const MISSION_ENRICHMENTS: Record<string, MissionEnrichment> = {
         emoji: '🧮',
         title: 'Katherine Johnson Checked the Computer’s Math by Hand!',
         detailAge8:
-          'NASA mathematician Katherine Johnson calculated orbital paths so accurately that astronauts trusted her hand-checked numbers even more than the brand-new electronic computers!',
+          'Before John Glenn flew around Earth in 1962, he asked NASA mathematician Katherine Johnson to check the new electronic computer’s numbers by hand. He said that if she said the numbers were good, he was ready to go! Later she worked on the math for Apollo too.',
         detailAge5:
           'NASA math hero Katherine Johnson checked rocket trajectories by hand so astronauts knew their flight path was 100% safe!',
       },
       {
         emoji: '💧',
-        title: '300,000 Gallons of Water Kept the Launch Pad From Melting!',
+        title: 'A Water Shower for the Launch Pad!',
         detailAge8:
-          'Seconds before liftoff, NASA flooded the launch pad with 300,000 gallons of water — not just to cool the flames, but to muffle the 204-decibel sound waves so the noise wouldn’t shake the rocket apart!',
+          'At liftoff, water sprayed onto the launch pad to help protect it from the rocket’s fiery blast. Later, for the Space Shuttle, NASA built a giant water tower that dumped 300,000 gallons in seconds to quiet the roar!',
         detailAge5:
-          'That giant white cloud at liftoff wasn’t all smoke — it was mostly steam from 300,000 gallons of water cooling the launch pad!',
+          'At liftoff, water sprayed onto the launch pad to help keep it safe from the rocket’s hot fire!',
       },
     ],
   },
   'apollo-day-2': {
-    videoUrl: 'https://www.youtube.com/watch?v=CbTaDOuSePk',
-    videoTitle: 'Meet the Apollo 11 Crew & Journey to the Moon',
-    videoChannel: 'Nat Geo Kids',
     historicalPhotos: [
       {
         src: '/photos/apollo-crew-real.jpg',
@@ -731,9 +685,6 @@ export const MISSION_ENRICHMENTS: Record<string, MissionEnrichment> = {
     ],
   },
   'apollo-day-3': {
-    videoUrl: 'https://www.youtube.com/watch?v=S9HdPi9Ikhk',
-    videoTitle: 'Restored Apollo 11 Moonwalk — Original NASA Video',
-    videoChannel: 'NASA',
     historicalPhotos: [
       {
         src: '/photos/apollo-eagle-real.jpg',
@@ -773,9 +724,6 @@ export const MISSION_ENRICHMENTS: Record<string, MissionEnrichment> = {
     ],
   },
   'apollo-day-4': {
-    videoUrl: 'https://www.youtube.com/watch?v=S9HdPi9Ikhk',
-    videoTitle: 'Restored Apollo 11 Moonwalk — Original NASA Footage',
-    videoChannel: 'NASA',
     historicalPhotos: [
       {
         src: '/photos/apollo-footprint-real.jpg',
@@ -815,9 +763,6 @@ export const MISSION_ENRICHMENTS: Record<string, MissionEnrichment> = {
     ],
   },
   'apollo-day-5': {
-    videoUrl: 'https://www.youtube.com/watch?v=CbTaDOuSePk',
-    videoTitle: 'Apollo 11 Splashdown & Return to Earth',
-    videoChannel: 'Nat Geo Kids',
     historicalPhotos: [
       {
         src: '/photos/apollo-splashdown-real.jpg',

@@ -39,7 +39,7 @@ interface SessionPlayerProps {
   reviewOnly?: boolean;
   customVideoUrl?: string;
   soundEnabled: boolean;
-  autoNarrateAge5: boolean;
+  autoNarrate: boolean;
   onRecordAnswer: (cardId: string, segmentId: string, isCorrect: boolean, isRetry?: boolean) => void;
   onCompleteSession: (minutesEarned: number, missionId?: string, badgeLabel?: string) => void;
   onExit: () => void;
@@ -62,7 +62,7 @@ export function SessionPlayer({
   reviewOnly = false,
   customVideoUrl,
   soundEnabled,
-  autoNarrateAge5,
+  autoNarrate,
   onRecordAnswer,
   onCompleteSession,
   onExit,
@@ -189,14 +189,14 @@ export function SessionPlayer({
     }
   }, [activeQuestionObj?.question?.id, stage, warmupIndex, quizIndex]);
 
-  // Auto-read slides in Age 5 mode (when not in continuous mini-movie mode)
+  // Auto-read slides for both kids (when not in continuous mini-movie mode)
   useEffect(() => {
     if (stage !== 'story' || !mission || miniMoviePlaying) return;
-    if (isAge5 && autoNarrateAge5) {
+    if (autoNarrate) {
       const slide = mission.slides[slideIndex];
       if (slide) {
         setIsSpeaking(true);
-        speak(`${slide.title}. ${slide.textAge5}`, {
+        speak(`${slide.title}. ${isAge5 ? slide.textAge5 : slide.textAge8}`, {
           onEnd: () => setIsSpeaking(false),
           onError: () => setIsSpeaking(false),
         });
@@ -208,18 +208,19 @@ export function SessionPlayer({
         setIsSpeaking(false);
       }
     };
-  }, [stage, slideIndex, mission, isAge5, autoNarrateAge5, miniMoviePlaying]);
+  }, [stage, slideIndex, mission, isAge5, autoNarrate, miniMoviePlaying]);
 
-  // Auto-read quiz prompts in Age 5 mode so young pre-readers can play independently!
+  // Auto-read quiz prompts for both kids so they can play independently!
   useEffect(() => {
     if ((stage !== 'warmup' && stage !== 'quiz') || !activeQuestionObj) return;
-    if (isAge5 && autoNarrateAge5) {
-      speak(activeQuestionObj.question.promptAge5);
+    if (autoNarrate) {
+      const q = activeQuestionObj.question;
+      speak(isAge5 ? q.promptAge5 : q.promptAge8);
     }
     return () => {
       stopSpeaking();
     };
-  }, [stage, warmupIndex, quizIndex, activeQuestionObj?.question?.id, isAge5, autoNarrateAge5]);
+  }, [stage, warmupIndex, quizIndex, activeQuestionObj?.question?.id, isAge5, autoNarrate]);
 
   // Close video modal on Escape
   useEffect(() => {
@@ -946,7 +947,7 @@ export function SessionPlayer({
                       <span className="option-emoji">{opt.emoji}</span>
                       <span>{labelText}</span>
                     </button>
-                    {isAge5 && (
+                    {(isAge5 || autoNarrate) && (
                       <button
                         type="button"
                         className="option-speak-btn"
@@ -1208,7 +1209,7 @@ export function SessionPlayer({
       {/* Optional Parent-Provided Bonus Video Modal */}
       {showVideoModal && videoUrl && (
         <div className="modal-backdrop" onClick={() => setShowVideoModal(false)}>
-          <div className="modal-panel" onClick={(e) => e.stopPropagation()}>
+          <div className="modal-panel" role="dialog" aria-modal="true" aria-label="Video" onClick={(e) => e.stopPropagation()}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
               <h3>🎬 Bonus History Video</h3>
               <button type="button" className="kid-btn soft" style={{ minHeight: 40 }} onClick={() => setShowVideoModal(false)}>

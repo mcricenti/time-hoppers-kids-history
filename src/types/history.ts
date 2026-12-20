@@ -216,7 +216,7 @@ export interface ChildProfile {
 
 export interface AppSettings {
   soundEnabled: boolean;
-  autoNarrateAge5: boolean;
+  autoNarrate: boolean;
   customVideoUrls: Record<string, string>; // missionId -> YouTube/video URL
 }
 

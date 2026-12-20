@@ -69,7 +69,7 @@ export const texasHistorySegment: HistorySegment = {
             meaningAge5: 'A special Caddo word meaning "friend" — and that is how Texas got its name!',
           },
           textAge8:
-            'Long before European explorers ever sailed to North America, thriving Indigenous nations lived across Texas — including the farming Caddo in the piney east, the coastal Karankawa, and the skilled Apache and Comanche riders of the plains. When Spanish travelers greeted the Caddo, they heard the word "taysha" — meaning "friend" — and named the land "Tejas" (Texas)!',
+            'Long ago, before people from Europe came, Native nations lived in Texas. The Caddo grew crops in the east, where pine trees grow. The Karankawa lived by the coast. Apache and Comanche riders roamed the plains. The Caddo had a word, "taysha," that means "friend." From that word, the Spanish named the land "Tejas," or Texas!',
           textAge5:
             'Long ago, Native American tribes like the Caddo lived in peaceful villages in Texas. When visitors came, the Caddo said "taysha" — which means FRIEND — and that’s how Texas got its name!',
           funFact: 'Tap the glowing pins on the Caddo lodge, pottery, and bluebonnets above!',
@@ -80,7 +80,7 @@ export const texasHistorySegment: HistorySegment = {
           illustrationId: 'texas-caddo',
           cameraFocus: 'left',
           textAge8:
-            'Caddo families grew the "Three Sisters" together — tall corn stalks, climbing beans, and leafy squash — and traded salt, turquoise, and bows along ancient footpaths that later became major Texas roads like El Camino Real!',
+            'Caddo families grew the "Three Sisters" side by side. The three were tall corn, climbing beans, and leafy squash. The Caddo traded salt, turquoise, and bows. They walked old paths to trade. Later, those paths became big Texas roads, like El Camino Real!',
           textAge5:
             'Caddo farmers grew yummy corn, beans, and squash together and traded bowls and baskets with neighbors along sunny forest trails!',
         },
@@ -91,7 +91,7 @@ export const texasHistorySegment: HistorySegment = {
           cameraFocus: 'right',
           widgetId: 'texas-six-flags',
           textAge8:
-            'Texas has one of the most colorful histories of any U.S. state! Over 500 years, six different national flags flew over Texas — starting with Spain and France, then Mexico, then Texas’s OWN independent country flag, before joining the United States!',
+            'Texas has one of the most colorful stories of any state! In 500 years, six flags flew over Texas. First came Spain and France, then Mexico. Next came the flag of Texas as its own country. Then Texas joined the United States.',
           textAge5:
             'Did you know SIX different flags have flown over Texas — including Texas’s very own country flag? Tap each flag below to see!',
         },
@@ -101,7 +101,7 @@ export const texasHistorySegment: HistorySegment = {
           illustrationId: 'texas-caddo',
           cameraFocus: 'center-zoom',
           textAge8:
-            'In the 1600s and 1700s, Spanish settlers brought two animals that changed Texas forever: swift horses and sturdy cattle that grew into wild Texas Longhorns! They also built stone missions along rivers — including one in San Antonio that would become world-famous.',
+            'Spanish settlers came to Texas in the 1600s and 1700s. They brought two animals that changed Texas forever. They brought fast horses and strong cattle. The cattle grew into wild Longhorns! The settlers built stone missions by rivers, too. One in San Antonio became world famous.',
           textAge5:
             'Spanish settlers brought horses and big-horned cattle to Texas, and built warm stone missions beside sparkling rivers!',
         },
@@ -237,9 +237,9 @@ export const texasHistorySegment: HistorySegment = {
             meaningAge5: 'An independent country where people pick their own president and leaders!',
           },
           textAge8:
-            'Built in 1718 as Mission San Antonio de Valero, the stone fortress got the nickname "The Alamo" — the Spanish word for cottonwood trees growing beside it! In 1836, Texans wanted self-government and independence from Mexico’s harsh ruler, General Santa Anna.',
+            'The Alamo was built in 1718 as a church and a home. Later, Spanish soldiers lived there. They came from a town called Álamo de Parras. People called them "the Alamo company." That is most likely how the Alamo got its name. ("Álamo" is also the Spanish word for a kind of tree, the cottonwood.) In 1836, Texans wanted to be free from Mexico. Its ruler was General Santa Anna.',
           textAge5:
-            'In San Antonio stands a famous old stone building called the Alamo — named after the shady cottonwood trees around it! In 1836, Texans stood together hoping to start their own free country.',
+            'In San Antonio stands a famous old stone building called the Alamo! It got its name from soldiers who came from a town called Álamo. In 1836, Texans stood together hoping to start their own free country.',
           funFact: 'Tap the Alamo’s curved top and the Lone Star flag above for cool secrets!',
         },
         {
@@ -249,7 +249,7 @@ export const texasHistorySegment: HistorySegment = {
           cameraFocus: 'left',
           widgetId: 'texas-timeline-1836',
           textAge8:
-            'For 13 days in February and March 1836, roughly 200 brave defenders — including frontier legend Davy Crockett, commander William B. Travis, and Tejano patriot Juan Seguín — held the Alamo walls while Texas leaders met to sign the Texas Declaration of Independence on March 2!',
+            'For 13 days in 1836, about 200 brave fighters held the Alamo. Davy Crockett was one of them. So were William B. Travis and Juan Seguín. At the same time, Texas leaders met. On March 2, they signed a paper that said Texas was free. They called it the Texas Declaration of Independence!',
           textAge5:
             'For 13 days, brave helpers like Davy Crockett and Juan Seguín defended the Alamo, giving Texas leaders time to sign Texas Independence on March 2, 1836!',
         },
@@ -259,7 +259,7 @@ export const texasHistorySegment: HistorySegment = {
           illustrationId: 'texas-alamo',
           cameraFocus: 'right',
           textAge8:
-            'Even though the Alamo fell on March 6, its courage united Texas. Six weeks later, on April 21, 1836, General Sam Houston led a surprise afternoon charge near the San Jacinto River shouting "Remember the Alamo!" — winning Texas’s freedom in just 18 minutes!',
+            'The Alamo fell on March 6. But the brave fight brought Texans together. Six weeks later, Sam Houston led a surprise attack. It was April 21, 1836. The fight was near the San Jacinto River. His men shouted "Remember the Alamo!" They won freedom for Texas in just 18 minutes.',
           textAge5:
             'Six weeks later, leader Sam Houston and his team won a super fast 18-minute victory at San Jacinto shouting "Remember the Alamo!" — and Texas became free!',
         },
@@ -269,7 +269,7 @@ export const texasHistorySegment: HistorySegment = {
           illustrationId: 'texas-alamo',
           cameraFocus: 'center-zoom',
           textAge8:
-            'Citizens elected Sam Houston as the very first President of the Republic of Texas — and later named the giant city of Houston after him! In 1845, Texas joined the United States as the 28th state, keeping its beloved Lone Star flag.',
+            'Texans picked Sam Houston as their first President. Their country was called the Republic of Texas. Later, the big city of Houston was named for him! In 1845, Texas joined the United States as the 28th state. Texas kept its Lone Star flag.',
           textAge5:
             'Sam Houston became the very first President of Texas — and the big city of Houston is named after him! Later in 1845, Texas became the 28th U.S. state!',
         },
@@ -313,11 +313,11 @@ export const texasHistorySegment: HistorySegment = {
           id: 'tx2-q3',
           cardId: 'texas-alamo-meaning',
           type: 'true-false',
-          promptAge8: 'Fact or Fib: The nickname "Alamo" comes from the Spanish word for the cottonwood trees growing near the mission.',
+          promptAge8: 'Fact or Fib: The Alamo most likely got its name from Spanish soldiers who came from a town called Álamo de Parras.',
           promptAge5: 'Fact or Fib: Texas is nicknamed the "Lone Star State" because its flag has one big white star.',
           correctBool: true,
           explanationAge8:
-            'Fact! "Álamo" means cottonwood tree in Spanish — and soldiers stationed there in the 1800s also came from Alamo de Parras!',
+            'Fact! Soldiers from Álamo de Parras were stationed there starting around 1803, and people called them "the Alamo company." Some people think cottonwood trees (álamos in Spanish) gave the name, but the soldiers are the more likely reason.',
           explanationAge5:
             'Fact! One single bright white star gives Texas the nickname "The Lone Star State"!',
         },
@@ -403,7 +403,7 @@ export const texasHistorySegment: HistorySegment = {
             meaningAge5: 'The super-skilled Mexican horseback riders who invented cowboy lassos, hats, and rodeos!',
           },
           textAge8:
-            'Did you know cowboy culture started with Mexican ranching experts called vaqueros? Words we use every day — rodeo, lasso, lariat, ranch, mustang, and chaps — all came straight from Spanish vaqueros who taught Texas ranchers how to rope and herd wild cattle!',
+            'Did you know cowboy life started with Mexican ranch experts? They were called vaqueros. We still use many of their words, like rodeo, lasso, lariat, ranch, mustang, and chaps. All of these words came from the vaqueros. They taught Texas ranchers how to rope and herd wild cattle!',
           textAge5:
             'Before there were American cowboys, super-skilled Mexican riders called vaqueros invented lassos, rodeos, and ranch riding — and taught Texas cowboys how to herd giant Longhorn cows!',
           funFact: 'Tap the giant Longhorn horns and the rolling chuckwagon above!',
@@ -415,7 +415,7 @@ export const texasHistorySegment: HistorySegment = {
           cameraFocus: 'left',
           widgetId: 'texas-vaquero-gear',
           textAge8:
-            'Every single piece of cowboy clothing was a practical tool! Wide-brim hats blocked blazing sun, bandanas filtered choking dust clouds, leather chaps blocked cactus needles, and high-heeled boots kept riders’ feet from slipping through stirrups.',
+            'Every piece of cowboy clothing was a useful tool! Wide hats blocked the hot sun. Bandanas kept out thick dust. Leather chaps blocked cactus needles. High-heeled boots kept feet from slipping through the stirrups.',
           textAge5:
             'Cowboy hats, scarves, boots, and ropes weren’t just for looking cool — every piece helped keep riders safe from sun, dust, and prickly cacti!',
         },
@@ -425,7 +425,7 @@ export const texasHistorySegment: HistorySegment = {
           illustrationId: 'texas-cowboys',
           cameraFocus: 'right',
           textAge8:
-            'After 1865, millions of wild Longhorns roamed Texas, yet railroads hadn’t reached Texas ranches yet! Teams of 10–12 diverse cowboys — White, Black, Tejano, and Native American riders working side by side — guided herds of 2,500 cattle up to 1,000 miles north along the Chisholm Trail to railroad towns in Kansas!',
+            'After 1865, millions of wild Longhorns roamed Texas. But trains did not reach the ranches yet. So teams of 10 to 12 cowboys moved the cattle. The riders were White, Black, Tejano, and Native American. They worked side by side. They led herds of 2,500 cattle up to 1,000 miles north. They took the Chisholm Trail to train towns in Kansas!',
           textAge5:
             'Teams of cowboys rode hundreds of miles north along the Chisholm Trail guiding giant herds of Longhorns to waiting train stations!',
         },
@@ -435,7 +435,7 @@ export const texasHistorySegment: HistorySegment = {
           illustrationId: 'texas-cowboys',
           cameraFocus: 'center-zoom',
           textAge8:
-            'What scared cowboys most at night? A sudden thunderstorm startling 2,500 Longhorns into a stampede! So night-watch riders gently rode in wide circles under the stars singing soft slow cowboy songs to keep the cattle calm and sleepy.',
+            'What scared cowboys most at night? A sudden thunderstorm. It could make 2,500 Longhorns stampede! So night riders rode slowly in wide circles under the stars. They sang soft, slow songs to keep the cattle calm and sleepy.',
           textAge5:
             'At night under the bright Texas stars, cowboys actually sang gentle lullaby songs to the Longhorn cows so thunder wouldn’t scare them!',
         },
@@ -569,7 +569,7 @@ export const texasHistorySegment: HistorySegment = {
             meaningAge5: 'A sleepy little town that suddenly grows super huge and busy almost overnight!',
           },
           textAge8:
-            'Near Beaumont, Texas stood a grassy mound called Spindletop Hill where smelly sulfur gas bubbled from springs. Brick-maker Patillo Higgins was convinced an ocean of oil lay deep underneath — even though geologists laughed and told him to give up!',
+            'Near Beaumont, Texas, there was a grassy mound called Spindletop Hill. Smelly sulfur gas bubbled up from springs there. Patillo Higgins made bricks for a living. He was sure an ocean of oil lay deep under the hill. Experts who study rocks laughed and told him to give up!',
           textAge5:
             'In Texas, a determined dreamer named Patillo Higgins believed giant treasure — oil — was hiding deep under Spindletop Hill, even when everyone told him to quit!',
           funFact: 'Tap the gushing oil fountain and wooden tower above to see how engineers did it!',
@@ -580,9 +580,9 @@ export const texasHistorySegment: HistorySegment = {
           illustrationId: 'texas-spindletop',
           cameraFocus: 'top',
           textAge8:
-            'Higgins teamed up with mining engineer Anthony Lucas and drilling brothers Al and Curt Hamill. At 1,020 feet down on January 10, 1901, the ground rumbled like a freight train, six tons of iron pipe shot skyward, and a roaring 150-foot fountain of oil erupted into the Texas sky!',
+            'Higgins teamed up with engineer Anthony Lucas. Brothers Al and Curt Hamill did the drilling. On January 10, 1901, they reached 1,139 feet down. The ground rumbled like a freight train. Six tons of iron pipe shot up! Then a roaring 150-foot fountain of oil burst into the sky.',
           textAge5:
-            'On January 10, 1901, after drilling 1,000 feet down — WHOOSH! The ground rumbled and a 150-foot fountain of "Black Gold" oil blasted high into the sunny sky!',
+            'On January 10, 1901, after drilling more than 1,000 feet down — WHOOSH! The ground rumbled and a 150-foot fountain of "Black Gold" oil blasted high into the sunny sky!',
         },
         {
           id: 'tx4-s3',
@@ -591,7 +591,7 @@ export const texasHistorySegment: HistorySegment = {
           cameraFocus: 'right',
           widgetId: 'texas-size-compare',
           textAge8:
-            'Within weeks, sleepy Beaumont exploded from 9,000 people to 50,000 — a classic Texas boomtown! Affordable Texas fuel helped power Henry Ford’s brand-new automobiles, airplanes, trains, and ships, transforming Texas from a farming state into a modern powerhouse.',
+            'Within weeks, sleepy Beaumont grew from 9,000 people to 50,000! It was a true Texas boomtown. Cheap Texas fuel helped run Henry Ford’s new cars. It also ran planes, trains, and ships. Texas went from a farm state to a modern powerhouse.',
           textAge5:
             'Thousands of people rushed to Beaumont! That Texas oil made fuel for the very first cars, trains, and airplanes — helping build huge modern Texas cities!',
         },
@@ -601,7 +601,7 @@ export const texasHistorySegment: HistorySegment = {
           illustrationId: 'texas-spindletop',
           cameraFocus: 'left',
           textAge8:
-            'Over a century after Spindletop, Texas is STILL America’s energy leader — not just in oil and natural gas, but also #1 in the nation for giant spinning wind turbines across the West Texas plains and booming sunny solar farms!',
+            'Spindletop was more than 100 years ago. Today, Texas still leads the nation in energy. It leads in oil and natural gas. Texas is also #1 for wind power. Giant wind turbines spin across the West Texas plains. Big sunny solar farms are growing too!',
           textAge5:
             'Today, Texas still makes more energy than any other state — now using thousands of giant white wind turbines and sunny solar panels too!',
         },
@@ -735,20 +735,20 @@ export const texasHistorySegment: HistorySegment = {
             meaningAge5: 'The super-smart NASA team room in Houston that watches over astronauts and guides rockets safely!',
           },
           textAge8:
-            'In 1961, NASA chose Houston, Texas to build its Manned Spacecraft Center (today’s Johnson Space Center) — earning Houston the nickname "Space City"! Ever since, astronauts have trained in Houston’s giant underwater zero-gravity pool while Mission Control guides every U.S. human spaceflight.',
+            'In 1961, NASA picked Houston, Texas, to build a big space center. Today it is called the Johnson Space Center. That is why Houston’s nickname is "Space City"! Astronauts train there in a giant pool. It helps them get ready for zero gravity. Mission Control there guides every U.S. human spaceflight.',
           textAge5:
             'In 1961, NASA built its famous Astronaut Headquarters and Mission Control right in Houston, Texas — giving Houston the cool nickname "Space City!"',
           funFact: 'Tap the glowing wall map and radio headset above to explore Mission Control!',
         },
         {
           id: 'tx5-s2',
-          title: 'The Very First Word Spoken From the Moon!',
+          title: 'The First Word of the Landing Message!',
           illustrationId: 'texas-space',
           cameraFocus: 'center-zoom',
           textAge8:
-            'On July 20, 1969, when Apollo 11 touched down on the Moon, what was the VERY FIRST word Neil Armstrong radioed back to Earth? "Houston!" — "Houston, Tranquility Base here. The Eagle has landed!" Flight controllers in Texas cheered and waved tiny American flags!',
+            'On July 20, 1969, Apollo 11 landed on the Moon. Buzz Aldrin called out "Contact light!" as the lander touched down. Then Neil Armstrong sent the big news. His message started with one word: "Houston." He said, "Houston, Tranquility Base here. The Eagle has landed." People in Mission Control in Texas cheered.',
           textAge5:
-            'When astronauts landed on the Moon in 1969, the VERY FIRST word they said to Earth was "HOUSTON!" — and everyone in Texas jumped up and cheered!',
+            'When astronauts landed on the Moon in 1969, their big "We landed!" message started with the word "HOUSTON!" Everyone in Texas cheered!',
         },
         {
           id: 'tx5-s3',
@@ -757,7 +757,7 @@ export const texasHistorySegment: HistorySegment = {
           cameraFocus: 'left',
           widgetId: 'texas-symbols-explorer',
           textAge8:
-            'From 500-year-old Caddo villages to astronauts orbiting Earth aboard the International Space Station, Texas blends frontier tradition with futuristic science — celebrated by state symbols like the spring bluebonnet, singing mockingbird, and armored armadillo!',
+            'Texas history runs from old Caddo villages to astronauts circling Earth. It mixes old frontier ways with new science. The state symbols tell that story too. Look for the bluebonnet flower. Look for the mockingbird that sings. And find the armadillo with its hard shell!',
           textAge5:
             'Texas is full of awesome symbols — bluebonnet flowers, singing mockingbirds, bouncy little armadillos, and rockets! Tap each one below!',
         },
@@ -767,7 +767,7 @@ export const texasHistorySegment: HistorySegment = {
           illustrationId: 'texas-space',
           cameraFocus: 'right',
           textAge8:
-            'Today, engineers in Houston and across Texas are guiding the International Space Station, training the next generation of Artemis Moon astronauts, and building new reusable rockets along the Texas Gulf Coast to explore even farther into space!',
+            'Today, teams in Houston and all over Texas help guide the Space Station. They train the next Artemis Moon astronauts. They build new rockets that can fly again and again. They build these rockets on the Texas Gulf Coast. They will help us go even farther into space!',
           textAge5:
             'Today, Texas space teams are still watching over the Space Station and helping build brand-new rockets to visit the Moon and Mars!',
         },
@@ -777,8 +777,8 @@ export const texasHistorySegment: HistorySegment = {
           id: 'tx5-q1',
           cardId: 'texas-houston-moon-word',
           type: 'multiple-choice',
-          promptAge8: 'What Texas city’s name was the very first word spoken from the surface of the Moon in 1969?',
-          promptAge5: 'Which Texas city has NASA’s famous Mission Control and was the first word spoken from the Moon?',
+          promptAge8: 'Which Texas city’s name was the first word of Neil Armstrong’s "The Eagle has landed" message in 1969?',
+          promptAge5: 'Which Texas city has NASA’s famous Mission Control?',
           options: [
             { id: 'a', labelAge8: 'El Paso', labelAge5: 'El Paso', emoji: '🏜️' },
             { id: 'b', labelAge8: 'Houston', labelAge5: 'Houston!', emoji: '🛰️' },
