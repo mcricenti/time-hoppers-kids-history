@@ -196,7 +196,7 @@ export function App() {
             selectedMission ? state.settings.customVideoUrls[selectedMission.id] : undefined
           }
           soundEnabled={state.settings.soundEnabled}
-          autoNarrateAge5={state.settings.autoNarrateAge5}
+          autoNarrate={state.settings.autoNarrate}
           onRecordAnswer={handleRecordAnswer}
           onCompleteSession={handleCompleteSession}
           onExit={() =>
@@ -213,10 +213,10 @@ export function App() {
           segments={SEGMENTS}
           onClose={() => setShowParent(false)}
           onUpdateProfile={handleUpdateProfile}
-          onToggleAutoNarrateAge5={() =>
+          onToggleAutoNarrate={() =>
             setState((prev) => ({
               ...prev,
-              settings: { ...prev.settings, autoNarrateAge5: !prev.settings.autoNarrateAge5 },
+              settings: { ...prev.settings, autoNarrate: !prev.settings.autoNarrate },
             }))
           }
           onSetVideoUrl={handleSetVideoUrl}

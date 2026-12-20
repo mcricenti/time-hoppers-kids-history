@@ -41,7 +41,7 @@ export function createDefaultState(): AppState {
     profiles: createDefaultProfiles(today),
     settings: {
       soundEnabled: true,
-      autoNarrateAge5: true,
+      autoNarrate: true,
       customVideoUrls: {},
     },
   };
@@ -118,6 +118,12 @@ export function loadAppState(): AppState {
       settings: {
         ...defaults.settings,
         ...(parsed.settings ?? {}),
+        // Read-aloud now covers both kids. Older saves only had an age-5 switch,
+        // so they start with the new shared switch on.
+        autoNarrate:
+          typeof parsed.settings?.autoNarrate === 'boolean'
+            ? parsed.settings.autoNarrate
+            : defaults.settings.autoNarrate,
         customVideoUrls: {
           ...defaults.settings.customVideoUrls,
           ...(parsed.settings?.customVideoUrls ?? {}),

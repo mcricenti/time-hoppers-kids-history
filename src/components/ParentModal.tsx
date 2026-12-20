@@ -12,13 +12,20 @@ import {
   setSelectedFamilyVoice,
   syncFamilyVoicesFromGoogle,
 } from '../utils/familyVoice';
+import {
+  type GateState,
+  checkParentAnswer,
+  createParentChallenge,
+  isGateLocked,
+  registerGateFailure,
+} from '../utils/parentGate';
 
 interface ParentModalProps {
   state: AppState;
   segments: HistorySegment[];
   onClose: () => void;
   onUpdateProfile: (profileId: string, patch: { name?: string; avatar?: string; ageMode?: AgeMode }) => void;
-  onToggleAutoNarrateAge5: () => void;
+  onToggleAutoNarrate: () => void;
   onSetVideoUrl: (missionId: string, url: string) => void;
   onResetProfile: (profileId: string) => void;
   onResetAll: () => void;
@@ -31,7 +38,7 @@ export function ParentModal({
   segments,
   onClose,
   onUpdateProfile,
-  onToggleAutoNarrateAge5,
+  onToggleAutoNarrate,
   onSetVideoUrl,
   onResetProfile,
   onResetAll,
@@ -39,6 +46,16 @@ export function ParentModal({
   const [unlocked, setUnlocked] = useState(false);
   const [answer, setAnswer] = useState('');
   const [gateError, setGateError] = useState(false);
+  const [challenge, setChallenge] = useState(() => createParentChallenge());
+  const [gateState, setGateState] = useState<GateState>({ failures: 0, lockedUntil: null });
+  const [now, setNow] = useState(() => Date.now());
+  const locked = isGateLocked(gateState, now);
+
+  useEffect(() => {
+    if (gateState.lockedUntil === null) return;
+    const id = window.setInterval(() => setNow(Date.now()), 1000);
+    return () => window.clearInterval(id);
+  }, [gateState.lockedUntil]);
   const [confirmResetAll, setConfirmResetAll] = useState(false);
   const [confirmResetId, setConfirmResetId] = useState<string | null>(null);
   const [audioDiag, setAudioDiag] = useState<string | null>(null);
@@ -64,11 +81,17 @@ export function ParentModal({
 
   const handleUnlock = (e: React.FormEvent) => {
     e.preventDefault();
-    if (answer.trim() === '24') {
+    const at = Date.now();
+    setNow(at);
+    if (isGateLocked(gateState, at)) return;
+    if (checkParentAnswer(challenge, answer)) {
       setUnlocked(true);
       setGateError(false);
     } else {
       setGateError(true);
+      setGateState((prev) => registerGateFailure(prev, at));
+      setChallenge(createParentChallenge());
+      setAnswer('');
     }
   };
 
@@ -88,7 +111,11 @@ export function ParentModal({
         {!unlocked ? (
           <form onSubmit={handleUnlock} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
             <p style={{ margin: 0, color: 'var(--text-muted)', fontWeight: 700 }}>
-              Quick grown-up check: What is <strong>6 × 4</strong>?
+              Grown-up check: What is{' '}
+              <strong>
+                {challenge.a} × {challenge.b}
+              </strong>
+              ?
             </p>
             <input
               className="input-field"
@@ -96,14 +123,22 @@ export function ParentModal({
               placeholder="Enter answer..."
               value={answer}
               onChange={(e) => setAnswer(e.target.value)}
+              aria-label="Answer to the grown-up check"
+              disabled={locked}
               autoFocus
             />
-            {gateError && (
-              <span style={{ color: '#dc2626', fontWeight: 800, fontSize: '0.9rem' }}>
-                Try again! (Hint: 6 × 4 = 24)
+            {locked ? (
+              <span role="alert" style={{ color: '#dc2626', fontWeight: 800, fontSize: '0.9rem' }}>
+                Too many tries. Please wait {Math.max(1, Math.ceil(((gateState.lockedUntil ?? now) - now) / 1000))} seconds.
               </span>
+            ) : (
+              gateError && (
+                <span role="alert" style={{ color: '#dc2626', fontWeight: 800, fontSize: '0.9rem' }}>
+                  Not quite. Here is a new one to try.
+                </span>
+              )
             )}
-            <button type="submit" className="kid-btn">
+            <button type="submit" className="kid-btn" disabled={locked}>
               Unlock Parent Controls
             </button>
           </form>
@@ -113,18 +148,18 @@ export function ParentModal({
             <section style={{ display: 'flex', flexDirection: 'column', gap: 10, background: '#f8fafc', padding: '12px 14px', borderRadius: 16, border: '2px solid #e2e8f0' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12 }}>
                 <div>
-                  <div style={{ fontWeight: 800 }}>🔊 Auto Read-Aloud in Age 5 Mode</div>
+                  <div style={{ fontWeight: 800 }}>🔊 Auto Read-Aloud (Both Kids)</div>
                   <div style={{ fontSize: '0.84rem', color: 'var(--text-muted)' }}>
-                    Automatically reads story slides and quiz questions aloud for young readers.
+                    Automatically reads story slides and quiz questions aloud for both profiles.
                   </div>
                 </div>
                 <button
                   type="button"
-                  className={`kid-btn ${state.settings.autoNarrateAge5 ? 'green' : 'soft'}`}
+                  className={`kid-btn ${state.settings.autoNarrate ? 'green' : 'soft'}`}
                   style={{ minHeight: 42, padding: '8px 16px', fontSize: '0.92rem' }}
-                  onClick={onToggleAutoNarrateAge5}
+                  onClick={onToggleAutoNarrate}
                 >
-                  {state.settings.autoNarrateAge5 ? 'ON' : 'OFF'}
+                  {state.settings.autoNarrate ? 'ON' : 'OFF'}
                 </button>
               </div>
 
