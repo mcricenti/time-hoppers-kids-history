@@ -12,6 +12,11 @@ const STORAGE_KEY_LIST = 'family_voice_list_v1';
 
 const audioCache = new Map<string, string>();
 let activeAudio: HTMLAudioElement | null = null;
+// Bumped every time narration stops, so a parent-voice clip that is still
+// downloading can tell it is out of date and stay quiet instead of playing
+// over the next screen.
+let playbackGeneration = 0;
+let pendingRequest: AbortController | null = null;
 
 export function getSelectedFamilyVoice(): FamilyVoiceProfile | null {
   if (typeof window === 'undefined') return null;
@@ -94,6 +99,11 @@ export async function syncFamilyVoicesFromGoogle(): Promise<{
 }
 
 export function stopFamilyVoiceAudio(): void {
+  playbackGeneration += 1;
+  if (pendingRequest) {
+    pendingRequest.abort();
+    pendingRequest = null;
+  }
   if (activeAudio) {
     try {
       activeAudio.pause();
@@ -121,13 +131,18 @@ export async function playWithFamilyVoice(
   if (!cleanText) return false;
 
   stopFamilyVoiceAudio();
+  const myGeneration = playbackGeneration;
+  const isStale = () => myGeneration !== playbackGeneration;
   const cacheKey = `${voice.voiceId}::${cleanText}`;
 
   try {
     let audioSrc = audioCache.get(cacheKey);
     if (!audioSrc) {
+      const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      pendingRequest = controller;
       const res = await fetch(`${VOICE_HUB_URL}/api/tts/narrate`, {
         method: 'POST',
+        signal: controller?.signal,
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           text: cleanText,
@@ -141,6 +156,9 @@ export async function playWithFamilyVoice(
         mimeType?: string;
         fallback?: string;
       };
+      if (pendingRequest === controller) pendingRequest = null;
+      // Narration was stopped or moved on while this clip downloaded.
+      if (isStale()) return false;
       if (!res.ok || data.fallback || !data.audioBase64) {
         options?.onFallback?.();
         return false;
@@ -153,6 +171,7 @@ export async function playWithFamilyVoice(
       audioCache.set(cacheKey, audioSrc);
     }
 
+    if (isStale()) return false;
     const audio = new Audio(audioSrc);
     audio.playbackRate = options?.rate ? Math.min(1.3, Math.max(0.7, options.rate)) : 1;
     activeAudio = audio;
@@ -168,7 +187,9 @@ export async function playWithFamilyVoice(
     await audio.play();
     return true;
   } catch {
-    options?.onFallback?.();
+    // A stopped or replaced request is not a failure, so don't fall back to
+    // reading the old text with the browser voice.
+    if (!isStale()) options?.onFallback?.();
     return false;
   }
 }
