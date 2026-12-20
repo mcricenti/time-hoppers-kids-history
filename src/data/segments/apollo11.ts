@@ -60,7 +60,7 @@ export const apollo11Segment: HistorySegment = {
             meaningAge5: 'The super-strong rocket push that lifts a spaceship off the ground into the sky!',
           },
           textAge8:
-            'In 1961, President John F. Kennedy challenged America to land humans on the Moon and bring them safely home before 1970. Over 400,000 engineers, scientists, seamstresses, and mathematicians — including NASA math genius Katherine Johnson — worked together to build the mighty 363-foot Saturn V rocket!',
+            'In 1961, President John F. Kennedy gave America a big goal. Land people on the Moon and bring them home safely before 1970. Over 400,000 people worked on it. Math genius Katherine Johnson was one of them. Together they built the giant Saturn V rocket, 363 feet tall!',
           textAge5:
             'Hundreds of thousands of smart builders worked together to create the Saturn V — a giant white moon rocket even taller than the Statue of Liberty!',
           funFact: 'Tap the fiery rocket engines and the tiny top cabin above to explore!',
@@ -72,7 +72,7 @@ export const apollo11Segment: HistorySegment = {
           cameraFocus: 'center-zoom',
           widgetId: 'apollo-rocket-stages',
           textAge8:
-            'Why was Saturn V stacked in three separate sections called stages? Once the huge bottom fuel tank ran empty, it popped off and fell into the ocean so the rocket didn’t waste energy hauling dead weight to the Moon!',
+            'Why was Saturn V stacked in three parts called stages? When the big bottom fuel tank ran empty, it popped off. It fell into the ocean. That way the rocket did not haul dead weight to the Moon!',
           textAge5:
             'Saturn V was built in 3 stacked pieces! Whenever a bottom fuel tank ran empty, it dropped away so the spaceship stayed light and speedy!',
         },
@@ -82,7 +82,7 @@ export const apollo11Segment: HistorySegment = {
           illustrationId: 'apollo-saturnv',
           cameraFocus: 'bottom',
           textAge8:
-            'On July 16, 1969, over ONE MILLION spectators lined Florida beaches as Saturn V ignited! The rumble shook camera lenses three miles away, and in just 11 minutes, the astronauts zoomed from 0 to 17,500 miles per hour into Earth orbit!',
+            'On July 16, 1969, over one million people lined Florida beaches. Then Saturn V roared to life! The rumble shook camera lenses three miles away. In just 11 minutes, the crew zoomed up to orbit Earth. They went from 0 to 17,500 miles per hour.',
           textAge5:
             'On July 16, 1969, a million cheering people watched from Florida beaches as Saturn V blasted off with a giant ROAR into the blue sky!',
         },
@@ -92,7 +92,7 @@ export const apollo11Segment: HistorySegment = {
           illustrationId: 'apollo-saturnv',
           cameraFocus: 'top',
           textAge8:
-            'After circling Earth one and a half times to check every switch, Stage 3 fired again — boosting Apollo 11 to 24,200 mph (more than 30 times faster than a passenger jet!) to escape Earth’s gravity and coast 238,900 miles toward the Moon.',
+            'Apollo 11 circled Earth one and a half times while the crew checked every switch. Then Stage 3 fired again. It pushed the ship to 24,200 mph. That is more than 30 times faster than a jet plane! Now they could escape Earth’s gravity and coast 238,900 miles to the Moon.',
           textAge5:
             'One more rocket boost zipped Apollo 11 faster than 30 airplanes combined — aiming straight for the glowing silver Moon!',
         },
@@ -228,7 +228,7 @@ export const apollo11Segment: HistorySegment = {
             meaningAge5: 'Floating around in mid-air inside a spaceship — even upside down!',
           },
           textAge8:
-            'Inside the Command Module named Columbia traveled three courageous astronauts: Commander Neil Armstrong, Lunar Module Pilot Buzz Aldrin, and Command Module Pilot Michael Collins. For three days they floated weightlessly — sleeping zipped into floating sleeping bags tethered to the walls!',
+            'Three brave astronauts rode inside a ship named Columbia. Neil Armstrong was in charge. Buzz Aldrin and Michael Collins were the pilots. For three days they floated in their ship. They slept zipped into sleeping bags tied to the walls!',
           textAge5:
             'Three astronauts — Neil Armstrong, Buzz Aldrin, and Michael Collins — floated inside their cozy spaceship Columbia for three whole days on the way to the Moon!',
           funFact: 'Tap the Earth window and floating space food pouch above!',
@@ -240,7 +240,7 @@ export const apollo11Segment: HistorySegment = {
           cameraFocus: 'left',
           widgetId: 'apollo-crew-roles',
           textAge8:
-            'Every single crew member had a vital job — AND back on Earth, software pioneer Margaret Hamilton led the MIT team that wrote the Apollo Guidance Computer code! (The Moon computer had LESS memory than a modern musical greeting card!)',
+            'Every crew member had a big job. Back on Earth, Margaret Hamilton led a team at MIT. They wrote the code for Apollo’s computer. It had less memory than a musical greeting card has today!',
           textAge5:
             'Neil and Buzz would land on the Moon while Michael drove the main ship in circles waiting to pick them up! Tap each hero below!',
         },
@@ -250,7 +250,7 @@ export const apollo11Segment: HistorySegment = {
           illustrationId: 'apollo-crew',
           cameraFocus: 'right',
           textAge8:
-            'Apollo 11 actually had TWO linked spacecraft: the sleek cone-shaped Command Module "Columbia" (built for flying home through Earth’s sky) and the spidery four-legged Lunar Module "Eagle" (built ONLY to fly in airless space and land on the Moon!).',
+            'Apollo 11 was really two spaceships hooked together. Columbia was shaped like a cone. It was built to fly home through Earth’s sky. Eagle had four spidery legs. It was built only to fly in airless space and land on the Moon!',
           textAge5:
             'Apollo 11 carried TWO spaceships hooked together: "Columbia" for the trip home, and a golden spider-legged lander named "Eagle" for landing on the Moon!',
         },
@@ -260,7 +260,7 @@ export const apollo11Segment: HistorySegment = {
           illustrationId: 'apollo-crew',
           cameraFocus: 'center-zoom',
           textAge8:
-            'On July 19, Columbia fired its engine behind the dark far side of the Moon — out of radio contact with Earth — to slow down and slip into Moon orbit! Suddenly, giant craters and sunlit mountains rolled beneath their windows just 69 miles below.',
+            'On July 19, Columbia went behind the dark far side of the Moon. There, the crew could not talk to Earth by radio. They fired the engine to slow down. Now they were circling the Moon! Giant craters and sunlit mountains rolled by just 69 miles below.',
           textAge5:
             'On Day 4, Apollo 11 zoomed right up to the Moon and began circling it! Giant craters and dusty gray mountains passed right outside their windows!',
         },
@@ -394,7 +394,7 @@ export const apollo11Segment: HistorySegment = {
             meaningAge5: 'A big flat dusty plain on the Moon — even though it’s called a "Sea", there is zero water there!',
           },
           textAge8:
-            'On Sunday, July 20, 1969, Neil Armstrong and Buzz Aldrin crawled through the tunnel into the golden spider-legged lander Eagle, undocked from Columbia, and began their thrilling descent toward the Sea of Tranquility.',
+            'On Sunday, July 20, 1969, Neil and Buzz crawled through a tunnel. It led into Eagle, the golden lander with spider legs. They broke away from Columbia. Then they began their thrilling trip down to the Sea of Tranquility.',
           textAge5:
             'On July 20, 1969, Neil and Buzz climbed into the golden spider-legged lander Eagle and fired its rocket downward toward the dusty Moon!',
           funFact: 'Tap Eagle’s shiny golden foil and spider legs above!',
@@ -406,7 +406,7 @@ export const apollo11Segment: HistorySegment = {
           cameraFocus: 'top',
           widgetId: 'apollo-moon-distance',
           textAge8:
-            'Just minutes above the Moon, a yellow "1202 Program Alarm" beeped! The landing computer was overloaded with radar data — yet thanks to Margaret Hamilton’s smart software (which automatically paused low-priority tasks and kept flying!) and 26-year-old Houston engineer Steve Bales yelling "GO!", the landing stayed on track!',
+            'Just minutes above the Moon, a yellow alarm beeped. It said "1202 Program Alarm." The landing computer had too much radar data. But Margaret Hamilton’s smart code paused the less important jobs and kept flying. In Houston, 26-year-old engineer Steve Bales yelled "GO!" So the landing stayed on track.',
           textAge5:
             'Beep-beep! A yellow computer alarm went off while landing, but smart NASA software and Houston engineers kept Eagle flying smoothly!',
         },
@@ -416,7 +416,7 @@ export const apollo11Segment: HistorySegment = {
           illustrationId: 'apollo-lander',
           cameraFocus: 'bottom',
           textAge8:
-            'Peering out his tiny triangular window, Neil Armstrong saw the autopilot was steering straight toward a football-field-sized crater strewn with boulders as big as cars! Staying cool as ice, Neil switched to manual control and hovered sideways hunting for a flat spot while fuel ticked down: "60 seconds... 30 seconds!"',
+            'Neil Armstrong looked out his tiny window. The autopilot was steering toward a huge crater! It was as big as a football field, with rocks as big as cars. Neil stayed calm and took over the controls. He flew sideways to look for a flat spot as the fuel ran low.',
           textAge5:
             'Uh-oh! Neil looked out the window and saw giant rocks right under them! He steered Eagle sideways like a superhero pilot until he spotted a smooth flat patch of dust!',
         },
@@ -426,7 +426,7 @@ export const apollo11Segment: HistorySegment = {
           illustrationId: 'apollo-lander',
           cameraFocus: 'center-zoom',
           textAge8:
-            'With less than 25 seconds of landing fuel remaining, the blue "CONTACT LIGHT" flickered on! Dust swirled away as Eagle settled gently on the Moon. Neil radioed across 238,900 miles: "Houston, Tranquility Base here. The Eagle has landed!"',
+            'With only seconds of fuel to spare, the blue "CONTACT LIGHT" blinked on. Dust swirled away as Eagle settled gently on the Moon. Neil radioed Earth. "Houston, Tranquility Base here. The Eagle has landed!"',
           textAge5:
             'BLUE LIGHT! Touchdown! With just seconds of fuel left, Eagle landed softly on the Moon! Neil radioed back: "Houston, The Eagle has landed!"',
         },
@@ -560,7 +560,7 @@ export const apollo11Segment: HistorySegment = {
             meaningAge5: 'The invisible hug from Earth or the Moon that pulls you back down when you jump!',
           },
           textAge8:
-            'Six hours after landing, Neil Armstrong climbed down Eagle’s 9-rung ladder while a tiny TV camera beamed live pictures to over 600 MILLION amazed people on Earth! Pressing his ribbed boot into powdery gray dust, Neil spoke the immortal words: "That’s one small step for [a] man, one giant leap for mankind."',
+            'Six hours after landing, Neil Armstrong climbed down Eagle’s ladder. A tiny TV camera sent live pictures to over 600 million people on Earth! Neil pressed his boot into the soft gray dust. Then he spoke. "That’s one small step for [a] man, one giant leap for mankind."',
           textAge5:
             'Hundreds of millions of families watched on TV as Neil Armstrong climbed down the ladder and took humanity’s VERY FIRST step on the Moon!',
           funFact: 'Tap the Moon footprint and the shiny gold helmet visor above!',
@@ -572,7 +572,7 @@ export const apollo11Segment: HistorySegment = {
           cameraFocus: 'left',
           widgetId: 'apollo-moon-weight',
           textAge8:
-            'Nineteen minutes later, Buzz Aldrin hopped down the ladder too! Because the Moon is much smaller than Earth, its gravity is only 1/6th as strong — so even wearing 180-pound backpack spacesuits, Neil and Buzz bounded effortlessly like joyful kangaroos!',
+            'Nineteen minutes later, Buzz Aldrin hopped down the ladder too. The Moon is much smaller than Earth. So its gravity is only 1/6th as strong. Their spacesuits and backpacks weighed 180 pounds. Even so, Neil and Buzz bounced like happy kangaroos!',
           textAge5:
             'Moon gravity is 6 times gentler than Earth’s! Even wearing giant puffy spacesuits, Neil and Buzz bounced like playful kangaroos! Test your Moon weight below!',
         },
@@ -582,7 +582,7 @@ export const apollo11Segment: HistorySegment = {
           illustrationId: 'apollo-moonwalk',
           cameraFocus: 'right',
           textAge8:
-            'Wait — if there’s zero wind on the Moon, why did the American flag look like it was waving in photos? Clever NASA engineers sewed a telescoping horizontal metal rod along the top edge so the flag stood proudly open in airless space!',
+            'There is no wind on the Moon. So why does the flag look like it is waving in photos? NASA engineers sewed a metal rod along the top edge. The rod held the flag open in airless space!',
           textAge5:
             'Since there is NO wind on the Moon, NASA put a hidden top bar inside the flag so it stayed stretched out nice and proud for pictures!',
         },
@@ -592,7 +592,7 @@ export const apollo11Segment: HistorySegment = {
           illustrationId: 'apollo-moonwalk',
           cameraFocus: 'center-zoom',
           textAge8:
-            'During their 2.5-hour moonwalk, Neil and Buzz scooped up 47.5 pounds of Moon rocks and dust for scientists, set up a laser mirror (still used from Earth today to measure the Moon’s exact distance!), and left a plaque reading: "We came in peace for all mankind."',
+            'Neil and Buzz walked on the Moon for 2.5 hours. They scooped up 47.5 pounds of Moon rocks and dust for scientists. They set up a laser mirror. People on Earth still use it today to measure how far away the Moon is! They also left a sign. It says, "We came in peace for all mankind."',
           textAge5:
             'Neil and Buzz scooped up 47 pounds of real Moon rocks to bring back to scientists, placed a special mirror, and left a friendship sign: "We came in peace for all mankind."',
         },
@@ -726,7 +726,7 @@ export const apollo11Segment: HistorySegment = {
             meaningAge5: 'When a returning spaceship parachutes gently right into the ocean with a big SPLASH!',
           },
           textAge8:
-            'After 21.5 hours on the Moon, Neil and Buzz fired Eagle’s upper ascent engine — using the lower spider legs as their launch pad! Up they soared to dock safely back with Michael Collins aboard Columbia, then fired their main engine to head home across 238,900 miles of space.',
+            'After 21.5 hours on the Moon, Neil and Buzz fired Eagle’s top engine. The bottom part with the spider legs was their launch pad! They flew up and docked with Michael Collins in Columbia. Then they fired the main engine and headed home. Home was 238,900 miles away.',
           textAge5:
             'Time to go home! Eagle’s top cabin blasted right off the Moon, clicked back onto Michael’s spaceship Columbia, and zoomed all the way back toward blue Earth!',
           funFact: 'Tap the giant striped parachutes and the bottom heat shield above!',
@@ -738,7 +738,7 @@ export const apollo11Segment: HistorySegment = {
           cameraFocus: 'center-zoom',
           widgetId: 'apollo-splashdown-seq',
           textAge8:
-            'Hitting Earth’s atmosphere at nearly 25,000 mph — about as fast as the slowest shooting stars — turned the air outside Columbia into a glowing orange fireball! Inside, the thick bottom heat shield kept Neil, Buzz, and Michael safe and comfortable.',
+            'Columbia hit Earth’s air at nearly 25,000 mph. That is about as fast as the slowest shooting stars! The air outside turned into a glowing orange fireball. Inside, the thick heat shield on the bottom kept Neil, Buzz, and Michael safe.',
           textAge5:
             'Zooming back into Earth’s air made bright glowing sparks outside the window, while Columbia’s strong bottom shield kept the astronauts safe and cool!',
         },
@@ -748,7 +748,7 @@ export const apollo11Segment: HistorySegment = {
           illustrationId: 'apollo-splashdown',
           cameraFocus: 'left',
           textAge8:
-            'At 10,000 feet above the sparkling Pacific Ocean, three giant orange-and-white parachutes blossomed open! Columbia splashed down gently near the recovery aircraft carrier USS Hornet, where Navy divers tossed the crew flotation rafts and helicopters lifted them home as global heroes!',
+            'Columbia fell toward the sparkling Pacific Ocean. At 10,000 feet up, three giant parachutes popped open. The ship splashed down gently near the Navy ship USS Hornet. Divers tossed rafts to the crew. Then helicopters lifted them home as heroes to the whole world!',
           textAge5:
             'POP! Three huge orange-and-white parachutes opened and floated Columbia down — SPLASH! — right into the sunny Pacific Ocean where friendly helicopters picked them up!',
         },
@@ -758,7 +758,7 @@ export const apollo11Segment: HistorySegment = {
           illustrationId: 'apollo-splashdown',
           cameraFocus: 'right',
           textAge8:
-            'Five more Apollo crews walked on the Moon — even driving electric Moon buggies! Apollo’s guidance computer was one of the first to use tiny computer chips, which helped those chips catch on. Engineers also learned lessons that helped later spacecraft, like today’s Artemis missions preparing to send astronauts back to the Moon and onward to Mars!',
+            'Five more Apollo crews walked on the Moon. Some even drove electric Moon buggies! Apollo’s computer was one of the first to use tiny computer chips. That helped those chips catch on. Its lessons also helped later spacecraft. Today, Artemis missions plan to send astronauts back to the Moon and on to Mars.',
           textAge5:
             'After Apollo 11, astronauts even drove electric Moon buggies! Today’s space scientists are building brand-new Artemis rockets to return to the Moon and one day visit Mars!',
         },

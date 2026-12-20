@@ -69,7 +69,7 @@ export const titanicSegment: HistorySegment = {
             meaningAge5: 'A brand-new ship’s very first big trip across the ocean!',
           },
           textAge8:
-            'In 1909, chief designer Thomas Andrews and 15,000 workers at the Harland & Wolff shipyard in Belfast, Northern Ireland began building RMS Titanic. Finished in 1912, she stretched 882 feet long — nearly three football fields end-to-end!',
+            'In 1909, work began on a huge ship. Her name was RMS Titanic. Chief designer Thomas Andrews and 15,000 workers built her. They worked at the Harland & Wolff shipyard in Belfast. She was done in 1912. She was 882 feet long. That is almost three football fields!',
           textAge5:
             'Long ago in 1909, thousands of builders made a super giant ship named Titanic. She was almost as long as THREE football fields in a row!',
           funFact: 'Tap the glowing pins on the picture above to inspect Titanic’s secrets!',
@@ -81,7 +81,7 @@ export const titanicSegment: HistorySegment = {
           cameraFocus: 'left',
           widgetId: 'titanic-size-compare',
           textAge8:
-            'Standing 175 feet tall from her bottom keel to the tops of her funnels, Titanic towered higher than a 15-story building. Her three bronze propellers were as big as windmills, powered by 29 giant coal-burning steam boilers!',
+            'The ship stood 175 feet tall, from the bottom of her keel to the tops of her funnels. That is taller than a 15-story building! Her three bronze propellers were as big as windmills. Power came from 29 giant steam boilers that burned coal.',
           textAge5:
             'Titanic stood taller than a 15-story apartment building! Three giant spinning propellers under the water pushed her forward.',
         },
@@ -92,7 +92,7 @@ export const titanicSegment: HistorySegment = {
           cameraFocus: 'top',
           widgetId: 'titanic-funnels-cutaway',
           textAge8:
-            'Passengers in 1912 thought four-funnel ships were the fastest and safest afloat. Titanic’s boilers only needed three smokestacks, so engineers added a fourth "dummy" funnel that worked as a giant fresh-air chimney for the kitchens and fireplaces!',
+            'In 1912, people thought four funnels made a ship fast and safe. But Titanic’s boilers only needed three. So engineers added a fourth "dummy" funnel. It did not blow smoke. It was a big air chimney for the kitchens and fireplaces!',
           textAge5:
             'Titanic had FOUR tall yellow-and-black chimneys! Only three blew engine smoke — the fourth one was a giant air vent that made the ship look extra grand!',
         },
@@ -103,7 +103,7 @@ export const titanicSegment: HistorySegment = {
           cameraFocus: 'right',
           widgetId: 'titanic-voyage-map',
           textAge8:
-            'On April 10, 1912, Captain Edward Smith steered Titanic out of Southampton, England on her maiden voyage. After quick stops in Cherbourg, France and Queenstown, Ireland, she headed west across the Atlantic toward New York City.',
+            'On April 10, 1912, Captain Edward Smith steered the ship out of Southampton, England. It was her first trip, or maiden voyage. First she made a quick stop in Cherbourg, France. Next she stopped in Queenstown, Ireland. Then she sailed west across the Atlantic toward New York City.',
           textAge5:
             'On April 10, 1912, crowds cheered and waved as Captain Smith steered Titanic out to sea toward New York City!',
           funFact: 'The "RMS" in RMS Titanic stood for "Royal Mail Steamer" because she carried over 3,000 sacks of letters!',
@@ -245,7 +245,7 @@ export const titanicSegment: HistorySegment = {
             },
           ],
           textAge8:
-            'Stepping inside First Class felt like entering a royal hotel! Passengers descended a hand-carved oak Grand Staircase beneath a glass dome, exercised on mechanical rowing machines in the gym, and swam in a heated saltwater indoor pool.',
+            'Stepping into First Class felt like walking into a royal hotel! People walked down a Grand Staircase made of hand-carved oak. A glass dome sat above it. They worked out on rowing machines in the gym. They swam in a warm saltwater pool indoors.',
           textAge5:
             'Inside Titanic, fancy rooms looked like a palace! There was a giant wooden staircase under a glass roof, an exercise gym, and even a warm indoor swimming pool!',
           funFact: 'Tap the glowing pins on the staircase and radio desk to peek closer!',
@@ -257,7 +257,7 @@ export const titanicSegment: HistorySegment = {
           cameraFocus: 'bottom',
           widgetId: 'titanic-decks-cutaway',
           textAge8:
-            'Titanic carried three passenger classes. First-Class tickets could cost more than a house! Second Class resembled a comfortable hotel, while over 700 Third-Class passengers — mostly families emigrating to America — shared clean bunk cabins lower down.',
+            'The ship had three classes. First-Class tickets could cost more than a house! Second Class was like a nice hotel. Lower down, over 700 Third-Class guests shared clean bunk rooms. Most were families on their way to start new lives in America.',
           textAge5:
             'Different families stayed on different decks! Rich guests had giant upstairs suites, while families moving to new homes in America stayed in clean bunk beds downstairs.',
           funFact: 'Titanic’s kitchens stocked 40,000 fresh eggs, 75,000 pounds of meat, and 1,500 gallons of milk!',
@@ -275,7 +275,7 @@ export const titanicSegment: HistorySegment = {
             meaningAge5: 'A secret code of short "beep" dots and long "boop" dashes that spells out words!',
           },
           textAge8:
-            'Smartphones didn’t exist in 1912! Instead, young Marconi wireless operators Jack Phillips and Harold Bride wore headphones and tapped a brass key to send Morse code dots and dashes through invisible radio waves.',
+            'There were no smartphones in 1912! Jack Phillips and Harold Bride were young radio men for Marconi. They wore headphones and tapped a brass key. It sent Morse code dots and dashes through radio waves you can’t see.',
           textAge5:
             'Back in 1912 there were no cell phones! Radio helpers tapped short DOTS and long DASHES to beep messages to other ships. Try tapping SOS below!',
         },
@@ -285,7 +285,7 @@ export const titanicSegment: HistorySegment = {
           illustrationId: 'titanic-palace',
           cameraFocus: 'center-zoom',
           textAge8:
-            'Life aboard bustled like a small town. A printing press published a daily newspaper using wireless news, an eight-piece orchestra played lively ragtime and waltzes, and 12 pet dogs traveled aboard in the ship’s kennels!',
+            'Life on board was busy, like a small town. A printing press made a daily newspaper from radio news. An eight-piece band played lively ragtime and waltzes. And 12 pet dogs rode along in the ship’s kennels!',
           textAge5:
             'Titanic even had her own daily newspaper, cheerful violin music, and 12 pet puppies riding on board with their families!',
         },
@@ -424,7 +424,7 @@ export const titanicSegment: HistorySegment = {
             },
           ],
           textAge8:
-            'Throughout Sunday, April 14, nearby ships radioed warnings of drifting icebergs from Greenland glaciers. That night, the temperature plunged below freezing, the moon was gone, and the ocean turned eerily flat — meaning no white waves splashed against icebergs to reveal them.',
+            'All day on Sunday, April 14, nearby ships sent radio warnings. Icebergs from Greenland were floating in the area. That night, the air dropped below freezing. There was no moon. The sea was also very flat. So no white waves splashed on icebergs to show them.',
           textAge5:
             'On Sunday night, April 14, the air turned freezing cold and there was no moon. High up in the Crow’s Nest basket, two lookouts squinted into the dark!',
           funFact: 'Tap the glowing pins on the ship and iceberg to discover why the ice was so hard to spot!',
@@ -436,7 +436,7 @@ export const titanicSegment: HistorySegment = {
           cameraFocus: 'right',
           widgetId: 'titanic-iceberg-depth',
           textAge8:
-            'At 11:40 PM, lookout Frederick Fleet spotted a dark shape blocking the stars! He rang the warning bell three times and telephoned the bridge: "Iceberg, right ahead!" Because 90% of an iceberg sits underwater, a jagged shelf of ice jutted out below the surface.',
+            'At 11:40 PM, lookout Frederick Fleet saw a dark shape blocking the stars. He rang the warning bell three times. Then he called the bridge on the phone: "Iceberg, right ahead!" Most of an iceberg, 90%, sits underwater. So a sharp shelf of ice stuck out below.',
           textAge5:
             'At 11:40 at night, lookout Frederick spotted a giant mountain of ice! He rang the bell "DING-DING-DING!" and yelled, "Iceberg, right ahead!"',
         },
@@ -453,7 +453,7 @@ export const titanicSegment: HistorySegment = {
             meaningAge5: 'Special rooms in the bottom of a ship with strong doors meant to keep ocean water from spreading!',
           },
           textAge8:
-            'First Officer Murdoch ordered the ship hard to port (left). Titanic nearly missed, but the underwater ice spur popped rivets along 300 feet of the hull, letting seawater into 6 front watertight compartments — two more than the 4 compartments Titanic could survive!',
+            'First Officer Murdoch told the crew to turn hard to port. That means left. The ship almost missed the iceberg. But ice under the water popped rivets along 300 feet of the hull. Water rushed into 6 front watertight rooms. She could stay afloat with 4 rooms flooded, but not 6!',
           textAge5:
             'Titanic steered fast, but the underwater ice bumped the hull and popped tiny openings across 6 bottom rooms. Titanic could float with 4 rooms wet, not 6!',
         },
@@ -463,7 +463,7 @@ export const titanicSegment: HistorySegment = {
           illustrationId: 'titanic-iceberg',
           cameraFocus: 'left',
           textAge8:
-            'Why did newspapers call Titanic "practically unsinkable"? Her 16 compartments had electric steel doors, yet their walls didn’t reach all the way to the top decks — they were open at the top like an ice-cube tray! As 6 front rooms pulled the bow down, water spilled over one wall into the next.',
+            'Why did newspapers call Titanic "practically unsinkable"? She had 16 big rooms with electric steel doors. But the walls did not go all the way up to the top decks. They were open at the top, like an ice-cube tray! The 6 front rooms filled and pulled the bow down. Then water spilled over each wall into the next room.',
           textAge5:
             'The walls between the bottom rooms were open at the top, just like an ice-cube tray in your freezer! When the front tipped down, water spilled from one room to the next.',
         },
@@ -599,7 +599,7 @@ export const titanicSegment: HistorySegment = {
             meaningAge5: 'A special 3-letter radio call that tells every ship nearby: "Please come help right now!"',
           },
           textAge8:
-            'Captain Smith ordered the wireless operators to transmit distress calls immediately. Jack Phillips and Harold Bride tapped both the traditional "CQD" and the new international signal "SOS", while officers fired bright white rockets high above the sea.',
+            'Captain Smith told the radio men to call for help right away. Jack Phillips and Harold Bride tapped out the old signal "CQD." They also sent the new signal used around the world, "SOS." Officers fired bright white rockets high above the sea.',
           textAge5:
             'Brave helpers in the radio room tapped out "SOS — come help!" while sailors launched bright white rockets like fireworks to signal nearby ships!',
           funFact: 'Tap the lifeboat and rescue ship pins above to meet two real-life heroes!',
@@ -611,7 +611,7 @@ export const titanicSegment: HistorySegment = {
           cameraFocus: 'left',
           widgetId: 'titanic-lifeboats-math',
           textAge8:
-            'Shipbuilder Alexander Carlisle had once planned room for 64 lifeboats, yet outdated 1894 British shipping laws only required 16! Titanic carried 20 boats — legally MORE than required, yet only enough for 1,178 of the 2,224 people aboard. Sadly, over 1,500 people perished before help could arrive.',
+            'Shipbuilder Alexander Carlisle once planned room for 64 lifeboats. But old British rules from 1894 asked for just 16! The ship had 20 boats. That was more than the law said. But it was not enough. The boats had room for 1,178 of the 2,224 people on board. Sadly, over 1,500 people died before help came.',
           textAge5:
             'Old ship rules were way out of date, so Titanic only carried 20 lifeboats — only enough seats for about half the people. Crew members helped mothers and children climb safely into the wooden boats.',
         },
@@ -621,7 +621,7 @@ export const titanicSegment: HistorySegment = {
           illustrationId: 'titanic-rescue',
           cameraFocus: 'right',
           textAge8:
-            'Fifty-eight miles away aboard RMS Carpathia, operator Harold Cottam was just untying his shoelaces for bed when he kept his headphones on one extra minute — and heard Titanic’s SOS! Captain Arthur Rostron shut off his ship’s hot water and heating to send every ounce of steam to the engines.',
+            'A ship called RMS Carpathia was 58 miles away. Its radio man, Harold Cottam, was untying his shoes for bed. He kept his headphones on one more minute. Then he heard Titanic’s SOS! Captain Arthur Rostron shut off the hot water and heat on his ship. That sent all the steam to the engines.',
           textAge5:
             'On a ship 58 miles away named Carpathia, the radio helper was about to go to bed when he heard Titanic’s SOS! Captain Rostron sent all his steam power to the engines and zoomed through the ice!',
           funFact: 'Bandleader Wallace Hartley and Titanic’s eight musicians bravely played music on deck to keep everyone calm.',
@@ -632,7 +632,7 @@ export const titanicSegment: HistorySegment = {
           illustrationId: 'titanic-rescue',
           cameraFocus: 'center-zoom',
           textAge8:
-            'Dodging six giant icebergs in the dark, Carpathia arrived at 4:00 AM as pink dawn lit the horizon. Crew members lowered rope ladders, canvas swings for little children, and warm blankets and soup — rescuing 705 survivors and bringing them safely to New York.',
+            'Carpathia dodged six giant icebergs in the dark. She got there at 4:00 AM, as pink dawn lit the sky. The crew let down rope ladders and canvas swings for little kids. They gave out warm blankets and soup. They saved 705 people and brought them safely to New York.',
           textAge5:
             'At sunrise, Carpathia arrived! Sailors lifted little kids up in cozy canvas swings, shared warm blankets and hot soup, and brought 705 people safely to New York!',
         },
@@ -766,7 +766,7 @@ export const titanicSegment: HistorySegment = {
             meaningAge5: 'A super-strong mini submarine built to dive miles down to the dark ocean floor!',
           },
           textAge8:
-            'For 73 years, expeditions tried and failed to locate Titanic. She rested 12,500 feet (nearly 2.4 miles) down in the Midnight Zone, where zero sunlight reaches, water hovers just above freezing, and pressure is 380 times stronger than at the beach!',
+            'For 73 years, explorers tried and failed to find Titanic. She lay 12,500 feet down, nearly 2.4 miles! That deep place is called the Midnight Zone. No sunlight reaches it, and the water is just above freezing. The pressure is 380 times stronger than at the beach.',
           textAge5:
             'For 73 whole years, nobody could find where Titanic rested! She lay over TWO MILES underwater where zero sunshine reaches.',
           funFact: 'Tap the yellow submersible and the ship’s bow above to uncover deep-sea secrets!',
@@ -778,7 +778,7 @@ export const titanicSegment: HistorySegment = {
           cameraFocus: 'left',
           widgetId: 'titanic-ocean-zones',
           textAge8:
-            'On September 1, 1985, oceanographer Dr. Robert Ballard and French scientist Jean-Louis Michel towed a remote camera sled named Argo just above the seafloor. At 1:05 AM, a giant round steam boiler flickered onto their video monitor — they had found Titanic!',
+            'On September 1, 1985, two scientists towed a camera sled named Argo. They were Dr. Robert Ballard and Jean-Louis Michel from France. Argo glided just above the seafloor. At 1:05 AM, a giant round steam boiler showed up on their screen. They had found Titanic!',
           textAge5:
             'In 1985, explorer Dr. Robert Ballard lowered a robot camera named Argo two miles down. Suddenly on his TV screen — BINGO! — Argo’s flashlight shone right onto Titanic!',
         },
@@ -788,7 +788,7 @@ export const titanicSegment: HistorySegment = {
           illustrationId: 'titanic-wreck',
           cameraFocus: 'right',
           textAge8:
-            'The following summer, Dr. Ballard rode down inside the three-person submersible Alvin with a tiny tethered robot named Jason Jr. to photograph the Grand Staircase opening and bow railings — leaving a bronze memorial plaque behind instead of taking treasures.',
+            'The next summer, Dr. Ballard went down inside Alvin, a small sub for three people. He brought a tiny robot named Jason Jr. on a cable. They took photos of the Grand Staircase opening and the bow railings. Ballard left a bronze memorial plaque behind. He did not take any treasures.',
           textAge5:
             'Dr. Ballard rode down in a tiny submarine named Alvin to take photos and leave a thank-you plaque, treating the ship gently like an underwater museum!',
         },
@@ -798,7 +798,7 @@ export const titanicSegment: HistorySegment = {
           illustrationId: 'titanic-wreck',
           cameraFocus: 'center-zoom',
           textAge8:
-            'Titanic changed ocean travel forever. Nations signed the SOLAS (Safety of Life at Sea) treaty requiring lifeboat seats for 100%+ of people aboard, mandatory lifeboat drills, 24-hour radio watches, and the International Ice Patrol tracking icebergs by airplane and satellite!',
+            'Titanic changed sea travel for good. Countries signed a treaty called SOLAS. That stands for Safety of Life at Sea. Now ships must have a lifeboat seat for each person. They must hold drills, too. Someone must listen to the radio 24 hours a day. And the International Ice Patrol tracks icebergs by plane and satellite!',
           textAge5:
             'Because of Titanic, ships everywhere follow big safety rules today: lifeboat seats for EVERY person, practice drills, 24-hour radios, and airplanes & satellites watching for icebergs!',
         },
