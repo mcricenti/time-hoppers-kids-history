@@ -1209,7 +1209,7 @@ export function SessionPlayer({
       {/* Optional Parent-Provided Bonus Video Modal */}
       {showVideoModal && videoUrl && (
         <div className="modal-backdrop" onClick={() => setShowVideoModal(false)}>
-          <div className="modal-panel" onClick={(e) => e.stopPropagation()}>
+          <div className="modal-panel" role="dialog" aria-modal="true" aria-label="Video" onClick={(e) => e.stopPropagation()}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
               <h3>🎬 Bonus History Video</h3>
               <button type="button" className="kid-btn soft" style={{ minHeight: 40 }} onClick={() => setShowVideoModal(false)}>

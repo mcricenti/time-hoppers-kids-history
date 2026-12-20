@@ -97,9 +97,15 @@ export function ParentModal({
 
   return (
     <div className="modal-backdrop" onClick={onClose}>
-      <div className="modal-panel" onClick={(e) => e.stopPropagation()}>
+      <div
+        className="modal-panel"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="parent-corner-title"
+        onClick={(e) => e.stopPropagation()}
+      >
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
-          <h2 style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+          <h2 id="parent-corner-title" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
             <Lock size={20} />
             <span>Parent Corner</span>
           </h2>
