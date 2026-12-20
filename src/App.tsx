@@ -6,6 +6,7 @@ import {
   applySessionCompletionToProfile,
   createDefaultState,
   loadAppState,
+  requestPersistentStorage,
   resetSingleProfileProgress,
   saveAppState,
 } from './utils/storage';
@@ -30,6 +31,11 @@ export function App() {
   useEffect(() => {
     saveAppState(state);
   }, [state]);
+
+  // Ask the browser not to clear saved progress (helps Safari keep it).
+  useEffect(() => {
+    void requestPersistentStorage();
+  }, []);
 
   // Configure iOS/iPadOS audioSession on the first touch
   useEffect(() => {
@@ -230,6 +236,10 @@ export function App() {
           }
           onResetAll={() => {
             setState(createDefaultState());
+            setRoute({ type: 'home' });
+          }}
+          onRestoreBackup={(restored) => {
+            setState(restored);
             setRoute({ type: 'home' });
           }}
         />

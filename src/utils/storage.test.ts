@@ -76,3 +76,40 @@ describe('applySessionCompletionToProfile', () => {
     expect(reset.earnedBadges).toEqual([]);
   });
 });
+
+describe('saved progress and backups', () => {
+  it('turns on read-aloud for old saves that only had the age 5 switch', async () => {
+    const { normalizeAppState } = await import('./storage');
+    const old = createDefaultState() as unknown as { settings: Record<string, unknown> };
+    old.settings = { soundEnabled: false, autoNarrateAge5: false, customVideoUrls: {} };
+    const state = normalizeAppState(old, '2026-12-20');
+    expect(state?.settings.autoNarrate).toBe(true);
+    expect(state?.settings.soundEnabled).toBe(false);
+  });
+
+  it('round-trips progress through a backup file', async () => {
+    const { createBackupText, parseBackupText } = await import('./storage');
+    const state = createDefaultState();
+    state.profiles[0] = applySessionCompletionToProfile(state.profiles[0], 9, 'titanic-day-1', 'Badge', '2026-12-20');
+    const restored = parseBackupText(createBackupText(state), '2026-12-20');
+    expect(restored?.profiles[0].completedMissionIds).toEqual(['titanic-day-1']);
+    expect(restored?.profiles[0].streakDays).toBe(1);
+  });
+
+  it('rejects files that are not Time Hoppers backups', async () => {
+    const { parseBackupText } = await import('./storage');
+    expect(parseBackupText('not json')).toBeNull();
+    expect(parseBackupText(JSON.stringify({ profiles: [] }))).toBeNull();
+    expect(parseBackupText(JSON.stringify({ kind: 'time-hoppers-backup', state: { profiles: [null] } }))).toBeNull();
+  });
+
+  it('drops bad settings values from a backup', async () => {
+    const { normalizeAppState } = await import('./storage');
+    const state = normalizeAppState({
+      profiles: createDefaultState().profiles,
+      settings: { soundEnabled: 'yes', customVideoUrls: { a: 'https://youtu.be/abc123', b: 5 } },
+    });
+    expect(state?.settings.soundEnabled).toBe(true);
+    expect(state?.settings.customVideoUrls).toEqual({ a: 'https://youtu.be/abc123' });
+  });
+});
