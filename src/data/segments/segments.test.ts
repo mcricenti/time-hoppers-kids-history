@@ -1,11 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import { SEGMENTS } from './index';
+import { getYouTubeEmbedUrl } from '../../utils/video';
 
 describe('History Segments Data Integrity', () => {
   it('validates all segments, missions, slides, and unique SRS cardIds', () => {
     expect(SEGMENTS.length).toBeGreaterThanOrEqual(4);
     const seenCardIds = new Set<string>();
     const seenMissionIds = new Set<string>();
+    // Each checked video belongs to one mission, so titles can't drift from the link.
+    const seenVideoIds = new Set<string>();
 
     for (const seg of SEGMENTS) {
       expect(seg.yearsAgoLabel.length).toBeGreaterThan(3);
@@ -20,7 +23,13 @@ describe('History Segments Data Integrity', () => {
         expect(mission.questions.length).toBeGreaterThanOrEqual(4);
         expect(mission.historicalPhotos?.length).toBeGreaterThanOrEqual(1);
         expect(mission.deepFacts?.length).toBeGreaterThanOrEqual(3);
-        expect(mission.videoUrl).toBeTruthy();
+        if (mission.videoUrl) {
+          expect(getYouTubeEmbedUrl(mission.videoUrl)).toBeTruthy();
+          expect(mission.videoTitle).toBeTruthy();
+          const id = getYouTubeEmbedUrl(mission.videoUrl)!;
+          expect(seenVideoIds.has(id)).toBe(false);
+          seenVideoIds.add(id);
+        }
 
         for (const slide of mission.slides) {
           expect(slide.textAge8.length).toBeGreaterThan(25);

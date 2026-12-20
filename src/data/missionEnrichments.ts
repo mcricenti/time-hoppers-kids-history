@@ -1,9 +1,10 @@
 import type { DeepFact, HistoricalPhoto } from '../types/history';
 
 export interface MissionEnrichment {
-  videoUrl: string;
-  videoTitle: string;
-  videoChannel: string;
+  /** Only add a video after checking that the link plays the named video. */
+  videoUrl?: string;
+  videoTitle?: string;
+  videoChannel?: string;
   historicalPhotos: HistoricalPhoto[];
   deepFacts: DeepFact[];
 }
@@ -11,9 +12,6 @@ export interface MissionEnrichment {
 export const MISSION_ENRICHMENTS: Record<string, MissionEnrichment> = {
   // ================= RMS TITANIC =================
   'titanic-day-1': {
-    videoUrl: 'https://www.youtube.com/watch?v=8loL2UT0xVE',
-    videoTitle: 'Why Did the Titanic Sink? Titanic Facts for Kids',
-    videoChannel: 'Oliver & Lucas — Educational Videos for Kids',
     historicalPhotos: [
       {
         src: '/photos/titanic-departing.jpg',
@@ -53,9 +51,6 @@ export const MISSION_ENRICHMENTS: Record<string, MissionEnrichment> = {
     ],
   },
   'titanic-day-2': {
-    videoUrl: 'https://www.youtube.com/watch?v=8loL2UT0xVE',
-    videoTitle: 'Inside the Titanic & Facts for Kids',
-    videoChannel: 'Oliver & Lucas — Educational Videos for Kids',
     historicalPhotos: [
       {
         src: '/photos/titanic-staircase.jpg',
@@ -95,9 +90,6 @@ export const MISSION_ENRICHMENTS: Record<string, MissionEnrichment> = {
     ],
   },
   'titanic-day-3': {
-    videoUrl: 'https://www.youtube.com/watch?v=4pywFRpEcZA',
-    videoTitle: 'How Did the "Unsinkable" Titanic Sink?',
-    videoChannel: 'National Geographic',
     historicalPhotos: [
       {
         src: '/photos/titanic-iceberg.jpg',
@@ -137,9 +129,6 @@ export const MISSION_ENRICHMENTS: Record<string, MissionEnrichment> = {
     ],
   },
   'titanic-day-4': {
-    videoUrl: 'https://www.youtube.com/watch?v=4pywFRpEcZA',
-    videoTitle: 'Titanic Rescue & Lessons Learned',
-    videoChannel: 'National Geographic',
     historicalPhotos: [
       {
         src: '/photos/titanic-lifeboat.jpg',
@@ -179,9 +168,6 @@ export const MISSION_ENRICHMENTS: Record<string, MissionEnrichment> = {
     ],
   },
   'titanic-day-5': {
-    videoUrl: 'https://www.youtube.com/watch?v=4pywFRpEcZA',
-    videoTitle: 'Discovering Titanic on the Ocean Floor',
-    videoChannel: 'National Geographic',
     historicalPhotos: [
       {
         src: '/photos/titanic-wreck-real.jpg',
@@ -223,9 +209,10 @@ export const MISSION_ENRICHMENTS: Record<string, MissionEnrichment> = {
 
   // ================= ANCIENT EGYPT =================
   'egypt-day-1': {
-    videoUrl: 'https://www.youtube.com/watch?v=lZOPWSXMvzI',
-    videoTitle: 'Introducing Ancient Egypt | Lost Lands',
-    videoChannel: 'BBC Bitesize',
+    // Checked Dec 2026: this ID is National Geographic's "Ancient Egypt 101".
+    videoUrl: 'https://www.youtube.com/watch?v=hO1tzmi1V5g',
+    videoTitle: 'Ancient Egypt 101',
+    videoChannel: 'National Geographic',
     historicalPhotos: [
       {
         src: '/photos/egypt-nile-real.jpg',
@@ -265,9 +252,6 @@ export const MISSION_ENRICHMENTS: Record<string, MissionEnrichment> = {
     ],
   },
   'egypt-day-2': {
-    videoUrl: 'https://www.youtube.com/watch?v=hO1tzmi1V5g',
-    videoTitle: 'Ancient Egypt 101',
-    videoChannel: 'National Geographic',
     historicalPhotos: [
       {
         src: '/photos/egypt-tut-mask.jpg',
@@ -307,9 +291,6 @@ export const MISSION_ENRICHMENTS: Record<string, MissionEnrichment> = {
     ],
   },
   'egypt-day-3': {
-    videoUrl: 'https://www.youtube.com/watch?v=hO1tzmi1V5g',
-    videoTitle: 'Pyramids & Wonders of Ancient Egypt',
-    videoChannel: 'National Geographic',
     historicalPhotos: [
       {
         src: '/photos/egypt-giza-real.jpg',
@@ -349,9 +330,6 @@ export const MISSION_ENRICHMENTS: Record<string, MissionEnrichment> = {
     ],
   },
   'egypt-day-4': {
-    videoUrl: 'https://www.youtube.com/watch?v=lZOPWSXMvzI',
-    videoTitle: 'Mummies, Temples & Life in Ancient Egypt',
-    videoChannel: 'BBC Bitesize',
     historicalPhotos: [
       {
         src: '/photos/egypt-bastet-cat.jpg',
@@ -391,9 +369,6 @@ export const MISSION_ENRICHMENTS: Record<string, MissionEnrichment> = {
     ],
   },
   'egypt-day-5': {
-    videoUrl: 'https://www.youtube.com/watch?v=hO1tzmi1V5g',
-    videoTitle: 'Hieroglyphics & The Rosetta Stone',
-    videoChannel: 'National Geographic',
     historicalPhotos: [
       {
         src: '/photos/egypt-rosetta-real.jpg',
@@ -435,9 +410,6 @@ export const MISSION_ENRICHMENTS: Record<string, MissionEnrichment> = {
 
   // ================= HISTORY OF TEXAS =================
   'texas-day-1': {
-    videoUrl: 'https://www.youtube.com/watch?v=2Jpgd8yKpUI',
-    videoTitle: 'Texas for Kids | US States Learning Video',
-    videoChannel: 'Homeschool Pop',
     historicalPhotos: [
       {
         src: '/photos/texas-bluebonnets-real.jpg',
@@ -477,9 +449,6 @@ export const MISSION_ENRICHMENTS: Record<string, MissionEnrichment> = {
     ],
   },
   'texas-day-2': {
-    videoUrl: 'https://www.youtube.com/watch?v=jU4oEL5yo50',
-    videoTitle: 'The Alamo and the Texas Revolution | For Kids',
-    videoChannel: 'History For Humans',
     historicalPhotos: [
       {
         src: '/photos/texas-alamo-real.jpg',
@@ -519,9 +488,6 @@ export const MISSION_ENRICHMENTS: Record<string, MissionEnrichment> = {
     ],
   },
   'texas-day-3': {
-    videoUrl: 'https://www.youtube.com/watch?v=xlSRw9c4xZw',
-    videoTitle: 'Fun Facts About Texas | The Lone Star State',
-    videoChannel: 'Learn Bright',
     historicalPhotos: [
       {
         src: '/photos/texas-longhorn-real.jpg',
@@ -561,9 +527,6 @@ export const MISSION_ENRICHMENTS: Record<string, MissionEnrichment> = {
     ],
   },
   'texas-day-4': {
-    videoUrl: 'https://www.youtube.com/watch?v=xlSRw9c4xZw',
-    videoTitle: 'Texas History, Energy & Big State Facts',
-    videoChannel: 'Learn Bright',
     historicalPhotos: [
       {
         src: '/photos/texas-spindletop-real.jpg',
@@ -603,9 +566,6 @@ export const MISSION_ENRICHMENTS: Record<string, MissionEnrichment> = {
     ],
   },
   'texas-day-5': {
-    videoUrl: 'https://www.youtube.com/watch?v=2Jpgd8yKpUI',
-    videoTitle: 'Texas Symbols & Space City Overview',
-    videoChannel: 'Homeschool Pop',
     historicalPhotos: [
       {
         src: '/photos/texas-houston-real.jpg',
@@ -647,9 +607,6 @@ export const MISSION_ENRICHMENTS: Record<string, MissionEnrichment> = {
 
   // ================= APOLLO 11 =================
   'apollo-day-1': {
-    videoUrl: 'https://www.youtube.com/watch?v=CbTaDOuSePk',
-    videoTitle: 'Apollo 11 — The First Moon Walk | Things You Wanna Know',
-    videoChannel: 'Nat Geo Kids',
     historicalPhotos: [
       {
         src: '/photos/apollo-saturnv-real.jpg',
@@ -689,9 +646,6 @@ export const MISSION_ENRICHMENTS: Record<string, MissionEnrichment> = {
     ],
   },
   'apollo-day-2': {
-    videoUrl: 'https://www.youtube.com/watch?v=CbTaDOuSePk',
-    videoTitle: 'Meet the Apollo 11 Crew & Journey to the Moon',
-    videoChannel: 'Nat Geo Kids',
     historicalPhotos: [
       {
         src: '/photos/apollo-crew-real.jpg',
@@ -731,9 +685,6 @@ export const MISSION_ENRICHMENTS: Record<string, MissionEnrichment> = {
     ],
   },
   'apollo-day-3': {
-    videoUrl: 'https://www.youtube.com/watch?v=S9HdPi9Ikhk',
-    videoTitle: 'Restored Apollo 11 Moonwalk — Original NASA Video',
-    videoChannel: 'NASA',
     historicalPhotos: [
       {
         src: '/photos/apollo-eagle-real.jpg',
@@ -773,9 +724,6 @@ export const MISSION_ENRICHMENTS: Record<string, MissionEnrichment> = {
     ],
   },
   'apollo-day-4': {
-    videoUrl: 'https://www.youtube.com/watch?v=S9HdPi9Ikhk',
-    videoTitle: 'Restored Apollo 11 Moonwalk — Original NASA Footage',
-    videoChannel: 'NASA',
     historicalPhotos: [
       {
         src: '/photos/apollo-footprint-real.jpg',
@@ -815,9 +763,6 @@ export const MISSION_ENRICHMENTS: Record<string, MissionEnrichment> = {
     ],
   },
   'apollo-day-5': {
-    videoUrl: 'https://www.youtube.com/watch?v=CbTaDOuSePk',
-    videoTitle: 'Apollo 11 Splashdown & Return to Earth',
-    videoChannel: 'Nat Geo Kids',
     historicalPhotos: [
       {
         src: '/photos/apollo-splashdown-real.jpg',
