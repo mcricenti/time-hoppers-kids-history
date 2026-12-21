@@ -1667,6 +1667,19 @@ export const MISSION_ENRICHMENTS: Record<string, MissionEnrichment> = {
       },
     ],
   },
+  'cw-day-2': {
+    historicalPhotos: [
+      {
+        src: '/photos/cw-barton-real.jpg',
+        year: 'About 1865',
+        credit: 'Mathew Brady / National Archives / Wikimedia Commons (Public Domain)',
+        captionAge8:
+          'A real photograph of Clara Barton, taken around 1865. She brought food, bandages, and care to hurt soldiers, and later she started the American Red Cross.',
+        captionAge5:
+          'A real photo of Clara Barton, the brave helper of hurt soldiers.',
+      },
+    ],
+  },
   'cw-day-3': {
     historicalPhotos: [
       {
@@ -1677,6 +1690,32 @@ export const MISSION_ENRICHMENTS: Record<string, MissionEnrichment> = {
           'A real photo of Company E of the 4th U.S. Colored Infantry at Fort Lincoln, near Washington, D.C., around 1864. The photo was black and white. Someone added colors later, so the colors are a guess.',
         captionAge5:
           'A real photo of brave Black soldiers in the Union army.',
+      },
+    ],
+  },
+  'cw-day-4': {
+    historicalPhotos: [
+      {
+        src: '/photos/cw-address-real.jpg',
+        year: 'March 1864',
+        credit: 'Abraham Lincoln / White House collection / Wikimedia Commons (Public Domain)',
+        captionAge8:
+          'The Gettysburg Address in Lincoln’s own handwriting. He wrote this copy in March 1864 and signed it. It is the version carved on the wall of the Lincoln Memorial, and it is kept at the White House.',
+        captionAge5:
+          'Lincoln’s famous speech, written in his own hand!',
+      },
+    ],
+  },
+  'cw-day-5': {
+    historicalPhotos: [
+      {
+        src: '/photos/cw-mclean-real.jpg',
+        year: '1865',
+        credit: 'Timothy H. O’Sullivan / Library of Congress / Wikimedia Commons (Public Domain)',
+        captionAge8:
+          'The McLean House in Appomattox Court House, Virginia, photographed in 1865. In a room inside this house, General Lee surrendered to General Grant on April 9, 1865.',
+        captionAge5:
+          'The real house where the big war started to end.',
       },
     ],
   },
