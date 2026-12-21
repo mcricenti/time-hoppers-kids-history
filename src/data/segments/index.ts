@@ -9,6 +9,12 @@ import { incaSegment } from './inca';
 import { ancientGreeceSegment } from './ancientGreece';
 import { wrightBrothersSegment } from './wrightBrothers';
 import { romePompeiiSegment } from './romePompeii';
+import { dinosaursSegment } from './dinosaurs';
+import { knightsCastlesSegment } from './knightsCastles';
+import { harrietTubmanSegment } from './harrietTubman';
+import { lewisClarkSegment } from './lewisClark';
+import { goldRushSegment } from './goldRush';
+import { goldenSpikeSegment } from './goldenSpike';
 import { MISSION_ENRICHMENTS } from '../missionEnrichments';
 
 const RAW_SEGMENTS: HistorySegment[] = [
@@ -22,6 +28,12 @@ const RAW_SEGMENTS: HistorySegment[] = [
   ancientGreeceSegment,
   wrightBrothersSegment,
   romePompeiiSegment,
+  dinosaursSegment,
+  knightsCastlesSegment,
+  harrietTubmanSegment,
+  lewisClarkSegment,
+  goldRushSegment,
+  goldenSpikeSegment,
 ];
 
 /**
