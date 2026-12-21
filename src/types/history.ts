@@ -22,7 +22,37 @@ export type IllustrationId =
   | 'apollo-crew'
   | 'apollo-lander'
   | 'apollo-moonwalk'
-  | 'apollo-splashdown';
+  | 'apollo-splashdown'
+  | 'vikings-longship'
+  | 'vikings-village'
+  | 'vikings-runes'
+  | 'vikings-explorers'
+  | 'vikings-traders'
+  | 'china-terracotta'
+  | 'china-greatwall'
+  | 'china-silkroad'
+  | 'china-inventions'
+  | 'china-forbidden-city'
+  | 'inca-cusco'
+  | 'inca-roads'
+  | 'inca-quipu'
+  | 'inca-terraces'
+  | 'inca-machu-picchu'
+  | 'greece-acropolis'
+  | 'greece-olympia'
+  | 'greece-myths'
+  | 'greece-thinkers'
+  | 'greece-agora'
+  | 'wright-bike-shop'
+  | 'wright-gliders'
+  | 'wright-wind-tunnel'
+  | 'wright-first-flight'
+  | 'wright-legacy'
+  | 'rome-forum'
+  | 'rome-aqueduct'
+  | 'rome-pompeii-street'
+  | 'rome-vesuvius'
+  | 'rome-dig';
 
 /** Distinct camera crop/framing so consecutive slides on a scene feel visually fresh. */
 export type CameraFocus = 'wide' | 'left' | 'right' | 'center-zoom' | 'top' | 'bottom';
@@ -53,7 +83,55 @@ export type InteractiveWidgetId =
   | 'apollo-crew-roles'
   | 'apollo-moon-distance'
   | 'apollo-moon-weight'
-  | 'apollo-splashdown-seq';
+  | 'apollo-splashdown-seq'
+  | DeckWidgetId;
+
+/** Newer widgets are tap-through "decks" described as data in src/data/widgets/. */
+export type DeckWidgetId =
+  | 'vikings-longship-parts'
+  | 'vikings-longhouse-life'
+  | 'vikings-rune-writer'
+  | 'vikings-voyage-map'
+  | 'vikings-trade-goods'
+  | 'china-qin-standards'
+  | 'china-wall-signals'
+  | 'china-silk-steps'
+  | 'china-four-inventions'
+  | 'china-dynasty-timeline'
+  | 'inca-four-regions'
+  | 'inca-chasqui-relay'
+  | 'inca-quipu-counter'
+  | 'inca-potato-lab'
+  | 'inca-machu-picchu-tour'
+  | 'greece-democracy-vote'
+  | 'greece-olympic-events'
+  | 'greece-gods-gallery'
+  | 'greece-big-ideas'
+  | 'greece-greek-words'
+  | 'wright-workshop-tools'
+  | 'wright-wing-warping'
+  | 'wright-flyer-parts'
+  | 'wright-four-flights'
+  | 'wright-flight-timeline'
+  | 'rome-republic-empire'
+  | 'rome-engineering'
+  | 'rome-pompeii-tour'
+  | 'rome-eruption-steps'
+  | 'rome-timeline';
+
+export interface WidgetDeckItem {
+  emoji: string;
+  label: string;
+  infoAge8: string;
+  infoAge5: string;
+}
+
+/** A tap-through widget: tap an item to read about it. 'pills' = side-by-side tabs, 'deck' = stacked steps. */
+export interface WidgetDeck {
+  title: string;
+  layout: 'pills' | 'deck';
+  items: WidgetDeckItem[];
+}
 
 export interface SceneHotspot {
   id: string;

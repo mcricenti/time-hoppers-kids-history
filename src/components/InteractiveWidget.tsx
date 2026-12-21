@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import type { AgeMode, InteractiveWidgetId } from '../types/history';
+import type { AgeMode, DeckWidgetId, InteractiveWidgetId } from '../types/history';
+import { WIDGET_DECKS } from '../data/widgets';
 import { playCorrect, playMorseBeep, playTap } from '../utils/sound';
 
 interface InteractiveWidgetProps {
@@ -922,6 +923,46 @@ export function InteractiveWidget({
             ))}
           </div>
           <div className="widget-caption">✨ {steps[selectedIdx]?.info}</div>
+        </div>
+      );
+    }
+
+    default: {
+      const deck = WIDGET_DECKS[widgetId as DeckWidgetId];
+      if (!deck) return null;
+      const active = deck.items[selectedIdx] ?? deck.items[0];
+      const isPills = deck.layout === 'pills';
+      return (
+        <div className="widget-box">
+          <div className="widget-title">{deck.title}</div>
+          <div className={isPills ? 'pill-tabs' : 'deck-stack'}>
+            {deck.items.map((item, idx) => (
+              <button
+                key={item.label}
+                type="button"
+                className={`${isPills ? 'pill-tab' : 'deck-btn'} ${selectedIdx === idx ? 'active' : ''}`}
+                aria-pressed={selectedIdx === idx}
+                onClick={() => {
+                  playTap(soundEnabled);
+                  setSelectedIdx(idx);
+                }}
+              >
+                {isPills ? (
+                  <>
+                    {item.emoji} {item.label}
+                  </>
+                ) : (
+                  <>
+                    <span>{item.emoji}</span>
+                    <strong>{item.label}</strong>
+                  </>
+                )}
+              </button>
+            ))}
+          </div>
+          <div className="widget-caption" aria-live="polite">
+            ✨ {isAge5 ? active?.infoAge5 : active?.infoAge8}
+          </div>
         </div>
       );
     }

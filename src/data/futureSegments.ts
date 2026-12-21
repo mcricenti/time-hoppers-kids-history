@@ -2,14 +2,6 @@ import type { FutureSegmentIdea } from '../types/history';
 
 export const FUTURE_SEGMENT_IDEAS: FutureSegmentIdea[] = [
   {
-    id: 'inca-machu-picchu',
-    title: 'Inca Empire & Machu Picchu',
-    era: '1400s – 1500s',
-    emoji: '🦙',
-    teaser: 'Climb stone mountain trails in the Andes, tie colorful quipu knots, and meet fluffy llamas!',
-    themeColor: '#0f766e',
-  },
-  {
     id: 'dinosaurs-fossils',
     title: 'Age of Dinosaurs & Fossil Hunters',
     era: 'Mesozoic Era & 1800s',
@@ -18,52 +10,12 @@ export const FUTURE_SEGMENT_IDEAS: FutureSegmentIdea[] = [
     themeColor: '#15803d',
   },
   {
-    id: 'wright-brothers',
-    title: 'Wright Brothers: First Flight',
-    era: 'December 1903',
-    emoji: '✈️',
-    teaser: 'From fixing bicycles in Ohio to soaring 12 seconds over the sandy dunes of Kitty Hawk!',
-    themeColor: '#0369a1',
-  },
-  {
     id: 'knights-castles',
     title: 'Medieval Knights & Castles',
     era: '1000 – 1450 CE',
     emoji: '🏰',
     teaser: 'Cross the drawbridge, learn how stone castles kept towns safe, and meet pages training to be knights.',
     themeColor: '#6d28d9',
-  },
-  {
-    id: 'ancient-greece',
-    title: 'Ancient Greece & First Olympics',
-    era: '776 BCE – 300 BCE',
-    emoji: '🏛️',
-    teaser: 'Race in the original olive-wreath Olympics, explore Athens, and hear Greek myths and inventions.',
-    themeColor: '#0f766e',
-  },
-  {
-    id: 'vikings',
-    title: 'Vikings & Dragon Longships',
-    era: '793 – 1066 CE',
-    emoji: '⛵',
-    teaser: 'Sail sleek wooden longships across stormy seas with compass stones all the way to North America!',
-    themeColor: '#1e3a8a',
-  },
-  {
-    id: 'pompeii-rome',
-    title: 'Ancient Rome & Pompeii',
-    era: '79 CE',
-    emoji: '🌋',
-    teaser: 'Walk paved Roman streets with aqueducts, chariot tracks, and the dramatic story of Mount Vesuvius.',
-    themeColor: '#b91c1c',
-  },
-  {
-    id: 'great-wall-china',
-    title: 'Ancient China & Great Wall',
-    era: '220 BCE – 1600 CE',
-    emoji: '🐉',
-    teaser: 'Discover silk weaving, the compass, paper-making, and watchtowers stretching across mountains!',
-    themeColor: '#be123c',
   },
   {
     id: 'underground-railroad',

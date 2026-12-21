@@ -6,7 +6,8 @@ export interface MissionEnrichment {
   videoTitle?: string;
   videoChannel?: string;
   historicalPhotos: HistoricalPhoto[];
-  deepFacts: DeepFact[];
+  /** Newer segments keep their deep facts inside the mission itself. */
+  deepFacts?: DeepFact[];
 }
 
 export const MISSION_ENRICHMENTS: Record<string, MissionEnrichment> = {
@@ -798,6 +799,402 @@ export const MISSION_ENRICHMENTS: Record<string, MissionEnrichment> = {
           'The actual scorched Command Module Columbia that flew around the Moon and plunged through 5,000°F reentry heat is preserved on display at the Smithsonian National Air and Space Museum in Washington, D.C.!',
         detailAge5:
           'You can still see the real Apollo 11 spaceship Columbia up close at the Smithsonian museum in Washington, D.C.!',
+      },
+    ],
+  },
+  // ================= VIKINGS =================
+  'vikings-day-1': {
+    historicalPhotos: [
+      {
+        src: '/photos/vikings-oseberg-real.jpg',
+        year: 'Built about 820 CE',
+        credit: 'Vassia Atanassova (Spiritia) / Wikimedia Commons (CC BY-SA 3.0)',
+        captionAge8:
+          'The real Oseberg ship in Oslo, Norway. It is more than 1,100 years old! Look at the tall curly prow and the long rows of overlapping wooden planks.',
+        captionAge5:
+          'A real Viking ship! It is more than 1,100 years old. See the curly front?',
+      },
+    ],
+  },
+  'vikings-day-2': {
+    historicalPhotos: [
+      {
+        src: '/photos/vikings-longhouse-real.jpg',
+        year: 'Modern rebuild',
+        credit: 'Carroll Pierce / geograph.org.uk via Wikimedia Commons (CC BY-SA 2.0)',
+        captionAge8:
+          'Inside a rebuilt Viking-style longhouse. Families sat, worked, and slept on the long benches along the stone and wood walls.',
+        captionAge5:
+          'Inside a rebuilt Viking house. Families sat and slept on these long benches!',
+      },
+    ],
+  },
+  'vikings-day-3': {
+    historicalPhotos: [
+      {
+        src: '/photos/vikings-jelling-real.jpg',
+        year: 'About 950–970 CE',
+        credit: 'Charlotteshj / Wikimedia Commons (CC0)',
+        captionAge8:
+          'The real Jelling runestones in Denmark. Today glass cases protect them from the weather. The big stone was carved for King Harald Bluetooth.',
+        captionAge5:
+          'Real Viking rune stones in Denmark! Glass boxes keep them safe from rain.',
+      },
+    ],
+  },
+  'vikings-day-4': {
+    historicalPhotos: [
+      {
+        src: '/photos/vikings-lanse-real.jpg',
+        year: 'Site from about 1021 CE',
+        credit: 'Magicpiano / Wikimedia Commons (CC BY-SA 3.0)',
+        captionAge8:
+          'L’Anse aux Meadows in Newfoundland, Canada. The grassy humps on the shore are rebuilt sod houses, standing near the spot where Norse explorers camped.',
+        captionAge5:
+          'This is the shore in Canada where Viking explorers once camped. See the grassy houses?',
+      },
+    ],
+  },
+  'vikings-day-5': {
+    historicalPhotos: [
+      {
+        src: '/photos/vikings-hoard-real.jpg',
+        year: 'Buried after 919 CE',
+        credit: 'Wolfmann / Wikimedia Commons (CC BY-SA 4.0)',
+        captionAge8:
+          'A real Viking silver hoard found in Oslo, Norway. It has twisted arm rings, chopped-up silver bits, and coins from Arab and Persian lands far away.',
+        captionAge5:
+          'Real Viking treasure! Shiny arm rings and coins from faraway lands.',
+      },
+    ],
+  },
+  // ================= ANCIENT CHINA =================
+  'china-day-1': {
+    historicalPhotos: [
+      {
+        src: '/photos/china-terracotta-real.jpg',
+        year: 'Made about 210 BCE',
+        credit: 'Jmhullot / Wikimedia Commons (CC BY 3.0)',
+        captionAge8:
+          'Pit 1 of the Terracotta Army near Xi’an, China. Rows of life-size clay soldiers stand in the long dirt trenches where they were found.',
+        captionAge5:
+          'Real clay soldiers in China! Rows and rows of them, all standing in lines.',
+      },
+    ],
+  },
+  'china-day-2': {
+    historicalPhotos: [
+      {
+        src: '/photos/china-greatwall-real.jpg',
+        year: 'Ming dynasty wall',
+        credit: 'Severin.stalder / Wikimedia Commons (CC BY-SA 3.0)',
+        captionAge8:
+          'The Great Wall at Jinshanling, north of Beijing. This Ming dynasty section climbs over green mountains, with square watchtowers along the top.',
+        captionAge5:
+          'The real Great Wall! It climbs up and down the green mountains.',
+      },
+    ],
+  },
+  'china-day-3': {
+    historicalPhotos: [
+      {
+        src: '/photos/china-silkworms-real.jpg',
+        year: 'About 1200s CE',
+        credit: 'Attributed to Liang Kai / Wikimedia Commons (Public Domain)',
+        captionAge8:
+          'A real old Chinese painting from the 1200s. Workers spread silkworms on trays with mulberry leaves so the worms can eat and grow.',
+        captionAge5:
+          'A very old painting! People are feeding mulberry leaves to hungry silkworms.',
+      },
+    ],
+  },
+  'china-day-4': {
+    historicalPhotos: [
+      {
+        src: '/photos/china-diamond-sutra-real.jpg',
+        year: '868 CE',
+        credit: 'British Library / Wikimedia Commons (Public Domain)',
+        captionAge8:
+          'The Diamond Sutra, printed in 868 CE with carved wooden blocks. It is the oldest printed book that has a date on it. Today it is kept at the British Library.',
+        captionAge5:
+          'The oldest printed book with a date! It was printed with carved wooden blocks.',
+      },
+    ],
+  },
+  'china-day-5': {
+    historicalPhotos: [
+      {
+        src: '/photos/china-forbidden-city-real.jpg',
+        year: 'Built about 1406–1420',
+        credit: 'Kallgan / Wikimedia Commons (CC BY-SA 3.0)',
+        captionAge8:
+          'The north gate of the Forbidden City in Beijing. Look for the red walls and the golden-yellow roof tiles. The sign over the door says Palace Museum.',
+        captionAge5:
+          'The real Forbidden City gate! Red walls and a shiny yellow roof.',
+      },
+    ],
+  },
+  // ================= INCA EMPIRE =================
+  'inca-day-1': {
+    historicalPhotos: [
+      {
+        src: '/photos/inca-sacsayhuaman-real.jpg',
+        year: '1400s CE',
+        credit: 'Wolfgangbeyer / Wikimedia Commons (CC BY-SA 3.0)',
+        captionAge8:
+          'The giant zigzag stone walls of Sacsayhuamán above Cusco, Peru. Inca builders fit huge stones together without any mortar.',
+        captionAge5:
+          'Real Inca walls made of giant stones that fit together like a puzzle!',
+      },
+    ],
+  },
+  'inca-day-2': {
+    historicalPhotos: [
+      {
+        src: '/photos/inca-rope-bridge-real.jpg',
+        year: 'Rebuilt every year',
+        credit: 'Rutahsa Adventures / Wikimedia Commons (CC BY-SA 1.0)',
+        captionAge8:
+          'A woven grass rope bridge over a rushing river in the Andes of Peru. Local people still build bridges like this the Inca way.',
+        captionAge5:
+          'A real bridge made of woven grass, high over a fast river!',
+      },
+    ],
+  },
+  'inca-day-3': {
+    historicalPhotos: [
+      {
+        src: '/photos/inca-quipu-real.jpg',
+        year: '1400s–1500s CE',
+        credit: 'bobistraveling / Wikimedia Commons (CC BY 2.0)',
+        captionAge8:
+          'Real Inca quipus at the Larco Museum in Lima, Peru. Each hanging cord has knots that stood for numbers.',
+        captionAge5:
+          'Real Inca knot strings in a museum! The knots stood for numbers.',
+      },
+    ],
+  },
+  'inca-day-4': {
+    historicalPhotos: [
+      {
+        src: '/photos/inca-moray-real.jpg',
+        year: '1400s CE',
+        credit: 'Laslovarga / Wikimedia Commons (CC BY-SA 4.0)',
+        captionAge8:
+          'The round terraces at Moray in Peru. They look like a giant green bowl made of steps.',
+        captionAge5:
+          'Giant round steps in a hill! The Inca built them for growing plants.',
+      },
+    ],
+  },
+  'inca-day-5': {
+    historicalPhotos: [
+      {
+        src: '/photos/inca-machu-picchu-real.jpg',
+        year: 'Built about 1450 CE',
+        credit: 'Pedro Szekely / Wikimedia Commons (CC BY-SA 2.0)',
+        captionAge8:
+          'Machu Picchu in Peru, high on a mountain ridge. Its stone houses, temples, and grassy terraces sit about 8,000 feet up.',
+        captionAge5:
+          'The real Machu Picchu! A stone city way up high in the green mountains.',
+      },
+    ],
+  },
+  // ================= ANCIENT GREECE =================
+  'greece-day-1': {
+    historicalPhotos: [
+      {
+        src: '/photos/greece-parthenon-real.jpg',
+        year: 'Built 447–432 BCE',
+        credit: 'Steve Swayne / Wikimedia Commons (CC BY 2.0)',
+        captionAge8:
+          'The real Parthenon on the Acropolis in Athens, Greece. It was built for the goddess Athena about 2,450 years ago. Count the tall marble columns!',
+        captionAge5:
+          'The real Parthenon temple! It is made of white marble and is very, very old.',
+      },
+    ],
+  },
+  'greece-day-2': {
+    historicalPhotos: [
+      {
+        src: '/photos/greece-olympia-real.jpg',
+        year: 'Stadium from about 350 BCE',
+        credit: 'Erik Drost / Wikimedia Commons (CC BY 2.0)',
+        captionAge8:
+          'The real running track at Olympia, Greece. Look for the long stone starting line where runners stood with their toes in the grooves.',
+        captionAge5:
+          'The real Olympic racetrack in Greece! Runners lined up on the stone line.',
+      },
+    ],
+  },
+  'greece-day-3': {
+    historicalPhotos: [
+      {
+        src: '/photos/greece-dionysus-cup-real.jpg',
+        year: 'About 530 BCE',
+        credit: 'Painted by Exekias; photo Matthias Kabel / Wikimedia Commons (CC BY 2.5)',
+        captionAge8:
+          'A real Greek drinking cup painted by an artist named Exekias. It shows a myth: the god Dionysus sails a ship while grapevines grow up the mast and dolphins leap around.',
+        captionAge5:
+          'A very old Greek cup! It shows a god on a ship with jumping dolphins.',
+      },
+    ],
+  },
+  'greece-day-4': {
+    historicalPhotos: [
+      {
+        src: '/photos/greece-socrates-real.jpg',
+        year: 'Roman copy of a Greek statue',
+        credit: 'Louvre Museum / Wikimedia Commons (Public Domain)',
+        captionAge8:
+          'A marble head of the thinker Socrates in the Louvre Museum in Paris. Romans carved copies like this because they admired Greek thinkers.',
+        captionAge5:
+          'A stone head of Socrates, a Greek man who loved asking questions!',
+      },
+    ],
+  },
+  'greece-day-5': {
+    historicalPhotos: [
+      {
+        src: '/photos/greece-stoa-real.jpg',
+        year: 'First built about 150 BCE',
+        credit: 'Юкатан / Wikimedia Commons (CC BY-SA 3.0)',
+        captionAge8:
+          'The Stoa of Attalos in the agora, the old market of Athens. People shopped and talked in long covered walkways like this. This one was rebuilt in the 1950s to look like the original.',
+        captionAge5:
+          'A long walkway with columns at the old market in Athens. People shopped and chatted here!',
+      },
+    ],
+  },
+  // ================= WRIGHT BROTHERS =================
+  'wright-day-1': {
+    historicalPhotos: [
+      {
+        src: '/photos/wright-cycle-shop-real.jpg',
+        year: 'Used by the Wrights 1895–1897',
+        credit: 'Cory Hartman / Wikimedia Commons (CC BY-SA 3.0)',
+        captionAge8:
+          'The Wright Cycle Company building in Dayton, Ohio. Wilbur and Orville ran their bicycle shop here in the 1890s. Today it is part of a national park.',
+        captionAge5:
+          'The real bicycle shop building of the Wright brothers in Ohio!',
+      },
+    ],
+  },
+  'wright-day-2': {
+    historicalPhotos: [
+      {
+        src: '/photos/wright-1902-glider-real.jpg',
+        year: '1902',
+        credit: 'Wright brothers / NASA via Wikimedia Commons (Public Domain)',
+        captionAge8:
+          'A real photo of the Wrights’ 1902 glider flying over the sand at Kitty Hawk, North Carolina. The pilot lies flat on the bottom wing while helpers run alongside.',
+        captionAge5:
+          'A real glider flying low over the sand! The pilot is lying down on the wing.',
+      },
+    ],
+  },
+  'wright-day-3': {
+    historicalPhotos: [
+      {
+        src: '/photos/wright-wind-tunnel-real.jpg',
+        year: 'Copy of the 1901 tunnel',
+        credit: 'MLWatts / Wikimedia Commons (CC BY-SA 3.0)',
+        captionAge8:
+          'A museum copy of the Wright brothers’ 1901 wind tunnel. A fan blew air through the wooden box so they could test small wing shapes inside.',
+        captionAge5:
+          'A copy of the Wright brothers’ wind box. A fan blew air inside to test tiny wings!',
+      },
+    ],
+  },
+  'wright-day-4': {
+    historicalPhotos: [
+      {
+        src: '/photos/wright-first-flight-real.jpg',
+        year: 'December 17, 1903',
+        credit: 'John T. Daniels / Wikimedia Commons (Public Domain)',
+        captionAge8:
+          'The famous real photo of the first Wright Flyer flight on December 17, 1903. Orville is flying, and Wilbur is running beside the wing.',
+        captionAge5:
+          'The real first airplane flight! Orville flies while Wilbur runs to watch.',
+      },
+    ],
+  },
+  'wright-day-5': {
+    historicalPhotos: [
+      {
+        src: '/photos/wright-flyer-museum-real.jpg',
+        year: 'Built 1903, photo 2015',
+        credit: 'Vintage Fan 5678 / Wikimedia Commons (CC BY 4.0)',
+        captionAge8:
+          'The real 1903 Wright Flyer at the Smithsonian’s National Air and Space Museum in Washington, D.C. Millions of visitors come to see it.',
+        captionAge5:
+          'The real first airplane, in a museum where you can visit it!',
+      },
+    ],
+  },
+  // ================= ROME & POMPEII =================
+  'rome-day-1': {
+    historicalPhotos: [
+      {
+        src: '/photos/rome-colosseum-real.jpg',
+        year: 'Opened 80 CE',
+        credit: 'Diliff / Wikimedia Commons (CC BY-SA 2.5)',
+        captionAge8:
+          'The real Colosseum in Rome, Italy, lit up in the evening. It opened in the year 80 and could hold about 50,000 people.',
+        captionAge5:
+          'The real Colosseum in Rome! It is a giant round stone stadium.',
+      },
+    ],
+  },
+  'rome-day-2': {
+    historicalPhotos: [
+      {
+        src: '/photos/rome-pont-du-gard-real.jpg',
+        year: '1st century CE',
+        credit: 'Benh Lieu Song / Wikimedia Commons (CC BY-SA 3.0)',
+        captionAge8:
+          'The Pont du Gard in southern France. The water channel ran along the very top row of arches, carrying water to a Roman city.',
+        captionAge5:
+          'A real Roman water bridge in France! Water flowed along the very top.',
+      },
+    ],
+  },
+  'rome-day-3': {
+    historicalPhotos: [
+      {
+        src: '/photos/rome-stepping-stones-real.jpg',
+        year: 'Before 79 CE',
+        credit: 'Gary Todd / Wikimedia Commons (Public Domain)',
+        captionAge8:
+          'Real stepping stones on a street in Pompeii, Italy. People walked across on the big stones, and cart wheels rolled through the gaps.',
+        captionAge5:
+          'Real stepping stones in a Pompeii street, so feet stayed out of the mud!',
+      },
+    ],
+  },
+  'rome-day-4': {
+    historicalPhotos: [
+      {
+        src: '/photos/rome-vesuvius-forum-real.jpg',
+        year: 'Volcano erupted in 79 CE',
+        credit: 'Sarahhoa / Wikimedia Commons (CC BY-SA 2.0)',
+        captionAge8:
+          'The forum of Pompeii today, with Mount Vesuvius rising behind it. The volcano is still active, and scientists watch it closely.',
+        captionAge5:
+          'Pompeii’s old town square, with the big volcano Vesuvius behind it.',
+      },
+    ],
+  },
+  'rome-day-5': {
+    historicalPhotos: [
+      {
+        src: '/photos/rome-cave-canem-real.jpg',
+        year: 'Before 79 CE',
+        credit: 'Argo Navis / Wikimedia Commons (CC BY-SA 4.0)',
+        captionAge8:
+          'The real “Cave canem” mosaic at the House of the Tragic Poet in Pompeii. The Latin words mean “Beware of the dog!” Today glass protects it.',
+        captionAge5:
+          'A real floor picture of a dog made of tiny stones! It says “Beware of the dog!”',
       },
     ],
   },

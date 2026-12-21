@@ -37,6 +37,49 @@ const SCENE_LABELS: Record<IllustrationId, string> = {
   'apollo-lander': 'Golden spider-legged Eagle Lunar Module descending toward the Sea of Tranquility',
   'apollo-moonwalk': 'Two Apollo 11 astronauts bouncing in low Moon gravity with Earth glowing above',
   'apollo-splashdown': 'Apollo 11 capsule descending under three giant orange-and-white parachutes over the Pacific',
+  'vikings-longship': 'A Viking longship with a striped square sail and a carved prow crossing a blue fjord',
+  'vikings-village': 'A Viking farm village with turf-roofed longhouses, smoke rising, and sheep in the fields',
+  'vikings-runes': 'A tall carved Viking runestone covered in runes and a twisting snake pattern',
+  'vikings-explorers': 'Viking sod houses on a green shore at L’Anse aux Meadows in Newfoundland',
+  'vikings-traders': 'A busy Viking trading town harbor with ships, silver coins, and furs for trade',
+  'china-terracotta': 'Rows of life-size clay Terracotta Army soldiers standing in their pit',
+  'china-greatwall': 'The Great Wall of China winding over green mountains with stone watchtowers',
+  'china-silkroad': 'A camel caravan crossing golden desert dunes on the Silk Road',
+  'china-inventions': 'A scholar’s desk in old China with paper, a brush, a south-pointing spoon compass, and printing blocks',
+  'china-forbidden-city': 'Red walls and golden roofs of the Forbidden City palace in Beijing',
+  'inca-cusco': 'Inca stone walls with giant tightly fitted stones in Cusco, high in the Andes',
+  'inca-roads': 'An Inca road and a woven grass rope bridge over a deep mountain river canyon',
+  'inca-quipu': 'An Inca quipu of colorful knotted cords hanging from one main cord',
+  'inca-terraces': 'Green farming terraces stepping down an Andes mountainside with llamas grazing',
+  'inca-machu-picchu': 'Machu Picchu’s stone city on a green mountain ridge above the clouds',
+  'greece-acropolis': 'The white marble Parthenon temple on the Acropolis hill above ancient Athens',
+  'greece-olympia': 'Runners racing down the long dirt track of the ancient stadium at Olympia',
+  'greece-myths': 'A Greek storyteller beside a painted vase, with Mount Olympus in the clouds',
+  'greece-thinkers': 'Greek thinkers talking in a columned courtyard with scrolls and an open-air theater',
+  'greece-agora': 'A busy ancient Greek marketplace with pottery, olives, and a long columned walkway',
+  'wright-bike-shop': 'The Wright brothers’ bicycle shop in Dayton, Ohio, with bikes and tools',
+  'wright-gliders': 'A big white glider flying like a kite over the sand dunes of Kitty Hawk',
+  'wright-wind-tunnel': 'A homemade wooden wind tunnel and small test wings in a workshop',
+  'wright-first-flight': 'The 1903 Wright Flyer lifting off the sand at Kitty Hawk on a cold windy morning',
+  'wright-legacy': 'The Wright Flyer hanging in a museum while airplanes fly in the sky above',
+  'rome-forum': 'The Colosseum and the Roman Forum with columns and temples under a blue sky',
+  'rome-aqueduct': 'A tall stone Roman aqueduct with arches carrying water across a valley',
+  'rome-pompeii-street': 'A stone street in Pompeii with stepping stones, shops, and a bakery',
+  'rome-vesuvius': 'Mount Vesuvius rising above the town of Pompeii and the blue bay',
+  'rome-dig': 'Archaeologists gently brushing dirt off a colorful mosaic in Pompeii',
+};
+
+const FALLBACK_EMOJI: Record<string, string> = {
+  titanic: '🚢',
+  egypt: '🐪',
+  texas: '🤠',
+  apollo: '🚀',
+  vikings: '⛵',
+  china: '🐉',
+  inca: '🦙',
+  greece: '🏛️',
+  wright: '✈️',
+  rome: '🌋',
 };
 
 export function SceneIllustration({
@@ -147,13 +190,7 @@ export function SceneIllustration({
   return (
     <div className={`scene-fallback ${className}`} role="img" aria-label={alt ?? SCENE_LABELS[id]}>
       <span className="scene-fallback-emoji" aria-hidden="true">
-        {id.startsWith('titanic')
-          ? '🚢'
-          : id.startsWith('egypt')
-            ? '🐪'
-            : id.startsWith('texas')
-              ? '🤠'
-              : '🚀'}
+        {FALLBACK_EMOJI[id.split('-')[0]] ?? '🕰️'}
       </span>
       <span className="scene-fallback-text">{SCENE_LABELS[id]}</span>
     </div>
