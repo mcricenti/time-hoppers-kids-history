@@ -11,6 +11,9 @@ import { TUBMAN_WIDGETS } from './harrietTubman';
 import { LEWIS_CLARK_WIDGETS } from './lewisClark';
 import { GOLD_WIDGETS } from './goldRush';
 import { RAIL_WIDGETS } from './goldenSpike';
+import { REVOLUTION_WIDGETS } from './americanRevolution';
+import { CIVIL_WAR_WIDGETS } from './civilWar';
+import { MAYA_WIDGETS } from './ancientMaya';
 
 export const WIDGET_DECKS: Record<DeckWidgetId, WidgetDeck> = {
   ...VIKINGS_WIDGETS,
@@ -25,4 +28,7 @@ export const WIDGET_DECKS: Record<DeckWidgetId, WidgetDeck> = {
   ...LEWIS_CLARK_WIDGETS,
   ...GOLD_WIDGETS,
   ...RAIL_WIDGETS,
+  ...REVOLUTION_WIDGETS,
+  ...CIVIL_WAR_WIDGETS,
+  ...MAYA_WIDGETS,
 } as Record<DeckWidgetId, WidgetDeck>;

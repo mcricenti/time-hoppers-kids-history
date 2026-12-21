@@ -30,6 +30,9 @@ An iPad-friendly, 8–10 minute daily history app for two kids (ages **8** and *
 14. **Lewis, Clark & Sacagawea (1803 – 1806)** — the Louisiana Purchase, up the Missouri, winter with the Mandan, crossing the Rockies, and the Pacific Ocean.
 15. **The California Gold Rush (1848 – 1855)** — Sutter's Mill, the forty-niners, panning for gold, boomtowns, and statehood.
 16. **The Golden Spike Railroad (1862 – 1869)** — two railroad companies, Chinese workers in the Sierra Nevada, the Great Plains, the ten-mile day, and Promontory Summit.
+17. **The American Revolution (1765 – 1783)** — the 13 colonies and taxes, the Boston Tea Party, Paul Revere's ride, the Declaration of Independence, and George Washington's win.
+18. **The American Civil War (1861 – 1865)** — a country divided over slavery, life in camp, Black soldiers and the fight for freedom, Gettysburg and Lincoln's speech, and Appomattox and Juneteenth.
+19. **The Ancient Maya** — rainforest cities, pyramids and Pakal the Great, glyphs and the number zero, calendars and stars, chocolate and the ball game, and the Maya people today.
 
 Ideas for more worlds can go in `src/data/futureSegments.ts` (the Coming Soon list on the home screen hides itself when it is empty).
 

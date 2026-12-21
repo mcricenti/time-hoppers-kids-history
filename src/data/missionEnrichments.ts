@@ -1589,4 +1589,160 @@ export const MISSION_ENRICHMENTS: Record<string, MissionEnrichment> = {
       },
     ],
   },
+  'rev-day-1': {
+    historicalPhotos: [
+      {
+        src: '/photos/rev-king-george-real.jpg',
+        year: 'About 1765',
+        credit: 'Allan Ramsay / Art Gallery of South Australia / Wikimedia Commons (Public Domain)',
+        captionAge8:
+          'A painting of King George III in his royal robes, made around 1765, the same year as the Stamp Act. He was king of Britain and its 13 American colonies.',
+        captionAge5:
+          'A painting of King George III in fancy royal robes.',
+      },
+    ],
+  },
+  'rev-day-2': {
+    historicalPhotos: [
+      {
+        src: '/photos/rev-tea-party-real.jpg',
+        year: '1846',
+        credit: 'Nathaniel Currier / Wikimedia Commons (Public Domain)',
+        captionAge8:
+          'A print called The Destruction of Tea at Boston Harbor, made in 1846, more than 70 years after the event. Many of the men wore disguises, and a crowd cheered from the dock.',
+        captionAge5:
+          'An old picture of the Boston Tea Party. Splash goes the tea!',
+      },
+    ],
+  },
+  'rev-day-3': {
+    historicalPhotos: [
+      {
+        src: '/photos/rev-paul-revere-real.jpg',
+        year: '1768',
+        credit: 'John Singleton Copley / Museum of Fine Arts, Boston / Wikimedia Commons (Public Domain)',
+        captionAge8:
+          'A real painting of Paul Revere made in 1768, seven years before his midnight ride. He is holding a silver teapot he made, with his tools on the table.',
+        captionAge5:
+          'A painting of Paul Revere holding a shiny teapot he made!',
+      },
+    ],
+  },
+  'rev-day-4': {
+    historicalPhotos: [
+      {
+        src: '/photos/rev-declaration-real.jpg',
+        year: '1819',
+        credit: 'John Trumbull / U.S. Capitol / Wikimedia Commons (Public Domain)',
+        captionAge8:
+          'John Trumbull’s painting shows the writing team handing the Declaration to Congress. Thomas Jefferson is the tall man in the middle holding the paper. It hangs in the U.S. Capitol and is on the back of the $2 bill.',
+        captionAge5:
+          'A famous painting of the leaders with the Declaration. Can you find Thomas Jefferson holding it?',
+      },
+    ],
+  },
+  'rev-day-5': {
+    historicalPhotos: [
+      {
+        src: '/photos/rev-delaware-real.jpg',
+        year: '1851',
+        credit: 'Emanuel Leutze / Metropolitan Museum of Art / Wikimedia Commons (Public Domain)',
+        captionAge8:
+          'Washington Crossing the Delaware, painted in 1851, 75 years after the crossing. The painting is huge, about 21 feet wide. The artist added some things that were not quite true, like the flag, which was not made yet.',
+        captionAge5:
+          'A famous painting of George Washington crossing the icy river in a boat.',
+      },
+    ],
+  },
+  'cw-day-1': {
+    historicalPhotos: [
+      {
+        src: '/photos/cw-lincoln-real.jpg',
+        year: 'November 8, 1863',
+        credit: 'Alexander Gardner / Library of Congress / Wikimedia Commons (Public Domain)',
+        captionAge8:
+          'A real photograph of President Abraham Lincoln taken in Washington, D.C., on November 8, 1863, less than two weeks before his Gettysburg Address.',
+        captionAge5:
+          'A real photo of President Abraham Lincoln!',
+      },
+    ],
+  },
+  'cw-day-3': {
+    historicalPhotos: [
+      {
+        src: '/photos/cw-usct-real.jpg',
+        year: 'About 1864',
+        credit: 'William Morris Smith / Library of Congress; colorized by Julius Jääskeläinen / Wikimedia Commons (CC BY 2.0)',
+        captionAge8:
+          'A real photo of Company E of the 4th U.S. Colored Infantry at Fort Lincoln, near Washington, D.C., around 1864. The photo was black and white. Someone added colors later, so the colors are a guess.',
+        captionAge5:
+          'A real photo of brave Black soldiers in the Union army.',
+      },
+    ],
+  },
+  'maya-day-1': {
+    historicalPhotos: [
+      {
+        src: '/photos/maya-tikal-real.jpg',
+        year: 'Built around 700 CE, photo 2007',
+        credit: 'Dennis G. Jarvis / Wikimedia Commons (CC BY-SA 2.0)',
+        captionAge8:
+          'Temple I, called the Temple of the Great Jaguar, at Tikal in Guatemala. It is about 148 feet tall and was built around the year 700 as a king’s tomb. Look how small the people are!',
+        captionAge5:
+          'A real Maya temple in the jungle at Tikal. Can you find the tiny people?',
+      },
+    ],
+  },
+  'maya-day-2': {
+    historicalPhotos: [
+      {
+        src: '/photos/maya-castillo-real.jpg',
+        year: 'Built around 1000 CE, photo 2014',
+        credit: 'Stacey MacNaught / Wikimedia Commons (CC BY 2.0)',
+        captionAge8:
+          'El Castillo at Chichén Itzá in Mexico. You can see two of its four stairways. Each one has 91 steps.',
+        captionAge5:
+          'The real El Castillo pyramid, with steps going all the way up!',
+      },
+    ],
+  },
+  'maya-day-3': {
+    historicalPhotos: [
+      {
+        src: '/photos/maya-dresden-real.jpg',
+        year: 'Book from about 1200s CE, copy printed 1880',
+        credit: 'Ernst Förstemann edition / Wikimedia Commons (Public Domain)',
+        captionAge8:
+          'Page 9 of the Dresden Codex, one of only four old Maya books left. Look for glyphs, painted people, and rows of red and black dots and bars. Those are Maya numbers!',
+        captionAge5:
+          'A page from a real Maya book. Can you spot the dots and bars?',
+      },
+    ],
+  },
+  'maya-day-4': {
+    historicalPhotos: [
+      {
+        src: '/photos/maya-caracol-real.jpg',
+        year: 'Built around 900 CE, photo 2011',
+        credit: 'Mario Roberto Durán Ortiz / Wikimedia Commons (CC BY-SA 4.0)',
+        captionAge8:
+          'El Caracol at Chichén Itzá. The round tower on top has small windows that may have helped Maya sky watchers track Venus and the sun.',
+        captionAge5:
+          'The real round tower where the Maya watched the sky!',
+      },
+    ],
+  },
+  'maya-day-5': {
+    historicalPhotos: [
+      {
+        src: '/photos/maya-ballcourt-real.jpg',
+        year: 'Built around 900 CE, photo 2011',
+        credit: 'Mario Roberto Durán Ortiz / Wikimedia Commons (CC BY-SA 4.0)',
+        captionAge8:
+          'A stone ring high on the wall of the Great Ball Court at Chichén Itzá, the biggest ball court the Maya built. Imagine bumping a heavy rubber ball through it with your hips!',
+        captionAge5:
+          'A real stone ring on a ball court wall. It is way up high!',
+      },
+    ],
+  },
 };

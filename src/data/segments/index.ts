@@ -15,6 +15,9 @@ import { harrietTubmanSegment } from './harrietTubman';
 import { lewisClarkSegment } from './lewisClark';
 import { goldRushSegment } from './goldRush';
 import { goldenSpikeSegment } from './goldenSpike';
+import { americanRevolutionSegment } from './americanRevolution';
+import { civilWarSegment } from './civilWar';
+import { ancientMayaSegment } from './ancientMaya';
 import { MISSION_ENRICHMENTS } from '../missionEnrichments';
 
 const RAW_SEGMENTS: HistorySegment[] = [
@@ -34,6 +37,9 @@ const RAW_SEGMENTS: HistorySegment[] = [
   lewisClarkSegment,
   goldRushSegment,
   goldenSpikeSegment,
+  americanRevolutionSegment,
+  civilWarSegment,
+  ancientMayaSegment,
 ];
 
 /**
