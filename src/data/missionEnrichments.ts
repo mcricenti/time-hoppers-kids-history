@@ -1198,4 +1198,395 @@ export const MISSION_ENRICHMENTS: Record<string, MissionEnrichment> = {
       },
     ],
   },
+  // ================= SIX NEW WORLDS (DEC 2026) =================
+  'dino-day-1': {
+    historicalPhotos: [
+      {
+        src: '/photos/dino-paluxy-river-real.jpg',
+        year: 'Tracks over 100 million years old',
+        credit: 'Gordon Reid / Wikimedia Commons (CC BY-SA 3.0)',
+        captionAge8:
+          'The Paluxy River at Dinosaur Valley State Park in Texas. Real dinosaur footprints are pressed into the rock riverbed here. Dinosaurs walked through soft mud more than 100 million years ago.',
+        captionAge5:
+          'A real river in Texas. Dinosaur footprints are hiding in the rocks!',
+      },
+    ],
+  },
+  'dino-day-2': {
+    historicalPhotos: [
+      {
+        src: '/photos/dino-giraffatitan-real.jpg',
+        year: 'About 150 million years old',
+        credit: 'Axel Mauruszat / Wikimedia Commons (Attribution)',
+        captionAge8:
+          'A real Giraffatitan skeleton at the natural history museum in Berlin, Germany. It is one of the tallest dinosaur skeletons in any museum. Look how small the people are!',
+        captionAge5:
+          'A giant long-neck dinosaur skeleton in a museum. It is taller than a house!',
+      },
+    ],
+  },
+  'dino-day-3': {
+    historicalPhotos: [
+      {
+        src: '/photos/dino-sue-real.jpg',
+        year: 'Found in 1990',
+        credit: 'Evolutionnumber9 / Wikimedia Commons (CC BY-SA 4.0)',
+        captionAge8:
+          'Sue the T. rex at the Field Museum in Chicago. Sue is one of the biggest and most complete T. rex skeletons ever found. Look at all those sharp teeth!',
+        captionAge5:
+          'This is Sue, a real T. rex skeleton in Chicago. Look at the big teeth!',
+      },
+    ],
+  },
+  'dino-day-4': {
+    historicalPhotos: [
+      {
+        src: '/photos/dino-mary-anning-real.jpg',
+        year: 'Painted before 1842',
+        credit: 'Credited to Mr. Grey / Wikimedia Commons (Public Domain)',
+        captionAge8:
+          'A painting of Mary Anning on the beach with her hammer, her fossil basket, and her dog Tray. It was painted while she was alive.',
+        captionAge5:
+          'This is Mary Anning with her hammer, her basket, and her dog!',
+      },
+    ],
+  },
+  'dino-day-5': {
+    historicalPhotos: [
+      {
+        src: '/photos/dino-archaeopteryx-real.jpg',
+        year: 'About 150 million years old',
+        credit: 'H. Raab / Wikimedia Commons (CC BY-SA 3.0)',
+        captionAge8:
+          'A real Archaeopteryx fossil in Berlin, Germany, found in the 1870s. It had feathers and wings like a bird, but teeth and a long bony tail like a dinosaur.',
+        captionAge5:
+          'A real fossil of a dinosaur with feathers! Can you see the wings?',
+      },
+    ],
+  },
+  'knight-day-1': {
+    historicalPhotos: [
+      {
+        src: '/photos/knight-bodiam-real.jpg',
+        year: 'Built in the 1380s',
+        credit: 'Paul Gillett / Wikimedia Commons (CC BY-SA 2.0)',
+        captionAge8:
+          'Bodiam Castle in England was built in the 1380s. It has tall stone towers, battlements on top, and a wide moat of water all the way around.',
+        captionAge5:
+          'A real stone castle with water all around it!',
+      },
+    ],
+  },
+  'knight-day-2': {
+    historicalPhotos: [
+      {
+        src: '/photos/knight-bayeux-real.jpg',
+        year: 'Made in the 1070s',
+        credit: 'Myrabella / Wikimedia Commons (Public Domain)',
+        captionAge8:
+          'Part of the Bayeux Tapestry, made in the 1070s. It shows knights on horseback at the Battle of Hastings in 1066. It is not a painting. The whole picture is stitched with wool thread!',
+        captionAge5:
+          'Knights on horses, sewn with thread more than 900 years ago!',
+      },
+    ],
+  },
+  'knight-day-3': {
+    historicalPhotos: [
+      {
+        src: '/photos/knight-armor-real.jpg',
+        year: '1544',
+        credit: 'The Metropolitan Museum of Art / Wikimedia Commons (CC0)',
+        captionAge8:
+          'Real steel armor made for King Henry VIII of England in 1544. You can see it at the Metropolitan Museum of Art in New York City. Every plate was shaped to fit his body.',
+        captionAge5:
+          'Real shiny armor made for a king!',
+      },
+    ],
+  },
+  'knight-day-4': {
+    historicalPhotos: [
+      {
+        src: '/photos/knight-feast-real.jpg',
+        year: 'About 1412 to 1416',
+        credit: 'Limbourg brothers / Wikimedia Commons (Public Domain)',
+        captionAge8:
+          'A painting from a famous French book made around 1412 to 1416. It shows the Duke of Berry at a big feast, with servants, dogs, and fancy plates of food.',
+        captionAge5:
+          'An old painting of a big castle feast. Can you find the little dogs?',
+      },
+    ],
+  },
+  'knight-day-5': {
+    historicalPhotos: [
+      {
+        src: '/photos/knight-joust-real.jpg',
+        year: 'About 1300 to 1340',
+        credit: 'Codex Manesse / Wikimedia Commons (Public Domain)',
+        captionAge8:
+          'A painting of a joust from a book called the Codex Manesse, made in Zurich about 700 years ago. Ladies watch from above as two knights charge with long lances.',
+        captionAge5:
+          'Two knights jousting in an old, old book. Ladies watch from the wall!',
+      },
+    ],
+  },
+  'tubman-day-1': {
+    historicalPhotos: [
+      {
+        src: '/photos/tubman-marsh-real.jpg',
+        year: 'Today',
+        credit: 'U.S. Fish and Wildlife Service / Wikimedia Commons (Public Domain)',
+        captionAge8:
+          'Marshes and pine woods at Blackwater National Wildlife Refuge in Dorchester County, Maryland, near where Harriet grew up. She learned to find her way in places like this.',
+        captionAge5:
+          'Woods and water in Maryland, near where Harriet grew up.',
+      },
+    ],
+  },
+  'tubman-day-2': {
+    historicalPhotos: [
+      {
+        src: '/photos/tubman-ride-liberty-real.jpg',
+        year: 'About 1862',
+        credit: 'Eastman Johnson / Wikimedia Commons (Public Domain)',
+        captionAge8:
+          'A painting by Eastman Johnson from about 1862 called A Ride for Liberty. It shows a family escaping slavery on horseback at dawn. Many people risked everything to reach freedom.',
+        captionAge5:
+          'A family riding a horse toward freedom.',
+      },
+    ],
+  },
+  'tubman-day-3': {
+    historicalPhotos: [
+      {
+        src: '/photos/tubman-portrait-real.jpg',
+        year: 'About 1868 to 1869',
+        credit: 'Benjamin F. Powelson / Wikimedia Commons (Public Domain)',
+        captionAge8:
+          'A real photograph of Harriet Tubman taken in Auburn, New York, around 1868 or 1869. Her name is written at the bottom.',
+        captionAge5:
+          'A real photo of Harriet Tubman!',
+      },
+    ],
+  },
+  'tubman-day-4': {
+    historicalPhotos: [
+      {
+        src: '/photos/tubman-woodcut-real.jpg',
+        year: '1869',
+        credit: 'John G. Darby / Wikimedia Commons (Public Domain)',
+        captionAge8:
+          'A picture of Harriet Tubman in her Civil War clothes, printed in a book about her life in 1869. Look for the army tents behind her.',
+        captionAge5:
+          'Harriet Tubman during the Civil War. Can you see the tents?',
+      },
+    ],
+  },
+  'tubman-day-5': {
+    historicalPhotos: [
+      {
+        src: '/photos/tubman-home-real.jpg',
+        year: 'Today',
+        credit: 'NPS Photo / Wikimedia Commons (Public Domain)',
+        captionAge8:
+          'Harriet Tubman’s brick house in Auburn, New York. Today it is part of a national historical park, so visitors can learn about her life.',
+        captionAge5:
+          'Harriet Tubman’s house in New York. You can visit it today!',
+      },
+    ],
+  },
+  'lc-day-1': {
+    historicalPhotos: [
+      {
+        src: '/photos/lc-lewis-real.jpg',
+        year: 'About 1807',
+        credit: 'Charles Willson Peale / Wikimedia Commons (Public Domain)',
+        captionAge8:
+          'Meriwether Lewis, painted by Charles Willson Peale around 1807, right after the trip. President Jefferson picked Lewis to lead the journey west.',
+        captionAge5:
+          'This is Meriwether Lewis, the leader of the trip!',
+      },
+    ],
+  },
+  'lc-day-2': {
+    historicalPhotos: [
+      {
+        src: '/photos/lc-prairie-dog-real.jpg',
+        year: 'Today',
+        credit: 'chadh / Wikimedia Commons (CC BY 2.0)',
+        captionAge8:
+          'A black-tailed prairie dog standing up to look around. Lewis and Clark had never seen one before. They sent a live one all the way back to President Jefferson!',
+        captionAge5:
+          'A prairie dog standing up tall to look around!',
+      },
+    ],
+  },
+  'lc-day-3': {
+    historicalPhotos: [
+      {
+        src: '/photos/lc-mandan-real.jpg',
+        year: 'Drawn 1833 to 1834',
+        credit: 'Karl Bodmer / Wikimedia Commons (Public Domain)',
+        captionAge8:
+          'A Mandan village on the Missouri River, drawn by Karl Bodmer about 30 years after Lewis and Clark visited. Look for the round earth lodges on the cliff and the round bull boats in the water.',
+        captionAge5:
+          'A Mandan village by the river. Look for the round boats!',
+      },
+    ],
+  },
+  'lc-day-4': {
+    historicalPhotos: [
+      {
+        src: '/photos/lc-lemhi-pass-real.jpg',
+        year: 'Today',
+        credit: 'U.S. Forest Service / Wikimedia Commons (Public Domain)',
+        captionAge8:
+          'Lemhi Pass, high on the border of Montana and Idaho. Lewis crossed the mountains here in August 1805 and saw even more mountains ahead.',
+        captionAge5:
+          'A high mountain trail the explorers walked over.',
+      },
+    ],
+  },
+  'lc-day-5': {
+    historicalPhotos: [
+      {
+        src: '/photos/lc-fort-clatsop-real.jpg',
+        year: 'Rebuilt copy, 2007 photo',
+        credit: 'Glenn Scofield Williams / Wikimedia Commons (CC BY 2.0)',
+        captionAge8:
+          'A copy of Fort Clatsop in Oregon, built to look like the log fort where the explorers spent the rainy winter of 1805 to 1806.',
+        captionAge5:
+          'A log fort like the one where the explorers spent the rainy winter.',
+      },
+    ],
+  },
+  'gold-day-1': {
+    historicalPhotos: [
+      {
+        src: '/photos/gold-sutters-mill-real.jpg',
+        year: 'About 1850',
+        credit: 'R. H. Vance / Wikimedia Commons (Public Domain)',
+        captionAge8:
+          'A real photo of Sutter’s Mill, taken around 1850. The man standing in front is said to be James Marshall, who found the first gold flakes here.',
+        captionAge5:
+          'A real photo of the mill where gold was found!',
+      },
+    ],
+  },
+  'gold-day-2': {
+    historicalPhotos: [
+      {
+        src: '/photos/gold-clipper-card-real.jpg',
+        year: '1850s',
+        credit: 'G. F. Nesbitt & Co. / Wikimedia Commons (Public Domain)',
+        captionAge8:
+          'An old ad card for a fast clipper ship sailing from New York to San Francisco. Ads like this made people dream of getting rich in California.',
+        captionAge5:
+          'An old ad for a ship to California. It shows people digging for gold!',
+      },
+    ],
+  },
+  'gold-day-3': {
+    historicalPhotos: [
+      {
+        src: '/photos/gold-long-tom-real.jpg',
+        year: 'About 1852',
+        credit: 'George H. Johnson / Wikimedia Commons (Public Domain)',
+        captionAge8:
+          'Real gold miners in California around 1852, standing by a long tom. A long tom was a long wooden box that washed gold out of dirt. One man on the right holds a gold pan.',
+        captionAge5:
+          'Real gold miners with a long wooden box for washing dirt!',
+      },
+    ],
+  },
+  'gold-day-4': {
+    historicalPhotos: [
+      {
+        src: '/photos/gold-sf-1851-real.jpg',
+        year: '1851',
+        credit: 'Unknown photographer / Wikimedia Commons (Public Domain)',
+        captionAge8:
+          'A real photo of San Francisco in 1851. Just three years earlier it was a tiny town. Gold Rush shops lined the street, and houses climbed the hill behind them.',
+        captionAge5:
+          'San Francisco grew fast! Here are the shops in 1851.',
+      },
+    ],
+  },
+  'gold-day-5': {
+    historicalPhotos: [
+      {
+        src: '/photos/gold-capitol-real.jpg',
+        year: 'Today',
+        credit: 'Steven Pavlov / Wikimedia Commons (CC BY-SA 3.0)',
+        captionAge8:
+          'California’s State Capitol building in Sacramento. Sacramento grew fast during the Gold Rush and became the state capital in 1854.',
+        captionAge5:
+          'California’s big capitol building, where state leaders meet.',
+      },
+    ],
+  },
+  'rail-day-1': {
+    historicalPhotos: [
+      {
+        src: '/photos/rail-gov-stanford-real.jpg',
+        year: 'Built in 1862',
+        credit: 'Loco Steve / Wikimedia Commons (CC BY-SA 2.0)',
+        captionAge8:
+          'The Governor Stanford, the Central Pacific Railroad’s first engine. It came by ship around South America to Sacramento. You can see it today at the California State Railroad Museum.',
+        captionAge5:
+          'A real old train engine in a museum. It came all the way by ship!',
+      },
+    ],
+  },
+  'rail-day-2': {
+    historicalPhotos: [
+      {
+        src: '/photos/rail-sierra-workers-real.jpg',
+        year: 'About 1869 to 1870',
+        credit: 'Joseph Becker / Wikimedia Commons (Public Domain)',
+        captionAge8:
+          'A drawing by Joseph Becker of Chinese workers waving as a train passes through the snowy Sierra Nevada. Look for the snow shed on the left and a tunnel on the right.',
+        captionAge5:
+          'Workers wave as a train goes through the snowy mountains!',
+      },
+    ],
+  },
+  'rail-day-3': {
+    historicalPhotos: [
+      {
+        src: '/photos/rail-end-of-track-real.jpg',
+        year: '1868',
+        credit: 'Alfred A. Hart / National Archives / Wikimedia Commons (Public Domain)',
+        captionAge8:
+          'A real 1868 photo of a railroad camp at the end of the track in Nevada. Workers lived in tents and train cars that moved forward as the track grew.',
+        captionAge5:
+          'Workers lived in tents right next to the new train track!',
+      },
+    ],
+  },
+  'rail-day-4': {
+    historicalPhotos: [
+      {
+        src: '/photos/rail-ten-miles-real.jpg',
+        year: 'April 1869',
+        credit: 'Alfred A. Hart / Wikimedia Commons (Public Domain)',
+        captionAge8:
+          'A real photo from April 1869 at the railroad camp near Victory, Utah, where crews laid ten miles of track in one day. Look for the stacks of wooden ties.',
+        captionAge5:
+          'A real photo from the day workers built ten miles of track!',
+      },
+    ],
+  },
+  'rail-day-5': {
+    historicalPhotos: [
+      {
+        src: '/photos/rail-golden-spike-real.jpg',
+        year: 'May 10, 1869',
+        credit: 'Andrew J. Russell / Wikimedia Commons (Public Domain)',
+        captionAge8:
+          'The famous photo from Promontory Summit, Utah, on May 10, 1869. Jupiter is on the left and No. 119 is on the right. The two chief engineers shake hands in the middle.',
+        captionAge5:
+          'The real photo from the Golden Spike day! Two trains meet nose to nose.',
+      },
+    ],
+  },
 };

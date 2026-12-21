@@ -256,32 +256,36 @@ export function HomeView({
       </section>
 
       {/* Future History Segments */}
-      <div className="section-head">
-        <h2>
-          <Compass size={22} style={{ verticalAlign: 'text-bottom', marginRight: 6 }} />
-          Coming Soon — Future Adventures
-        </h2>
-        <span style={{ color: 'var(--text-muted)', fontWeight: 700 }}>
-          Ready to add one topic at a time
-        </span>
-      </div>
-
-      <section className="future-grid">
-        {futureSegments.map((item) => (
-          <div key={item.id} className="future-card">
-            <div className="future-head">
-              <div className="future-emoji" style={{ background: item.themeColor }}>
-                {item.emoji}
-              </div>
-              <div>
-                <div className="future-era">{item.era}</div>
-                <h4>{item.title}</h4>
-              </div>
-            </div>
-            <p>{item.teaser}</p>
+      {futureSegments.length > 0 && (
+        <>
+          <div className="section-head">
+            <h2>
+              <Compass size={22} style={{ verticalAlign: 'text-bottom', marginRight: 6 }} />
+              Coming Soon — Future Adventures
+            </h2>
+            <span style={{ color: 'var(--text-muted)', fontWeight: 700 }}>
+              Ready to add one topic at a time
+            </span>
           </div>
-        ))}
-      </section>
+
+          <section className="future-grid">
+            {futureSegments.map((item) => (
+              <div key={item.id} className="future-card">
+                <div className="future-head">
+                  <div className="future-emoji" style={{ background: item.themeColor }}>
+                    {item.emoji}
+                  </div>
+                  <div>
+                    <div className="future-era">{item.era}</div>
+                    <h4>{item.title}</h4>
+                  </div>
+                </div>
+                <p>{item.teaser}</p>
+              </div>
+            ))}
+          </section>
+        </>
+      )}
     </main>
   );
 }
