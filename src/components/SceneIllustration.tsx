@@ -97,6 +97,21 @@ const SCENE_LABELS: Record<IllustrationId, string> = {
   'rail-plains': 'A track crew laying rails across the Great Plains with bison in the distance',
   'rail-race': 'A busy crew racing to lay track across the Utah desert past a ten-mile sign',
   'rail-golden-spike': 'Two steam engines, Jupiter and No. 119, meeting nose to nose at Promontory Summit',
+  'rev-colonies': 'A colonial harbor town with brick houses, a church steeple, and tall ships arriving from Britain',
+  'rev-tea-party': 'Disguised colonists tipping wooden tea chests from a ship into Boston Harbor at night',
+  'rev-midnight-ride': 'A rider galloping under the moon past a church steeple with two glowing lanterns',
+  'rev-declaration': 'Leaders in a tall-windowed meeting room in Philadelphia with a quill pen and the Declaration of Independence',
+  'rev-delaware': 'Soldiers crossing an icy river in a long wooden boat on a snowy winter night',
+  'cw-divided': 'A map-like view of a country split in two, with factories in the North and cotton fields in the South',
+  'cw-camp': 'A Civil War army camp with rows of white tents, a campfire, and a drummer',
+  'cw-freedom': 'A family walking toward a Union camp at sunrise under a waving American flag',
+  'cw-gettysburg': 'Green rolling hills, a stone wall, and a small town at Gettysburg, Pennsylvania',
+  'cw-appomattox': 'A red brick house with a porch in the quiet village of Appomattox Court House, Virginia',
+  'maya-rainforest': 'Stone Maya temples rising above a thick green rainforest, with a quetzal bird and monkeys',
+  'maya-pyramid': 'A tall stepped Maya pyramid with steep stairs and a small temple on top',
+  'maya-glyphs': 'A carved Maya stone covered in glyphs beside a painted folding book and dot-and-bar numbers',
+  'maya-stars': 'A round Maya stone observatory tower under a starry night sky with bright Venus',
+  'maya-ballgame': 'A Maya ball court with sloped walls and a stone ring, beside a cacao tree with pods',
 };
 
 const FALLBACK_EMOJI: Record<string, string> = {
@@ -116,6 +131,9 @@ const FALLBACK_EMOJI: Record<string, string> = {
   lc: '🧭',
   gold: '⛏️',
   rail: '🚂',
+  rev: '🔔',
+  cw: '🕊️',
+  maya: '🌽',
 };
 
 export function SceneIllustration({

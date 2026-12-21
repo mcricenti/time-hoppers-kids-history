@@ -82,7 +82,22 @@ export type IllustrationId =
   | 'rail-sierra'
   | 'rail-plains'
   | 'rail-race'
-  | 'rail-golden-spike';
+  | 'rail-golden-spike'
+  | 'rev-colonies'
+  | 'rev-tea-party'
+  | 'rev-midnight-ride'
+  | 'rev-declaration'
+  | 'rev-delaware'
+  | 'cw-divided'
+  | 'cw-camp'
+  | 'cw-freedom'
+  | 'cw-gettysburg'
+  | 'cw-appomattox'
+  | 'maya-rainforest'
+  | 'maya-pyramid'
+  | 'maya-glyphs'
+  | 'maya-stars'
+  | 'maya-ballgame';
 
 /** Distinct camera crop/framing so consecutive slides on a scene feel visually fresh. */
 export type CameraFocus = 'wide' | 'left' | 'right' | 'center-zoom' | 'top' | 'bottom';
@@ -177,7 +192,22 @@ export type DeckWidgetId =
   | 'rail-tunnel-blasting'
   | 'rail-track-laying'
   | 'rail-ten-mile-day'
-  | 'rail-golden-spike-day';
+  | 'rail-golden-spike-day'
+  | 'rev-thirteen-colonies'
+  | 'rev-tea-party-steps'
+  | 'rev-lantern-signal'
+  | 'rev-declaration-ideas'
+  | 'rev-war-timeline'
+  | 'cw-north-south'
+  | 'cw-soldier-gear'
+  | 'cw-road-to-freedom'
+  | 'cw-gettysburg-days'
+  | 'cw-war-timeline'
+  | 'maya-rainforest-life'
+  | 'maya-pyramid-tour'
+  | 'maya-number-maker'
+  | 'maya-calendar-wheels'
+  | 'maya-cacao-steps';
 
 export interface WidgetDeckItem {
   emoji: string;
