@@ -1,10 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { SEGMENTS } from './index';
 import { getYouTubeEmbedUrl } from '../../utils/video';
+import { WIDGET_DECKS } from '../widgets';
+import type { DeckWidgetId } from '../../types/history';
 
 describe('History Segments Data Integrity', () => {
   it('validates all segments, missions, slides, and unique SRS cardIds', () => {
-    expect(SEGMENTS.length).toBeGreaterThanOrEqual(4);
+    expect(SEGMENTS.length).toBeGreaterThanOrEqual(7);
     const seenCardIds = new Set<string>();
     const seenMissionIds = new Set<string>();
     // Each checked video belongs to one mission, so titles can't drift from the link.
@@ -55,7 +57,22 @@ describe('History Segments Data Integrity', () => {
       }
     }
 
-    // 20 unique SRS cards per segment x 4 segments = 80 unique SRS cards
-    expect(seenCardIds.size).toBe(80);
+    // 20 unique SRS cards per segment
+    expect(seenCardIds.size).toBe(SEGMENTS.length * 20);
+  });
+
+  it('gives every tap-through widget used on a slide its items', () => {
+    const used = SEGMENTS.flatMap((seg) =>
+      seg.missions.flatMap((m) => m.slides.map((s) => s.widgetId).filter(Boolean)),
+    ) as string[];
+    for (const id of Object.keys(WIDGET_DECKS)) {
+      const deck = WIDGET_DECKS[id as DeckWidgetId];
+      expect(used, `${id} is never shown`).toContain(id);
+      expect(deck.items.length, id).toBeGreaterThanOrEqual(3);
+      for (const item of deck.items) {
+        expect(item.infoAge8.length, `${id} ${item.label}`).toBeGreaterThan(20);
+        expect(item.infoAge5.length, `${id} ${item.label}`).toBeGreaterThan(10);
+      }
+    }
   });
 });

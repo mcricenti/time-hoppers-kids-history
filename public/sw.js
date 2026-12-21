@@ -4,7 +4,7 @@
  * - Built JS/CSS files have unique names, so saved copies are safe to reuse.
  * Bump CACHE_VERSION when the picture list changes.
  */
-const CACHE_VERSION = 'v1';
+const CACHE_VERSION = 'v2';
 const APP_CACHE = `time-hoppers-app-${CACHE_VERSION}`;
 const MEDIA_CACHE = `time-hoppers-media-${CACHE_VERSION}`;
 
@@ -17,11 +17,21 @@ const MEDIA_FILES = [
   '/scenes/apollo-moonwalk.jpg',
   '/scenes/apollo-saturnv.jpg',
   '/scenes/apollo-splashdown.jpg',
+  '/scenes/china-forbidden-city.jpg',
+  '/scenes/china-greatwall.jpg',
+  '/scenes/china-inventions.jpg',
+  '/scenes/china-silkroad.jpg',
+  '/scenes/china-terracotta.jpg',
   '/scenes/egypt-hieroglyphs.jpg',
   '/scenes/egypt-mummies.jpg',
   '/scenes/egypt-nile.jpg',
   '/scenes/egypt-pharaoh.jpg',
   '/scenes/egypt-pyramids.jpg',
+  '/scenes/inca-cusco.jpg',
+  '/scenes/inca-machu-picchu.jpg',
+  '/scenes/inca-quipu.jpg',
+  '/scenes/inca-roads.jpg',
+  '/scenes/inca-terraces.jpg',
   '/scenes/texas-alamo.jpg',
   '/scenes/texas-caddo.jpg',
   '/scenes/texas-cowboys.jpg',
@@ -32,16 +42,31 @@ const MEDIA_FILES = [
   '/scenes/titanic-rescue.jpg',
   '/scenes/titanic-shipyard.jpg',
   '/scenes/titanic-wreck.jpg',
+  '/scenes/vikings-explorers.jpg',
+  '/scenes/vikings-longship.jpg',
+  '/scenes/vikings-runes.jpg',
+  '/scenes/vikings-traders.jpg',
+  '/scenes/vikings-village.jpg',
   '/photos/apollo-crew-real.jpg',
   '/photos/apollo-eagle-real.jpg',
   '/photos/apollo-footprint-real.jpg',
   '/photos/apollo-saturnv-real.jpg',
   '/photos/apollo-splashdown-real.jpg',
+  '/photos/china-diamond-sutra-real.jpg',
+  '/photos/china-forbidden-city-real.jpg',
+  '/photos/china-greatwall-real.jpg',
+  '/photos/china-silkworms-real.jpg',
+  '/photos/china-terracotta-real.jpg',
   '/photos/egypt-bastet-cat.jpg',
   '/photos/egypt-giza-real.jpg',
   '/photos/egypt-nile-real.jpg',
   '/photos/egypt-rosetta-real.jpg',
   '/photos/egypt-tut-mask.jpg',
+  '/photos/inca-machu-picchu-real.jpg',
+  '/photos/inca-moray-real.jpg',
+  '/photos/inca-quipu-real.jpg',
+  '/photos/inca-rope-bridge-real.jpg',
+  '/photos/inca-sacsayhuaman-real.jpg',
   '/photos/texas-alamo-real.jpg',
   '/photos/texas-bluebonnets-real.jpg',
   '/photos/texas-houston-real.jpg',
@@ -52,6 +77,11 @@ const MEDIA_FILES = [
   '/photos/titanic-lifeboat.jpg',
   '/photos/titanic-staircase.jpg',
   '/photos/titanic-wreck-real.jpg',
+  '/photos/vikings-hoard-real.jpg',
+  '/photos/vikings-jelling-real.jpg',
+  '/photos/vikings-lanse-real.jpg',
+  '/photos/vikings-longhouse-real.jpg',
+  '/photos/vikings-oseberg-real.jpg',
 ];
 
 async function precacheBuiltAssets(cache) {

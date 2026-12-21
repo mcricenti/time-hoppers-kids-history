@@ -18,6 +18,9 @@ An iPad-friendly, 8–10 minute daily history app for two kids (ages **8** and *
 2. **Ancient Egypt (3100 BCE – 30 BCE)** — the Nile, pharaohs and King Tut, pyramids, mummies and cats, hieroglyphs and the Rosetta Stone.
 3. **History of Texas** — the Caddo, the Alamo and the Republic, vaqueros and cattle drives, Spindletop, and Houston's Mission Control.
 4. **Apollo 11 (1969)** — the Saturn V, the crew, landing on the Moon, the moonwalk, and splashdown.
+5. **Vikings (793 – 1066 CE)** — longships, life on a Viking farm, runes and sagas, the voyage to North America, and Viking traders.
+6. **Ancient China & the Great Wall (221 BCE – 1644 CE)** — the first emperor and the Terracotta Army, the Great Wall, silk and the Silk Road, great inventions, and the Forbidden City.
+7. **The Inca Empire & Machu Picchu (1400s – 1500s)** — Cusco, roads and rope bridges, quipu knot records, mountain farming, and Machu Picchu.
 
 Ideas for more worlds are in `src/data/futureSegments.ts`.
 
@@ -32,6 +35,7 @@ Only videos that were checked to play the named video are included. Right now th
 ## Adding a new history world
 1. Use the prompt in [docs/PROMPTS.md](docs/PROMPTS.md) to draft `src/data/segments/<topic>.ts`.
 2. Add it to `SEGMENTS` in `src/data/segments/index.ts`.
+   Newer worlds keep their tap-through widgets as data in `src/data/widgets/`, and their storybook scenes as SVG in `art/scenes/` (rendered to `public/scenes/*.jpg`). Real photos and their credits go in `src/data/missionEnrichments.ts`, and every picture must also be listed in `public/sw.js`.
 3. Run `npm test` and fix anything it flags (reading level, card ids, and so on).
 
 ## Local development
