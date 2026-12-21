@@ -52,6 +52,21 @@ const SCENE_LABELS: Record<IllustrationId, string> = {
   'inca-quipu': 'An Inca quipu of colorful knotted cords hanging from one main cord',
   'inca-terraces': 'Green farming terraces stepping down an Andes mountainside with llamas grazing',
   'inca-machu-picchu': 'Machu Picchu’s stone city on a green mountain ridge above the clouds',
+  'greece-acropolis': 'The white marble Parthenon temple on the Acropolis hill above ancient Athens',
+  'greece-olympia': 'Runners racing down the long dirt track of the ancient stadium at Olympia',
+  'greece-myths': 'A Greek storyteller beside a painted vase, with Mount Olympus in the clouds',
+  'greece-thinkers': 'Greek thinkers talking in a columned courtyard with scrolls and an open-air theater',
+  'greece-agora': 'A busy ancient Greek marketplace with pottery, olives, and a long columned walkway',
+  'wright-bike-shop': 'The Wright brothers’ bicycle shop in Dayton, Ohio, with bikes and tools',
+  'wright-gliders': 'A big white glider flying like a kite over the sand dunes of Kitty Hawk',
+  'wright-wind-tunnel': 'A homemade wooden wind tunnel and small test wings in a workshop',
+  'wright-first-flight': 'The 1903 Wright Flyer lifting off the sand at Kitty Hawk on a cold windy morning',
+  'wright-legacy': 'The Wright Flyer hanging in a museum while airplanes fly in the sky above',
+  'rome-forum': 'The Colosseum and the Roman Forum with columns and temples under a blue sky',
+  'rome-aqueduct': 'A tall stone Roman aqueduct with arches carrying water across a valley',
+  'rome-pompeii-street': 'A stone street in Pompeii with stepping stones, shops, and a bakery',
+  'rome-vesuvius': 'Mount Vesuvius rising above the town of Pompeii and the blue bay',
+  'rome-dig': 'Archaeologists gently brushing dirt off a colorful mosaic in Pompeii',
 };
 
 const FALLBACK_EMOJI: Record<string, string> = {
@@ -62,6 +77,9 @@ const FALLBACK_EMOJI: Record<string, string> = {
   vikings: '⛵',
   china: '🐉',
   inca: '🦙',
+  greece: '🏛️',
+  wright: '✈️',
+  rome: '🌋',
 };
 
 export function SceneIllustration({

@@ -21,6 +21,9 @@ An iPad-friendly, 8–10 minute daily history app for two kids (ages **8** and *
 5. **Vikings (793 – 1066 CE)** — longships, life on a Viking farm, runes and sagas, the voyage to North America, and Viking traders.
 6. **Ancient China & the Great Wall (221 BCE – 1644 CE)** — the first emperor and the Terracotta Army, the Great Wall, silk and the Silk Road, great inventions, and the Forbidden City.
 7. **The Inca Empire & Machu Picchu (1400s – 1500s)** — Cusco, roads and rope bridges, quipu knot records, mountain farming, and Machu Picchu.
+8. **Ancient Greece & the First Olympics (776 – 146 BCE)** — Athens and the Parthenon, the Olympic Games, myths, great thinkers, and the agora.
+9. **Wright Brothers: First Flight (1878 – 1909)** — the Dayton bike shop, gliders at Kitty Hawk, the wind tunnel, December 17, 1903, and what came next.
+10. **Ancient Rome & Pompeii (753 BCE legend – 476 CE)** — the city of Rome, Roman builders, a day in Pompeii, the eruption of Vesuvius, and the digs that uncovered the town.
 
 Ideas for more worlds are in `src/data/futureSegments.ts`.
 

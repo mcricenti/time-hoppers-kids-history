@@ -1000,4 +1000,202 @@ export const MISSION_ENRICHMENTS: Record<string, MissionEnrichment> = {
       },
     ],
   },
+  // ================= ANCIENT GREECE =================
+  'greece-day-1': {
+    historicalPhotos: [
+      {
+        src: '/photos/greece-parthenon-real.jpg',
+        year: 'Built 447–432 BCE',
+        credit: 'Steve Swayne / Wikimedia Commons (CC BY 2.0)',
+        captionAge8:
+          'The real Parthenon on the Acropolis in Athens, Greece. It was built for the goddess Athena about 2,450 years ago. Count the tall marble columns!',
+        captionAge5:
+          'The real Parthenon temple! It is made of white marble and is very, very old.',
+      },
+    ],
+  },
+  'greece-day-2': {
+    historicalPhotos: [
+      {
+        src: '/photos/greece-olympia-real.jpg',
+        year: 'Stadium from about 350 BCE',
+        credit: 'Erik Drost / Wikimedia Commons (CC BY 2.0)',
+        captionAge8:
+          'The real running track at Olympia, Greece. Look for the long stone starting line where runners stood with their toes in the grooves.',
+        captionAge5:
+          'The real Olympic racetrack in Greece! Runners lined up on the stone line.',
+      },
+    ],
+  },
+  'greece-day-3': {
+    historicalPhotos: [
+      {
+        src: '/photos/greece-dionysus-cup-real.jpg',
+        year: 'About 530 BCE',
+        credit: 'Painted by Exekias; photo Matthias Kabel / Wikimedia Commons (CC BY 2.5)',
+        captionAge8:
+          'A real Greek drinking cup painted by an artist named Exekias. It shows a myth: the god Dionysus sails a ship while grapevines grow up the mast and dolphins leap around.',
+        captionAge5:
+          'A very old Greek cup! It shows a god on a ship with jumping dolphins.',
+      },
+    ],
+  },
+  'greece-day-4': {
+    historicalPhotos: [
+      {
+        src: '/photos/greece-socrates-real.jpg',
+        year: 'Roman copy of a Greek statue',
+        credit: 'Louvre Museum / Wikimedia Commons (Public Domain)',
+        captionAge8:
+          'A marble head of the thinker Socrates in the Louvre Museum in Paris. Romans carved copies like this because they admired Greek thinkers.',
+        captionAge5:
+          'A stone head of Socrates, a Greek man who loved asking questions!',
+      },
+    ],
+  },
+  'greece-day-5': {
+    historicalPhotos: [
+      {
+        src: '/photos/greece-stoa-real.jpg',
+        year: 'First built about 150 BCE',
+        credit: 'Юкатан / Wikimedia Commons (CC BY-SA 3.0)',
+        captionAge8:
+          'The Stoa of Attalos in the agora, the old market of Athens. People shopped and talked in long covered walkways like this. This one was rebuilt in the 1950s to look like the original.',
+        captionAge5:
+          'A long walkway with columns at the old market in Athens. People shopped and chatted here!',
+      },
+    ],
+  },
+  // ================= WRIGHT BROTHERS =================
+  'wright-day-1': {
+    historicalPhotos: [
+      {
+        src: '/photos/wright-cycle-shop-real.jpg',
+        year: 'Used by the Wrights 1895–1897',
+        credit: 'Cory Hartman / Wikimedia Commons (CC BY-SA 3.0)',
+        captionAge8:
+          'The Wright Cycle Company building in Dayton, Ohio. Wilbur and Orville ran their bicycle shop here in the 1890s. Today it is part of a national park.',
+        captionAge5:
+          'The real bicycle shop building of the Wright brothers in Ohio!',
+      },
+    ],
+  },
+  'wright-day-2': {
+    historicalPhotos: [
+      {
+        src: '/photos/wright-1902-glider-real.jpg',
+        year: '1902',
+        credit: 'Wright brothers / NASA via Wikimedia Commons (Public Domain)',
+        captionAge8:
+          'A real photo of the Wrights’ 1902 glider flying over the sand at Kitty Hawk, North Carolina. The pilot lies flat on the bottom wing while helpers run alongside.',
+        captionAge5:
+          'A real glider flying low over the sand! The pilot is lying down on the wing.',
+      },
+    ],
+  },
+  'wright-day-3': {
+    historicalPhotos: [
+      {
+        src: '/photos/wright-wind-tunnel-real.jpg',
+        year: 'Copy of the 1901 tunnel',
+        credit: 'MLWatts / Wikimedia Commons (CC BY-SA 3.0)',
+        captionAge8:
+          'A museum copy of the Wright brothers’ 1901 wind tunnel. A fan blew air through the wooden box so they could test small wing shapes inside.',
+        captionAge5:
+          'A copy of the Wright brothers’ wind box. A fan blew air inside to test tiny wings!',
+      },
+    ],
+  },
+  'wright-day-4': {
+    historicalPhotos: [
+      {
+        src: '/photos/wright-first-flight-real.jpg',
+        year: 'December 17, 1903',
+        credit: 'John T. Daniels / Wikimedia Commons (Public Domain)',
+        captionAge8:
+          'The famous real photo of the first Wright Flyer flight on December 17, 1903. Orville is flying, and Wilbur is running beside the wing.',
+        captionAge5:
+          'The real first airplane flight! Orville flies while Wilbur runs to watch.',
+      },
+    ],
+  },
+  'wright-day-5': {
+    historicalPhotos: [
+      {
+        src: '/photos/wright-flyer-museum-real.jpg',
+        year: 'Built 1903, photo 2015',
+        credit: 'Vintage Fan 5678 / Wikimedia Commons (CC BY 4.0)',
+        captionAge8:
+          'The real 1903 Wright Flyer at the Smithsonian’s National Air and Space Museum in Washington, D.C. Millions of visitors come to see it.',
+        captionAge5:
+          'The real first airplane, in a museum where you can visit it!',
+      },
+    ],
+  },
+  // ================= ROME & POMPEII =================
+  'rome-day-1': {
+    historicalPhotos: [
+      {
+        src: '/photos/rome-colosseum-real.jpg',
+        year: 'Opened 80 CE',
+        credit: 'Diliff / Wikimedia Commons (CC BY-SA 2.5)',
+        captionAge8:
+          'The real Colosseum in Rome, Italy, lit up in the evening. It opened in the year 80 and could hold about 50,000 people.',
+        captionAge5:
+          'The real Colosseum in Rome! It is a giant round stone stadium.',
+      },
+    ],
+  },
+  'rome-day-2': {
+    historicalPhotos: [
+      {
+        src: '/photos/rome-pont-du-gard-real.jpg',
+        year: '1st century CE',
+        credit: 'Benh Lieu Song / Wikimedia Commons (CC BY-SA 3.0)',
+        captionAge8:
+          'The Pont du Gard in southern France. The water channel ran along the very top row of arches, carrying water to a Roman city.',
+        captionAge5:
+          'A real Roman water bridge in France! Water flowed along the very top.',
+      },
+    ],
+  },
+  'rome-day-3': {
+    historicalPhotos: [
+      {
+        src: '/photos/rome-stepping-stones-real.jpg',
+        year: 'Before 79 CE',
+        credit: 'Gary Todd / Wikimedia Commons (Public Domain)',
+        captionAge8:
+          'Real stepping stones on a street in Pompeii, Italy. People walked across on the big stones, and cart wheels rolled through the gaps.',
+        captionAge5:
+          'Real stepping stones in a Pompeii street, so feet stayed out of the mud!',
+      },
+    ],
+  },
+  'rome-day-4': {
+    historicalPhotos: [
+      {
+        src: '/photos/rome-vesuvius-forum-real.jpg',
+        year: 'Volcano erupted in 79 CE',
+        credit: 'Sarahhoa / Wikimedia Commons (CC BY-SA 2.0)',
+        captionAge8:
+          'The forum of Pompeii today, with Mount Vesuvius rising behind it. The volcano is still active, and scientists watch it closely.',
+        captionAge5:
+          'Pompeii’s old town square, with the big volcano Vesuvius behind it.',
+      },
+    ],
+  },
+  'rome-day-5': {
+    historicalPhotos: [
+      {
+        src: '/photos/rome-cave-canem-real.jpg',
+        year: 'Before 79 CE',
+        credit: 'Argo Navis / Wikimedia Commons (CC BY-SA 4.0)',
+        captionAge8:
+          'The real “Cave canem” mosaic at the House of the Tragic Poet in Pompeii. The Latin words mean “Beware of the dog!” Today glass protects it.',
+        captionAge5:
+          'A real floor picture of a dog made of tiny stones! It says “Beware of the dog!”',
+      },
+    ],
+  },
 };

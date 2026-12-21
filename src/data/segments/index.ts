@@ -6,6 +6,9 @@ import { apollo11Segment } from './apollo11';
 import { vikingsSegment } from './vikings';
 import { ancientChinaSegment } from './ancientChina';
 import { incaSegment } from './inca';
+import { ancientGreeceSegment } from './ancientGreece';
+import { wrightBrothersSegment } from './wrightBrothers';
+import { romePompeiiSegment } from './romePompeii';
 import { MISSION_ENRICHMENTS } from '../missionEnrichments';
 
 const RAW_SEGMENTS: HistorySegment[] = [
@@ -16,6 +19,9 @@ const RAW_SEGMENTS: HistorySegment[] = [
   vikingsSegment,
   ancientChinaSegment,
   incaSegment,
+  ancientGreeceSegment,
+  wrightBrothersSegment,
+  romePompeiiSegment,
 ];
 
 /**

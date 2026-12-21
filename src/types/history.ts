@@ -37,7 +37,22 @@ export type IllustrationId =
   | 'inca-roads'
   | 'inca-quipu'
   | 'inca-terraces'
-  | 'inca-machu-picchu';
+  | 'inca-machu-picchu'
+  | 'greece-acropolis'
+  | 'greece-olympia'
+  | 'greece-myths'
+  | 'greece-thinkers'
+  | 'greece-agora'
+  | 'wright-bike-shop'
+  | 'wright-gliders'
+  | 'wright-wind-tunnel'
+  | 'wright-first-flight'
+  | 'wright-legacy'
+  | 'rome-forum'
+  | 'rome-aqueduct'
+  | 'rome-pompeii-street'
+  | 'rome-vesuvius'
+  | 'rome-dig';
 
 /** Distinct camera crop/framing so consecutive slides on a scene feel visually fresh. */
 export type CameraFocus = 'wide' | 'left' | 'right' | 'center-zoom' | 'top' | 'bottom';
@@ -87,7 +102,22 @@ export type DeckWidgetId =
   | 'inca-chasqui-relay'
   | 'inca-quipu-counter'
   | 'inca-potato-lab'
-  | 'inca-machu-picchu-tour';
+  | 'inca-machu-picchu-tour'
+  | 'greece-democracy-vote'
+  | 'greece-olympic-events'
+  | 'greece-gods-gallery'
+  | 'greece-big-ideas'
+  | 'greece-greek-words'
+  | 'wright-workshop-tools'
+  | 'wright-wing-warping'
+  | 'wright-flyer-parts'
+  | 'wright-four-flights'
+  | 'wright-flight-timeline'
+  | 'rome-republic-empire'
+  | 'rome-engineering'
+  | 'rome-pompeii-tour'
+  | 'rome-eruption-steps'
+  | 'rome-timeline';
 
 export interface WidgetDeckItem {
   emoji: string;
