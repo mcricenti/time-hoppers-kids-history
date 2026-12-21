@@ -1,0 +1,17 @@
+// Deploy settings for Cloudflare's "build from GitHub" (Workers Builds).
+// The app itself is configured in cloudflare.config.ts, which `npm run build`
+// and `npm run deploy` use; the Vite plugin ignores this file. Keep the name,
+// date, assets and observability settings here matching cloudflare.config.ts.
+{
+  "name": "time-hoppers-kids-history",
+  "account_id": "7b02c5eeefbde689db7b13135cfb7f42",
+  "compatibility_date": "2026-12-11",
+  "assets": {
+    // Where `npm run build` puts the finished site.
+    "directory": "./.cloudflare/output/v1/workers/default/assets",
+    "not_found_handling": "single-page-application"
+  },
+  "observability": {
+    "enabled": true
+  }
+}
