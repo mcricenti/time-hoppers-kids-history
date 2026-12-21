@@ -829,7 +829,7 @@ export const incaSegment: HistorySegment = {
           textAge8:
             'In 1532, soldiers from Spain arrived in the Inca lands. A hard and sad time followed, with fighting and new sicknesses. The Inca Empire came to an end. But the Spanish never found Machu Picchu. Plants slowly grew over its quiet stones.',
           textAge5:
-            'Visitors from far away came and the Inca Empire ended. But they never found Machu Picchu, so it stayed safe and quiet.',
+            'Soldiers from Spain came, and the Inca Empire ended. But they never found Machu Picchu, so it stayed safe and quiet.',
         },
         {
           id: 'in5-s4',
@@ -912,7 +912,7 @@ export const incaSegment: HistorySegment = {
           orderItems: [
             { id: 'o1', labelAge8: 'Pachacuti begins growing the empire (1438)', labelAge5: 'Pachacuti grows the kingdom', emoji: '👑' },
             { id: 'o2', labelAge8: 'Machu Picchu is built (around the 1450s)', labelAge5: 'Machu Picchu is built', emoji: '🏛️' },
-            { id: 'o3', labelAge8: 'Spanish soldiers arrive (1532)', labelAge5: 'Visitors from Spain arrive', emoji: '⛵' },
+            { id: 'o3', labelAge8: 'Spanish soldiers arrive (1532)', labelAge5: 'Soldiers from Spain arrive', emoji: '⛵' },
             { id: 'o4', labelAge8: 'Local guides lead Hiram Bingham to Machu Picchu (1911)', labelAge5: 'Machu Picchu becomes famous', emoji: '📸' },
           ],
           explanationAge8: 'Cloud City Explorer badge earned! From Pachacuti to world fame, you hopped through about 500 years!',
