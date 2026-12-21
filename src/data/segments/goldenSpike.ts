@@ -48,7 +48,7 @@ export const goldenSpikeSegment: HistorySegment = {
             {
               id: 'hs-riverboat',
               x: 82,
-              y: 50,
+              y: 58,
               emoji: '🛳️',
               label: 'A River Steamboat',
               detailAge8:
@@ -224,7 +224,7 @@ export const goldenSpikeSegment: HistorySegment = {
             {
               id: 'hs-tunnel',
               x: 52,
-              y: 52,
+              y: 58,
               emoji: '🕳️',
               label: 'A Tunnel Entrance',
               detailAge8:
@@ -401,7 +401,7 @@ export const goldenSpikeSegment: HistorySegment = {
             },
             {
               id: 'hs-bison',
-              x: 80,
+              x: 84,
               y: 44,
               emoji: '🦬',
               label: 'Bison on the Plains',
@@ -577,8 +577,8 @@ export const goldenSpikeSegment: HistorySegment = {
           hotspots: [
             {
               id: 'hs-sign',
-              x: 78,
-              y: 50,
+              x: 80,
+              y: 45,
               emoji: '🪧',
               label: 'The Ten-Mile Sign',
               detailAge8:
@@ -587,8 +587,8 @@ export const goldenSpikeSegment: HistorySegment = {
             },
             {
               id: 'hs-crew',
-              x: 36,
-              y: 68,
+              x: 34,
+              y: 70,
               emoji: '👷',
               label: 'The Track Crew',
               detailAge8:
@@ -764,7 +764,7 @@ export const goldenSpikeSegment: HistorySegment = {
             {
               id: 'hs-jupiter',
               x: 22,
-              y: 52,
+              y: 56,
               emoji: '🚂',
               label: 'Jupiter',
               detailAge8:
@@ -773,8 +773,8 @@ export const goldenSpikeSegment: HistorySegment = {
             },
             {
               id: 'hs-119',
-              x: 78,
-              y: 52,
+              x: 79,
+              y: 56,
               emoji: '🚂',
               label: 'Engine No. 119',
               detailAge8:

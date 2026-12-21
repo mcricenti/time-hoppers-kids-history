@@ -205,7 +205,7 @@ export const dinosaursSegment: HistorySegment = {
             {
               id: 'hs-neck',
               x: 30,
-              y: 20,
+              y: 30,
               emoji: '🦒',
               label: 'A Super Long Neck',
               detailAge8:
@@ -215,7 +215,7 @@ export const dinosaursSegment: HistorySegment = {
             {
               id: 'hs-eggs',
               x: 72,
-              y: 84,
+              y: 88,
               emoji: '🥚',
               label: 'A Nest of Eggs',
               detailAge8:
@@ -390,8 +390,8 @@ export const dinosaursSegment: HistorySegment = {
           hotspots: [
             {
               id: 'hs-teeth',
-              x: 40,
-              y: 30,
+              x: 46,
+              y: 36,
               emoji: '🦷',
               label: 'Banana-Size Teeth',
               detailAge8:
@@ -400,8 +400,8 @@ export const dinosaursSegment: HistorySegment = {
             },
             {
               id: 'hs-arms',
-              x: 47,
-              y: 48,
+              x: 38,
+              y: 58,
               emoji: '💪',
               label: 'Tiny Arms',
               detailAge8:
@@ -586,8 +586,8 @@ export const dinosaursSegment: HistorySegment = {
             },
             {
               id: 'hs-basket',
-              x: 62,
-              y: 66,
+              x: 61,
+              y: 72,
               emoji: '🧺',
               label: 'Mary’s Tools',
               detailAge8:

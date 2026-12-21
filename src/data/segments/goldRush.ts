@@ -401,8 +401,8 @@ export const goldRushSegment: HistorySegment = {
             },
             {
               id: 'hs-tent',
-              x: 82,
-              y: 46,
+              x: 80,
+              y: 56,
               emoji: '⛺',
               label: 'A Miner’s Camp',
               detailAge8:
@@ -577,8 +577,8 @@ export const goldRushSegment: HistorySegment = {
           hotspots: [
             {
               id: 'hs-masts',
-              x: 78,
-              y: 28,
+              x: 80,
+              y: 42,
               emoji: '⛵',
               label: 'A Forest of Masts',
               detailAge8:
@@ -588,7 +588,7 @@ export const goldRushSegment: HistorySegment = {
             {
               id: 'hs-store',
               x: 26,
-              y: 54,
+              y: 58,
               emoji: '🏪',
               label: 'A General Store',
               detailAge8:
@@ -774,7 +774,7 @@ export const goldRushSegment: HistorySegment = {
             {
               id: 'hs-crowd',
               x: 60,
-              y: 72,
+              y: 80,
               emoji: '🎉',
               label: 'Celebrating',
               detailAge8:

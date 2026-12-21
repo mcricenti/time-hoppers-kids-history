@@ -24,8 +24,14 @@ An iPad-friendly, 8–10 minute daily history app for two kids (ages **8** and *
 8. **Ancient Greece & the First Olympics (776 – 146 BCE)** — Athens and the Parthenon, the Olympic Games, myths, great thinkers, and the agora.
 9. **Wright Brothers: First Flight (1878 – 1909)** — the Dayton bike shop, gliders at Kitty Hawk, the wind tunnel, December 17, 1903, and what came next.
 10. **Ancient Rome & Pompeii (753 BCE legend – 476 CE)** — the city of Rome, Roman builders, a day in Pompeii, the eruption of Vesuvius, and the digs that uncovered the town.
+11. **Age of Dinosaurs & Fossil Hunters** — deep time and fossils, gentle giants, T. rex and Sue, Mary Anning, and the birds that are living dinosaurs.
+12. **Medieval Knights & Castles** — building a castle, from page to knight, armor, life in the great hall, and the tournament.
+13. **Harriet Tubman & the Freedom Trail (1822 – 1913)** — growing up in Maryland, her escape, the Underground Railroad, Civil War scout, and a life of helping.
+14. **Lewis, Clark & Sacagawea (1803 – 1806)** — the Louisiana Purchase, up the Missouri, winter with the Mandan, crossing the Rockies, and the Pacific Ocean.
+15. **The California Gold Rush (1848 – 1855)** — Sutter's Mill, the forty-niners, panning for gold, boomtowns, and statehood.
+16. **The Golden Spike Railroad (1862 – 1869)** — two railroad companies, Chinese workers in the Sierra Nevada, the Great Plains, the ten-mile day, and Promontory Summit.
 
-Ideas for more worlds are in `src/data/futureSegments.ts`.
+Ideas for more worlds can go in `src/data/futureSegments.ts` (the Coming Soon list on the home screen hides itself when it is empty).
 
 ## Videos
 Only videos that were checked to play the named video are included. Right now that is National Geographic's *Ancient Egypt 101* on Egypt Day 1. Other missions hide the video tab until a parent adds a link in Parent Corner. When adding a built-in video, use each video for one mission only (a test checks this).

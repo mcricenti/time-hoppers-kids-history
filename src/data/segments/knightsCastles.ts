@@ -38,7 +38,7 @@ export const knightsCastlesSegment: HistorySegment = {
             {
               id: 'hs-drawbridge',
               x: 50,
-              y: 70,
+              y: 80,
               emoji: '🌉',
               label: 'The Drawbridge',
               detailAge8:
@@ -47,8 +47,8 @@ export const knightsCastlesSegment: HistorySegment = {
             },
             {
               id: 'hs-battlements',
-              x: 26,
-              y: 22,
+              x: 24,
+              y: 20,
               emoji: '🏹',
               label: 'The Battlements',
               detailAge8:
@@ -223,8 +223,8 @@ export const knightsCastlesSegment: HistorySegment = {
           hotspots: [
             {
               id: 'hs-wooden-sword',
-              x: 30,
-              y: 60,
+              x: 31,
+              y: 64,
               emoji: '🗡️',
               label: 'Wooden Swords',
               detailAge8:
@@ -401,7 +401,7 @@ export const knightsCastlesSegment: HistorySegment = {
             {
               id: 'hs-anvil',
               x: 62,
-              y: 72,
+              y: 74,
               emoji: '🔨',
               label: 'The Anvil',
               detailAge8:

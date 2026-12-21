@@ -233,8 +233,8 @@ export const harrietTubmanSegment: HistorySegment = {
             },
             {
               id: 'hs-dipper',
-              x: 36,
-              y: 18,
+              x: 45,
+              y: 33,
               emoji: '🥄',
               label: 'The Big Dipper',
               detailAge8:

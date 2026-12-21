@@ -37,8 +37,8 @@ export const lewisClarkSegment: HistorySegment = {
           hotspots: [
             {
               id: 'hs-keelboat',
-              x: 46,
-              y: 56,
+              x: 48,
+              y: 68,
               emoji: '🛶',
               label: 'The Keelboat',
               detailAge8:
@@ -47,8 +47,8 @@ export const lewisClarkSegment: HistorySegment = {
             },
             {
               id: 'hs-flag',
-              x: 52,
-              y: 22,
+              x: 55,
+              y: 20,
               emoji: '🇺🇸',
               label: 'The Flag',
               detailAge8:
@@ -223,8 +223,8 @@ export const lewisClarkSegment: HistorySegment = {
           hotspots: [
             {
               id: 'hs-prairie-dog',
-              x: 24,
-              y: 74,
+              x: 22,
+              y: 78,
               emoji: '🐿️',
               label: 'Prairie Dog Town',
               detailAge8:
@@ -233,8 +233,8 @@ export const lewisClarkSegment: HistorySegment = {
             },
             {
               id: 'hs-bison',
-              x: 70,
-              y: 46,
+              x: 76,
+              y: 47,
               emoji: '🦬',
               label: 'Bison Herds',
               detailAge8:
@@ -409,8 +409,8 @@ export const lewisClarkSegment: HistorySegment = {
           hotspots: [
             {
               id: 'hs-earth-lodge',
-              x: 74,
-              y: 50,
+              x: 72,
+              y: 56,
               emoji: '🛖',
               label: 'Earth Lodges',
               detailAge8:
@@ -596,7 +596,7 @@ export const lewisClarkSegment: HistorySegment = {
             {
               id: 'hs-peaks',
               x: 50,
-              y: 18,
+              y: 22,
               emoji: '🏔️',
               label: 'Snowy Peaks',
               detailAge8:
@@ -606,7 +606,7 @@ export const lewisClarkSegment: HistorySegment = {
             {
               id: 'hs-horses',
               x: 26,
-              y: 70,
+              y: 76,
               emoji: '🐎',
               label: 'Shoshone Horses',
               detailAge8:
@@ -762,8 +762,8 @@ export const lewisClarkSegment: HistorySegment = {
           hotspots: [
             {
               id: 'hs-waves',
-              x: 72,
-              y: 50,
+              x: 74,
+              y: 56,
               emoji: '🌊',
               label: 'The Pacific Ocean',
               detailAge8:
@@ -772,8 +772,8 @@ export const lewisClarkSegment: HistorySegment = {
             },
             {
               id: 'hs-whale',
-              x: 86,
-              y: 40,
+              x: 84,
+              y: 80,
               emoji: '🐋',
               label: 'A Whale',
               detailAge8:
