@@ -27,6 +27,7 @@ import { BOX_LABELS } from '../utils/srs';
 import { speak, stopSpeaking } from '../utils/speech';
 import { playCorrect, playFanfare, playTap, playTryAgain, unlockAudio } from '../utils/sound';
 import { getYouTubeEmbedUrl } from '../utils/video';
+import { writeAboutItUrl } from '../utils/writeAboutIt';
 
 type SessionStage = 'warmup' | 'story' | 'quiz' | 'celebrate';
 
@@ -1196,7 +1197,19 @@ export function SessionPlayer({
               )}
             </div>
 
-            <div style={{ marginTop: 26 }}>
+            <div style={{ marginTop: 26, display: 'flex', gap: 12, flexWrap: 'wrap', justifyContent: 'center' }}>
+              {!reviewOnly && mission && (
+                <a
+                  className="kid-btn soft"
+                  style={{ textDecoration: 'none' }}
+                  href={writeAboutItUrl(mission)}
+                  target="_blank"
+                  rel="noopener"
+                  onClick={stopSpeaking}
+                >
+                  <span>✍️ Write about it in RootSprout</span>
+                </a>
+              )}
               <button type="button" className="kid-btn gold" onClick={onExit}>
                 <span>Back to Adventure Map</span>
                 <ArrowRight size={20} />
