@@ -8,10 +8,10 @@ interface S {
 const DEPTHS = [0, 160, 400, 600, 880, 1020, 1139];
 const LAST = DEPTHS.length - 1;
 const LAYERS = [
-  { from: 0, to: 160, color: '#c98f4e', name: 'Clay' },
+  { from: 0, to: 160, color: '#c98f4e', name: 'Soil' },
   { from: 160, to: 400, color: '#e3bd74', name: 'Sand' },
-  { from: 400, to: 700, color: '#b08a5b', name: 'Gravel and sand' },
-  { from: 700, to: 1050, color: '#8f8577', name: 'Hard rock' },
+  { from: 400, to: 700, color: '#b08a5b', name: 'Deep sand' },
+  { from: 700, to: 1050, color: '#8f8577', name: 'Rock' },
 ];
 const toY = (feet: number) => 150 + feet * 0.168;
 
@@ -41,7 +41,7 @@ export const texasSim: SimDef<S> = {
         age5: 'The sand keeps falling in! They use mud to hold it up.',
       },
       { age8: '600 feet. That is taller than a 40-story building, but going down!', age5: 'We are so deep now! Keep going!' },
-      { age8: '880 feet. Now it is hard rock. The work is slow and tough.', age5: 'Hard rock! Push, drill, push!' },
+      { age8: '880 feet. Now the drill grinds into rock. The work is slow and tough.', age5: 'Hard rock! Push, drill, push!' },
       { age8: '1,020 feet. The ground starts to rumble. Get ready!', age5: 'Rumble, rumble! What is that sound?' },
       {
         age8: 'WHOOSH! At 1,139 feet, oil shot about 150 feet into the sky! Texas would never be the same.',
