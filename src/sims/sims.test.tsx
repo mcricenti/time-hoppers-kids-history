@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
+import { SIM_QUESTIONS } from '../data/fresh/simQuestions';
 import { SEGMENTS } from '../data/segments';
 import type { SimId } from '../types/history';
 import { fleschKincaidGrade } from '../utils/readability';
@@ -30,6 +31,10 @@ function draw(sim: AnySim, state: unknown): string {
 }
 
 describe('Play Lab simulations', () => {
+  it('has one memory question for every simulation', () => {
+    expect(Object.keys(SIM_QUESTIONS).sort()).toEqual([...IDS].sort());
+  });
+
   it('gives every world exactly one, on a story slide', () => {
     const placed = SEGMENTS.map((seg) => {
       const ids = seg.missions.flatMap((m) => m.slides.flatMap((s) => (s.simId ? [s.simId] : [])));

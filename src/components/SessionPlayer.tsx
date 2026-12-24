@@ -244,6 +244,11 @@ export function SessionPlayer({
         if (!getSlideSimId(slide)) {
           resumeMovieRef.current = true;
           setStage('try');
+        } else if (slide.simId) {
+          // The story was just read, so only say what to do in the simulation.
+          skipNextReadRef.current = true;
+          const { goal } = SIMS[slide.simId];
+          speak(`Now you try! ${isAge5 ? goal.age5 : goal.age8}`);
         }
         return;
       }

@@ -1,8 +1,11 @@
 import { useRef, useState, type PointerEvent } from 'react';
-import { ChevronLeft, ChevronRight, RotateCcw, Volume2 } from 'lucide-react';
+import { ArrowRight, ChevronLeft, ChevronRight, RotateCcw, Volume2 } from 'lucide-react';
 import type { AgeMode, SimId } from '../types/history';
 import { playCorrect, playTap } from '../utils/sound';
 import { speak } from '../utils/speech';
+import { getSimQuestion } from '../utils/freshQuestions';
+import { QuestionCard } from '../components/QuestionCard';
+import { ReadAlong } from '../components/ReadAlong';
 import { H, W } from './art';
 import { SIMS } from './index';
 import { clamp, type SimAction } from './types';
@@ -15,6 +18,8 @@ interface HistorySimProps {
   autoNarrate: boolean;
   /** Called before the sim makes noise, so a story being read can stop first. */
   onInteract?: () => void;
+  /** End with one question from memory. Lessons ask it themselves once the scene is out of sight. */
+  askAtEnd?: boolean;
 }
 
 /** Finds the tappable part of the picture under a finger or mouse. */
@@ -24,12 +29,20 @@ function partAt(e: PointerEvent): string | null {
   return el.closest('[data-act]')?.getAttribute('data-act') ?? null;
 }
 
-export function HistorySim({ simId, ageMode, soundEnabled, autoNarrate, onInteract }: HistorySimProps) {
+export function HistorySim({
+  simId,
+  ageMode,
+  soundEnabled,
+  autoNarrate,
+  onInteract,
+  askAtEnd = false,
+}: HistorySimProps) {
   const sim = SIMS[simId];
   const words = ageMode === 'age5' ? 'age5' : 'age8';
   const [state, setState] = useState(sim.initial);
   // Once finished, keep the badge even if the child keeps playing.
   const [finished, setFinished] = useState(false);
+  const [asking, setAsking] = useState(false);
   // Several pointer events can land before React redraws, so play from the latest state.
   const latest = useRef(state);
   const dragging = useRef(false);
@@ -63,6 +76,26 @@ export function HistorySim({ simId, ageMode, soundEnabled, autoNarrate, onIntera
   };
 
   const { Scene } = sim;
+  const memoryQuestion = askAtEnd ? getSimQuestion(simId) : null;
+
+  if (asking && memoryQuestion) {
+    return (
+      <QuestionCard
+        question={memoryQuestion}
+        isAge5={ageMode === 'age5'}
+        soundEnabled={soundEnabled}
+        autoNarrate={autoNarrate}
+        tag={`🧠 One question from memory: ${sim.title}`}
+        missLine="Good try! Here is the answer."
+        onContinue={() => setAsking(false)}
+        onLookAgain={() => {
+          setAsking(false);
+          restart();
+        }}
+        lookAgainLabel="Play it again"
+      />
+    );
+  }
 
   return (
     <section className="sim-box" aria-label={sim.title}>
@@ -85,7 +118,9 @@ export function HistorySim({ simId, ageMode, soundEnabled, autoNarrate, onIntera
           <RotateCcw size={20} />
         </button>
       </div>
-      <p className="sim-goal">{sim.goal[words]}</p>
+      <p className="sim-goal">
+        <ReadAlong text={sim.goal[words]} />
+      </p>
 
       <svg
         viewBox={`0 0 ${W} ${H}`}
@@ -123,7 +158,9 @@ export function HistorySim({ simId, ageMode, soundEnabled, autoNarrate, onIntera
 
       <div className="sim-caption" aria-live="polite">
         {finished && <strong className="sim-done">⭐ {sim.doneLabel}</strong>}
-        <span>{caption}</span>
+        <span>
+          <ReadAlong text={caption} />
+        </span>
       </div>
 
       <div className="sim-controls">
@@ -174,6 +211,20 @@ export function HistorySim({ simId, ageMode, soundEnabled, autoNarrate, onIntera
               <span>{c.label}</span>
             </button>
           ),
+        )}
+        {finished && memoryQuestion && (
+          <button
+            type="button"
+            className="kid-btn gold"
+            onClick={() => {
+              playTap(soundEnabled);
+              onInteract?.();
+              setAsking(true);
+            }}
+          >
+            <span>🧠 One last question!</span>
+            <ArrowRight size={20} />
+          </button>
         )}
         {finished && (
           <button type="button" className="kid-btn soft" onClick={restart}>

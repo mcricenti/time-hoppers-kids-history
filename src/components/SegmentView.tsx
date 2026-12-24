@@ -122,6 +122,7 @@ export function SegmentView({
               soundEnabled={soundEnabled}
               autoNarrate={autoNarrate}
               onInteract={stopSpeaking}
+              askAtEnd
             />
           )}
         </section>
