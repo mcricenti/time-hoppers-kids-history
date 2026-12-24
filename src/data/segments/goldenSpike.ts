@@ -84,6 +84,7 @@ export const goldenSpikeSegment: HistorySegment = {
           title: 'Two Teams',
           illustrationId: 'rail-sacramento',
           cameraFocus: 'center-zoom',
+          simId: 'rail-meet-in-the-middle',
           textAge8:
             'One company was the Central Pacific. It started in Sacramento, California, and built east. The other was the Union Pacific. It started near Omaha, Nebraska, and built west. The two teams built toward each other. Their tracks would meet in the middle.',
           textAge5:

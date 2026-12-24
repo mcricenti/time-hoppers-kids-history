@@ -273,31 +273,6 @@ export function InteractiveWidget({
       );
     }
 
-    case 'titanic-iceberg-depth':
-      return (
-        <div className="widget-box">
-          <div className="widget-title">🧊 Iceberg X-Ray Vision!</div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap' }}>
-            <button
-              type="button"
-              className={`kid-btn ${toggled ? 'gold' : ''}`}
-              style={{ minHeight: 46 }}
-              onClick={() => {
-                playTap(soundEnabled);
-                setToggled((v) => !v);
-              }}
-            >
-              {toggled ? '🌊 Looking Underwater (90%!)' : '👀 Tap to Peek Underwater!'}
-            </button>
-            <div style={{ flex: 1, minWidth: 200, fontWeight: 800, fontSize: '0.93rem' }}>
-              {toggled
-                ? 'WHOA! 90% of an iceberg hides underwater like a giant shelf of solid ice rock!'
-                : 'Above the dark waves, lookouts could only see the top 10% tip of the iceberg.'}
-            </div>
-          </div>
-        </div>
-      );
-
     case 'titanic-compartments':
       return (
         <div className="widget-box">
@@ -519,31 +494,6 @@ export function InteractiveWidget({
         </div>
       );
     }
-
-    case 'egypt-wet-sand-lab':
-      return (
-        <div className="widget-box">
-          <div className="widget-title">🪣 Pyramid Builder Physics Lab!</div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
-            <button
-              type="button"
-              className={`kid-btn ${toggled ? 'green' : 'gold'}`}
-              style={{ minHeight: 46 }}
-              onClick={() => {
-                playTap(soundEnabled);
-                setToggled((v) => !v);
-              }}
-            >
-              {toggled ? '💧 Wet Sand: Smooth Glide!' : '🏜️ Dry Sand: Pour Water!'}
-            </button>
-            <div style={{ flex: 1, minWidth: 200, fontWeight: 800, fontSize: '0.92rem' }}>
-              {toggled
-                ? 'SPLASH! Wet sand packs firm and cuts friction in HALF — only half as many pullers needed!'
-                : 'On dry desert sand, loose sand piles up in front of the wooden sled runners and gets stuck.'}
-            </div>
-          </div>
-        </div>
-      );
 
     case 'egypt-canopic-cats': {
       const treasures = [

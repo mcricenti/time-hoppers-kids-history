@@ -180,6 +180,8 @@ export function App() {
         <SegmentView
           segment={selectedSegment}
           profile={activeProfile}
+          soundEnabled={state.settings.soundEnabled}
+          autoNarrate={state.settings.autoNarrate}
           onBack={() => setRoute({ type: 'home' })}
           onStartMission={(missionId) =>
             setRoute({ type: 'session', segmentId: selectedSegment.id, missionId })

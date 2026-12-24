@@ -220,6 +220,7 @@ export const harrietTubmanSegment: HistorySegment = {
           title: 'Following the North Star',
           illustrationId: 'tubman-north-star',
           cameraFocus: 'wide',
+          simId: 'tubman-north-star-walk',
           hotspots: [
             {
               id: 'hs-north-star',

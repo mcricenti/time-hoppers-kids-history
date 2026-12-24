@@ -445,6 +445,7 @@ export const incaSegment: HistorySegment = {
           title: 'Count Like a Knot Keeper',
           illustrationId: 'inca-quipu',
           cameraFocus: 'center-zoom',
+          simId: 'inca-quipu-knots',
           widgetId: 'inca-quipu-counter',
           textAge8:
             'Quipus used a base-ten system, just like our numbers. Knots in the lowest spot on a string counted ones. Knots higher up counted tens. Even higher knots counted hundreds. So four knots in the tens spot and two in the ones spot meant 42!',

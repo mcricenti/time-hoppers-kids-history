@@ -258,6 +258,7 @@ export const ancientChinaSegment: HistorySegment = {
           title: 'Send a Smoke Signal!',
           illustrationId: 'china-greatwall',
           cameraFocus: 'top',
+          simId: 'china-beacon-fires',
           widgetId: 'china-wall-signals',
           textAge8:
             'How did guards share news with no phones? They used smoke and fire! In the day, they made tall clouds of smoke. At night, they lit bright fires. The next tower saw the signal and passed it on. A message could travel a long way.',

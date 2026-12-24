@@ -94,6 +94,7 @@ export const knightsCastlesSegment: HistorySegment = {
           title: 'Years of Hard Work',
           illustrationId: 'knight-castle',
           cameraFocus: 'right',
+          simId: 'knight-castle-builder',
           textAge8:
             'Building a stone castle took years. Hundreds of workers helped. Masons cut and stacked stones. Carpenters built wooden frames. Some walls were more than 3 meters (10 feet) thick! The White Tower in London was started around 1078. It still stands today.',
           textAge5:

@@ -429,7 +429,7 @@ export const ancientEgyptSegment: HistorySegment = {
           title: 'Test the Wet-Sand Sled Trick!',
           illustrationId: 'egypt-pyramids',
           cameraFocus: 'right',
-          widgetId: 'egypt-wet-sand-lab',
+          simId: 'egypt-pyramid-pull',
           vocab: {
             term: 'Friction',
             pronunciation: 'FRIK-shun',
