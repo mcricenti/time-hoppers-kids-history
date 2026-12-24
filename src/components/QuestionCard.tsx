@@ -68,6 +68,9 @@ export function QuestionCard({
   const [matchedIds, setMatchedIds] = useState<string[]>([]);
   const [wrongFlash, setWrongFlash] = useState<string | null>(null);
   const [hadSlip, setHadSlip] = useState(false);
+  // Little fingers double-tap. Ignore taps for a moment after new buttons appear under them.
+  const freshSince = useRef(Date.now());
+  const tooSoon = () => Date.now() - freshSince.current < 450;
   const choicesRef = useRef<HTMLDivElement | null>(null);
 
   const prompt = isAge5 ? question.promptAge5 : question.promptAge8;
@@ -90,12 +93,20 @@ export function QuestionCard({
   }, [showChoices]);
 
   const reveal = (withHint = false) => {
+    if (tooSoon()) return;
+    freshSince.current = Date.now();
     unlockAudio();
     playTap(soundEnabled);
     setShowChoices(true);
     if (withHint && hint) setShowHint(true);
     if (autoNarrate) speak(withHint && hint ? `${hint} ${revealLine}` : revealLine);
     else stopSpeaking();
+  };
+
+  const pick = (id: string, isCorrect: boolean) => {
+    if (tooSoon()) return;
+    setPickedId(id);
+    finish(isCorrect);
   };
 
   const finish = (isCorrect: boolean, slipped = false) => {
@@ -247,10 +258,7 @@ export function QuestionCard({
                       type="button"
                       className={optionClass(pickedId === opt.id, opt.id === question.correctOptionId)}
                       disabled={result !== null}
-                      onClick={() => {
-                        setPickedId(opt.id);
-                        finish(opt.id === question.correctOptionId);
-                      }}
+                      onClick={() => pick(opt.id, opt.id === question.correctOptionId)}
                     >
                       <span className="option-emoji">{opt.emoji}</span>
                       <span>
@@ -285,10 +293,7 @@ export function QuestionCard({
                   className={optionClass(pickedId === choice.id, choice.value === question.correctBool)}
                   style={{ justifyContent: 'center' }}
                   disabled={result !== null}
-                  onClick={() => {
-                    setPickedId(choice.id);
-                    finish(choice.value === question.correctBool);
-                  }}
+                  onClick={() => pick(choice.id, choice.value === question.correctBool)}
                 >
                   <span className="option-emoji">{choice.emoji}</span>
                   <span>{choice.label}</span>
@@ -336,9 +341,10 @@ export function QuestionCard({
                 <button
                   type="button"
                   className="kid-btn gold"
-                  onClick={() =>
-                    finish((question.orderItems ?? []).every((item, i) => order[i]?.id === item.id))
-                  }
+                  onClick={() => {
+                    if (tooSoon()) return;
+                    finish((question.orderItems ?? []).every((item, i) => order[i]?.id === item.id));
+                  }}
                 >
                   <CheckCircle size={20} />
                   <span>Check My Order!</span>
