@@ -431,6 +431,7 @@ export const americanRevolutionSegment: HistorySegment = {
           title: 'One if by Land, Two if by Sea',
           illustrationId: 'rev-midnight-ride',
           cameraFocus: 'left',
+          simId: 'rev-lantern-code',
           widgetId: 'rev-lantern-signal',
           textAge8:
             'Paul Revere was a silversmith in Boston. He set up a secret signal. One lantern in the church steeple meant the soldiers were going by land. Two lanterns meant they were crossing the river by boat. That night, two men hung two lanterns. The soldiers were going by water!',

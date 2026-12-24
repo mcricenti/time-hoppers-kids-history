@@ -84,6 +84,7 @@ export const dinosaursSegment: HistorySegment = {
           title: 'How a Bone Turns to Stone',
           illustrationId: 'dino-world',
           cameraFocus: 'bottom',
+          simId: 'dino-dig',
           textAge8:
             'How do we know dinosaurs were real? We find fossils! When an animal died, mud or sand could cover it. Over a very long time, more layers piled on top. Minerals in water slowly filled the bones. The bones turned into rock. That is a fossil.',
           textAge5:

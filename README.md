@@ -6,6 +6,7 @@ An iPad-friendly, 8–10 minute daily history app for two kids (ages **8** and *
 - **Two kid profiles:** Age 8 mode uses story text written at about a 3rd–4th grade reading level. Age 5 mode uses shorter, playful text.
 - **Read-aloud for both kids:** Story slides and quiz questions are read aloud automatically for both profiles. Parents can turn this off in Parent Corner. A chosen family voice is used when one is set up; otherwise the device's built-in voice reads.
 - **8–10 minute daily missions:** Each world has 5 daily chapters with storybook scenes, real photos, fun facts, and quizzes.
+- **Play Lab in every world:** One hands-on picture simulation per world, where what the child does changes what happens (pull stones on dry or damp sand, build an arch and take the wood away, follow the North Star). Open it from the world's page or inside the matching lesson. It reads aloud and works offline.
 - **Spaced repetition & mastery:** Each quiz card moves through review boxes (`1 → 3 → 7 → 14 → 30 days`). Due cards come back in a quick warm-up, and missed cards loop back before a badge is earned.
 - **Parent Corner:** Tap the gear icon and answer a grown-up math check (a new two-digit × one-digit problem each time; three misses pause it for 30 seconds). From there you can rename profiles, see mastery, switch read-aloud, add your own video link to any mission, and back up or restore progress.
 - **Backups:** Progress is saved in the browser. Use **Parent Corner → Save Backup File** now and then, and **Restore From Backup** on a new device.
@@ -46,6 +47,7 @@ Only videos that were checked to play the named video are included. Right now th
 
 ## Content checks
 - `src/data/segments/segments.test.ts` checks every world, mission, and quiz card.
+- `src/sims/sims.test.tsx` plays every Play Lab simulation from start to finish and checks its words and pictures.
 - `src/utils/readability.test.ts` keeps the age 8 story text at an average reading grade of 4.5 or lower.
 - `src/utils/freshQuestions.test.ts` checks that every card has three or more versions and every scene has its "You try!" question.
 - History facts were checked against sources such as NASA, the National Park Service, the British Titanic inquiry, and Lamar University's Spindletop museum.
@@ -54,6 +56,7 @@ Only videos that were checked to play the named video are included. Right now th
 1. Use the prompt in [docs/PROMPTS.md](docs/PROMPTS.md) to draft `src/data/segments/<topic>.ts`.
 2. Add it to `SEGMENTS` in `src/data/segments/index.ts`.
    Newer worlds keep their tap-through widgets as data in `src/data/widgets/`, and their storybook scenes as SVG in `art/scenes/` (rendered to `public/scenes/*.jpg`). Real photos and their credits go in `src/data/missionEnrichments.ts`, and every picture must also be listed in `public/sw.js`.
+   Give the world a Play Lab simulation: add one file in `src/sims/` (copy a small one like `texas.tsx`), register it in `src/sims/index.ts`, name it in a slide's `simId`, and add a play-through to `src/sims/demos.fixture.ts`. The pictures are drawn in code, so nothing goes in `public/sw.js`.
 3. Run `npm test` and fix anything it flags (reading level, card ids, and so on).
 4. Add `src/data/fresh/<topic>.ts` with one new question for each pick-one or Fact or Fib card and a "You try!" for each scene, register it in `src/data/fresh/index.ts`, and add its simulation's memory question to `src/data/fresh/simQuestions.ts`. The tests say which cards or scenes still need one.
 

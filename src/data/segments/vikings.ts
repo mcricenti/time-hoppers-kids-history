@@ -587,6 +587,7 @@ export const vikingsSegment: HistorySegment = {
           title: 'Sailing West',
           illustrationId: 'vikings-explorers',
           cameraFocus: 'wide',
+          simId: 'vikings-sail-west',
           hotspots: [
             {
               id: 'hs-houses',

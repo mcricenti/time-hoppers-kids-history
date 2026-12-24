@@ -1,11 +1,18 @@
-import { ArrowLeft, Play, RotateCcw, CheckCircle2 } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { ArrowLeft, Gamepad2, Play, RotateCcw, CheckCircle2 } from 'lucide-react';
 import type { ChildProfile, HistorySegment } from '../types/history';
 import { getSegmentMastery } from '../utils/srs';
 import { SceneIllustration } from './SceneIllustration';
+import { HistorySim } from '../sims/HistorySim';
+import { getWorldSim } from '../sims';
+import { speak, stopSpeaking } from '../utils/speech';
+import { unlockAudio } from '../utils/sound';
 
 interface SegmentViewProps {
   segment: HistorySegment;
   profile: ChildProfile;
+  soundEnabled: boolean;
+  autoNarrate: boolean;
   onBack: () => void;
   onStartMission: (missionId: string) => void;
   onStartSegmentReview: () => void;
@@ -14,11 +21,25 @@ interface SegmentViewProps {
 export function SegmentView({
   segment,
   profile,
+  soundEnabled,
+  autoNarrate,
   onBack,
   onStartMission,
   onStartSegmentReview,
 }: SegmentViewProps) {
   const mastery = getSegmentMastery(segment, profile.reviews);
+  const sim = getWorldSim(segment);
+  const [simOpen, setSimOpen] = useState(false);
+
+  useEffect(() => stopSpeaking, []);
+
+  const toggleSim = () => {
+    if (!sim) return;
+    unlockAudio();
+    if (simOpen) stopSpeaking();
+    else if (autoNarrate) speak(profile.ageMode === 'age5' ? sim.goal.age5 : sim.goal.age8);
+    setSimOpen(!simOpen);
+  };
 
   return (
     <main>
@@ -83,6 +104,29 @@ export function SegmentView({
         </div>
       </section>
 
+      {sim && (
+        <section className="play-lab">
+          <button
+            type="button"
+            className={`kid-btn ${simOpen ? 'soft' : 'gold'} play-lab-btn`}
+            aria-expanded={simOpen}
+            onClick={toggleSim}
+          >
+            <Gamepad2 size={24} />
+            <span>{simOpen ? 'Close the Play Lab' : `Play Lab: ${sim.title}`}</span>
+          </button>
+          {simOpen && (
+            <HistorySim
+              simId={sim.id}
+              ageMode={profile.ageMode}
+              soundEnabled={soundEnabled}
+              autoNarrate={autoNarrate}
+              onInteract={stopSpeaking}
+            />
+          )}
+        </section>
+      )}
+
       <div className="section-head">
         <h2>🗺️ 5-Day Mission Path (~8–10 mins each)</h2>
       </div>
@@ -109,6 +153,11 @@ export function SegmentView({
                     {mission.locationLabel ? ` • 📍 ${mission.locationLabel}` : ''}
                   </div>
                   <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 6 }}>
+                    {mission.slides.some((slide) => slide.simId) && (
+                      <span className="pill-tab" style={{ minHeight: 26, padding: '2px 9px', fontSize: '0.75rem', cursor: 'default' }}>
+                        🎮 Play Lab
+                      </span>
+                    )}
                     {mission.historicalPhotos && mission.historicalPhotos.length > 0 && (
                       <span className="pill-tab" style={{ minHeight: 26, padding: '2px 9px', fontSize: '0.75rem', cursor: 'default' }}>
                         📸 Real Photo

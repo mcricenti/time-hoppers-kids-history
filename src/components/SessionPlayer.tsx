@@ -14,9 +14,12 @@ import type {
   HistorySegment,
   Mission,
   QuizQuestion,
+  StorySlide,
 } from '../types/history';
 import { SceneIllustration } from './SceneIllustration';
 import { InteractiveWidget } from './InteractiveWidget';
+import { HistorySim } from '../sims/HistorySim';
+import { SIMS } from '../sims';
 import { ConfettiBurst } from './ConfettiBurst';
 import { QuestionCard } from './QuestionCard';
 import { ReadAlong } from './ReadAlong';
@@ -55,6 +58,14 @@ function shuffleArray<T>(items: T[]): T[] {
   return copy;
 }
 
+/** The story text, then what to do in the Play Lab when the slide has one. */
+function getSlideReadAloud(slide: StorySlide, isAge5: boolean): string {
+  const story = `${slide.title}. ${isAge5 ? slide.textAge5 : slide.textAge8}`;
+  if (!slide.simId) return story;
+  const { goal } = SIMS[slide.simId];
+  return `${story} Now you try! ${isAge5 ? goal.age5 : goal.age8}`;
+}
+
 export function SessionPlayer({
   profile,
   segment,
@@ -91,6 +102,8 @@ export function SessionPlayer({
   const [isSpeaking, setIsSpeaking] = useState(false);
   const miniMovieRef = useRef(false);
   const fallbackTimerRef = useRef<number | null>(null);
+  /** Set when a child starts playing a sim mid-movie, so the slide isn't read over the sim. */
+  const skipNextReadRef = useRef(false);
   const [showVideoModal, setShowVideoModal] = useState(false);
 
   // Quiz & Warm-up queue state
@@ -149,11 +162,15 @@ export function SessionPlayer({
   // Auto-read slides for both kids (when not in continuous mini-movie mode)
   useEffect(() => {
     if (stage !== 'story' || !mission || miniMoviePlaying) return;
+    if (skipNextReadRef.current) {
+      skipNextReadRef.current = false;
+      return;
+    }
     if (autoNarrate) {
       const slide = mission.slides[slideIndex];
       if (slide) {
         setIsSpeaking(true);
-        speak(`${slide.title}. ${isAge5 ? slide.textAge5 : slide.textAge8}`, {
+        speak(getSlideReadAloud(slide, isAge5), {
           onEnd: () => setIsSpeaking(false),
           onError: () => setIsSpeaking(false),
         });
@@ -252,6 +269,12 @@ export function SessionPlayer({
         setIsSpeaking(false);
       },
     });
+  };
+
+  const stopStoryForSim = () => {
+    unlockAudio();
+    if (miniMovieRef.current) skipNextReadRef.current = true;
+    if (miniMovieRef.current || isSpeaking) stopAllNarration();
   };
 
   const toggleMiniMovie = () => {
@@ -634,6 +657,17 @@ export function SessionPlayer({
               </div>
             </div>
 
+            {currentSlide.simId && (
+              <HistorySim
+                key={currentSlide.id}
+                simId={currentSlide.simId}
+                ageMode={profile.ageMode}
+                soundEnabled={soundEnabled}
+                autoNarrate={autoNarrate}
+                onInteract={stopStoryForSim}
+              />
+            )}
+
             {currentSlide.widgetId && (
               <InteractiveWidget
                 widgetId={currentSlide.widgetId}
@@ -748,9 +782,8 @@ export function SessionPlayer({
                 onClick={() => {
                   unlockAudio();
                   stopAllNarration();
-                  const txt = isAge5 ? currentSlide.textAge5 : currentSlide.textAge8;
                   setIsSpeaking(true);
-                  speak(`${currentSlide.title}. ${txt}`, {
+                  speak(getSlideReadAloud(currentSlide, isAge5), {
                     onEnd: () => setIsSpeaking(false),
                     onError: () => setIsSpeaking(false),
                   });

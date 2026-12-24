@@ -759,6 +759,7 @@ export const lewisClarkSegment: HistorySegment = {
           title: 'O! the Joy!',
           illustrationId: 'lc-pacific',
           cameraFocus: 'wide',
+          simId: 'lc-map-maker',
           hotspots: [
             {
               id: 'hs-waves',

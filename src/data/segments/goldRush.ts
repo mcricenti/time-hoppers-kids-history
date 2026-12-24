@@ -388,6 +388,7 @@ export const goldRushSegment: HistorySegment = {
           title: 'Swirl, Swirl, Swirl',
           illustrationId: 'gold-panning',
           cameraFocus: 'wide',
+          simId: 'gold-pan-swirl',
           hotspots: [
             {
               id: 'hs-pan',

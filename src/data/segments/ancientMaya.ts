@@ -255,6 +255,7 @@ export const ancientMayaSegment: HistorySegment = {
           title: 'A Pyramid Calendar',
           illustrationId: 'maya-pyramid',
           cameraFocus: 'left',
+          simId: 'maya-snake-shadow',
           widgetId: 'maya-pyramid-tour',
           textAge8:
             'At Chichén Itzá stands a pyramid called El Castillo. It has four stairways with 91 steps each. Add one more step at the top, and you get 365. That is the number of days in a year! Twice a year, the sun makes a shadow that looks like a snake sliding down the stairs.',
