@@ -9,6 +9,11 @@ An iPad-friendly, 8–10 minute daily history app for two kids (ages **8** and *
 - **Spaced repetition & mastery:** Each quiz card moves through review boxes (`1 → 3 → 7 → 14 → 30 days`). Due cards come back in a quick warm-up, and missed cards loop back before a badge is earned.
 - **Parent Corner:** Tap the gear icon and answer a grown-up math check (a new two-digit × one-digit problem each time; three misses pause it for 30 seconds). From there you can rename profiles, see mastery, switch read-aloud, add your own video link to any mission, and back up or restore progress.
 - **Backups:** Progress is saved in the browser. Use **Parent Corner → Save Backup File** now and then, and **Restore From Backup** on a new device.
+- **Small steps:** After each story scene comes one quick "You try!" question about that idea, before the next scene. These are practice and never change a review card.
+- **Answer first, then choices:** Every question hides its choices until the child has said or typed an answer. Typed answers are never saved or sent anywhere.
+- **Fresh questions:** Every fact can be asked at least three ways, and each review or replay moves on to the next one (`src/utils/freshQuestions.ts`).
+- **Mastery takes days:** A right answer moves a card up only when it is new or its review day has come. Replaying a chapter early is extra practice. A miss always brings the card back tomorrow.
+- **Words light up** as they are read aloud. With a family voice, or a device voice that doesn't report each word, the timing is an estimate.
 - **Works offline:** After the first visit, the storybook pictures and app files are saved so missions work in the car. Videos still need internet.
 - **Accessible:** Pinch-zoom works, the device's Reduce Motion setting is honored, and keyboard focus is visible.
 - **iPad Home Screen ready:** In Safari, tap **Share → Add to Home Screen** for a full-screen app. This also helps Safari keep saved progress.
@@ -42,6 +47,7 @@ Only videos that were checked to play the named video are included. Right now th
 ## Content checks
 - `src/data/segments/segments.test.ts` checks every world, mission, and quiz card.
 - `src/utils/readability.test.ts` keeps the age 8 story text at an average reading grade of 4.5 or lower.
+- `src/utils/freshQuestions.test.ts` checks that every card has three or more versions and every scene has its "You try!" question.
 - History facts were checked against sources such as NASA, the National Park Service, the British Titanic inquiry, and Lamar University's Spindletop museum.
 
 ## Adding a new history world
@@ -49,6 +55,7 @@ Only videos that were checked to play the named video are included. Right now th
 2. Add it to `SEGMENTS` in `src/data/segments/index.ts`.
    Newer worlds keep their tap-through widgets as data in `src/data/widgets/`, and their storybook scenes as SVG in `art/scenes/` (rendered to `public/scenes/*.jpg`). Real photos and their credits go in `src/data/missionEnrichments.ts`, and every picture must also be listed in `public/sw.js`.
 3. Run `npm test` and fix anything it flags (reading level, card ids, and so on).
+4. Add `src/data/fresh/<topic>.ts` with one new question for each pick-one or Fact or Fib card and a "You try!" for each scene, register it in `src/data/fresh/index.ts`, and add its simulation's memory question to `src/data/fresh/simQuestions.ts`. The tests say which cards or scenes still need one.
 
 ## Local development
 ```bash

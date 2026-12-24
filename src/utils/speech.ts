@@ -3,12 +3,25 @@ import {
   playWithFamilyVoice,
   stopFamilyVoiceAudio,
 } from './familyVoice';
+import {
+  cleanTextForSpeech,
+  endReading,
+  estimateReadingMs,
+  estimateWordIndex,
+  getReading,
+  setReadingWord,
+  startReading,
+  wordIndexAtChar,
+} from './readAlong';
+
+export { cleanTextForSpeech };
 
 let cachedVoices: SpeechSynthesisVoice[] = [];
 let voicesListenerAttached = false;
 /** Module-level reference prevents Chrome & Safari from garbage-collecting utterances mid-speech. */
 let activeUtterance: SpeechSynthesisUtterance | null = null;
 let keepAliveTimer: number | null = null;
+let wordTimer: ReturnType<typeof setInterval> | null = null;
 let lastSpeechStatus = 'idle';
 
 export function isSpeechSupported(): boolean {
@@ -28,6 +41,50 @@ function clearKeepAlive(): void {
     window.clearInterval(keepAliveTimer);
     keepAliveTimer = null;
   }
+}
+
+function clearWordTimer(): void {
+  if (wordTimer !== null) {
+    clearInterval(wordTimer);
+    wordTimer = null;
+  }
+}
+
+/**
+ * Lights up each word as the device's voice says it. Most voices report every word;
+ * for one that doesn't, the word is estimated from the time since the voice started.
+ */
+function followUtterance(utterance: SpeechSynthesisUtterance, cleaned: string, ticket: string[]): void {
+  let reported = false;
+
+  const onStart = () => {
+    clearWordTimer();
+    setReadingWord(ticket, 0);
+    const startedAt = Date.now();
+    const totalMs = estimateReadingMs(ticket, utterance.rate || 1);
+    wordTimer = setInterval(() => {
+      const elapsed = Date.now() - startedAt;
+      // Give the voice a moment to report its first words before guessing.
+      if (reported || elapsed < 700) return;
+      setReadingWord(ticket, estimateWordIndex(ticket, elapsed / totalMs));
+    }, 90);
+  };
+
+  utterance.addEventListener?.('start', onStart);
+  utterance.addEventListener?.('boundary', (ev) => {
+    if (ev.name && ev.name !== 'word') return;
+    // Some voices report only the very start; that alone isn't following along.
+    if (ev.charIndex > 0) reported = true;
+    setReadingWord(ticket, wordIndexAtChar(cleaned, ev.charIndex));
+  });
+  const stop = () => {
+    // A cancelled voice can finish after the next one starts, so only touch our own reading.
+    if (getReading()?.words !== ticket) return;
+    clearWordTimer();
+    endReading(ticket);
+  };
+  utterance.addEventListener?.('end', stop);
+  utterance.addEventListener?.('error', stop);
 }
 
 function ensureVoicesLoaded(): SpeechSynthesisVoice[] {
@@ -62,6 +119,8 @@ export function getSpeechDebugInfo(): { supported: boolean; voiceCount: number; 
 export function stopSpeaking(): void {
   stopFamilyVoiceAudio();
   clearKeepAlive();
+  clearWordTimer();
+  endReading();
   activeUtterance = null;
   if (!isSpeechSupported()) return;
   try {
@@ -92,16 +151,6 @@ function pickDesktopEnglishVoice(): SpeechSynthesisVoice | null {
   if (preferred) return preferred;
 
   return pool.find((v) => v.lang.toLowerCase().startsWith('en-us')) ?? pool[0];
-}
-
-/** Strips markdown/symbol clutter so TTS reads sentences naturally for kids. */
-export function cleanTextForSpeech(raw: string): string {
-  return raw
-    .replace(/[`*_~]/g, '')
-    .replace(/•/g, ' dot ')
-    .replace(/—/g, ', ')
-    .replace(/\s+/g, ' ')
-    .trim();
 }
 
 /**
@@ -138,6 +187,7 @@ export function speak(
   }
 
   stopSpeaking();
+  const ticket = startReading(cleaned);
 
   const familyVoice = getSelectedFamilyVoice();
   if (familyVoice && familyVoice.provider !== 'browser') {
@@ -147,8 +197,10 @@ export function speak(
       onStart: () => {
         lastSpeechStatus = 'speaking-family-voice';
       },
+      onProgress: (fraction) => setReadingWord(ticket, estimateWordIndex(ticket, fraction)),
       onEnd: () => {
         lastSpeechStatus = 'done';
+        endReading(ticket);
         options?.onEnd?.();
       },
       onFallback: () => {
@@ -157,10 +209,12 @@ export function speak(
           const utt = new SpeechSynthesisUtterance(cleaned);
           utt.lang = 'en-US';
           utt.rate = options?.rate ?? 0.95;
+          followUtterance(utt, cleaned, ticket);
           utt.onend = () => options?.onEnd?.();
           utt.onerror = () => options?.onError?.();
           window.speechSynthesis.speak(utt);
         } catch {
+          endReading(ticket);
           options?.onError?.();
         }
       },
@@ -188,6 +242,7 @@ export function speak(
 
     activeUtterance = utterance;
     lastSpeechStatus = 'queued';
+    followUtterance(utterance, cleaned, ticket);
 
     let finished = false;
     const finish = (isError: boolean, reason: string) => {
@@ -221,6 +276,7 @@ export function speak(
     window.speechSynthesis.speak(utterance);
   } catch (err) {
     clearKeepAlive();
+    endReading(ticket);
     activeUtterance = null;
     lastSpeechStatus = `exception:${err instanceof Error ? err.name : 'err'}`;
     options?.onError?.();

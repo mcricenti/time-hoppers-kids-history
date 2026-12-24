@@ -11,6 +11,7 @@ import {
   saveAppState,
 } from './utils/storage';
 import { findQuestionsForCardIds, getDueCardIds, recordCardAnswer } from './utils/srs';
+import { pickVersion, timesAnswered } from './utils/freshQuestions';
 import { playCorrect, unlockAudio } from './utils/sound';
 import { TopBar } from './components/TopBar';
 import { HomeView } from './components/HomeView';
@@ -136,7 +137,14 @@ export function App() {
       ? findQuestionsForCardIds(
           SEGMENTS,
           getDueCardIds(activeProfile.reviews, route.segmentId).slice(0, 5),
-        )
+        ).map((item) => ({
+          ...item,
+          // Ask each fact a different way at every review.
+          question: pickVersion(
+            item.question,
+            timesAnswered(activeProfile.reviews[item.question.cardId]),
+          ),
+        }))
       : [];
 
   return (
