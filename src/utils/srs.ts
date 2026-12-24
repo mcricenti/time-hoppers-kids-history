@@ -33,9 +33,31 @@ export function addDays(dateStr: string, days: number): string {
   return getLocalDateString(dt);
 }
 
+/** True when a right answer can move this card up: it is brand new, or its review day has come. */
+export function isReadyToCount(
+  review: CardReviewState | undefined,
+  todayStr: string = getLocalDateString(),
+): boolean {
+  return !review || review.nextReviewDate <= todayStr;
+}
+
+/** "tomorrow" or "Monday, December 28", for telling a child when a card counts again. */
+export function formatReviewDay(dateStr: string, todayStr: string = getLocalDateString()): string {
+  if (dateStr <= addDays(todayStr, 1)) return 'tomorrow';
+  const [y, m, d] = dateStr.split('-').map(Number);
+  return `on ${new Date(y, m - 1, d).toLocaleDateString('en-US', {
+    weekday: 'long',
+    month: 'long',
+    day: 'numeric',
+  })}`;
+}
+
 /**
  * Updates a child's Leitner review record after answering a card.
- * - First-try Correct (`isRetry = false`): advances box up to 5 (Mastered), schedules next review by box interval.
+ * - First-try Correct (`isRetry = false`) on a new or due card: advances box up to 5 (Mastered),
+ *   schedules next review by box interval.
+ * - First-try Correct on a card that is NOT due yet (replaying a chapter): practice only. The box and
+ *   review date stay put, so mastery can only be earned by remembering over days.
  * - Remediated Retry Correct (`isRetry = true`): keeps card in Box 1 (due tomorrow) so missed facts get reinforced tomorrow!
  * - Incorrect: resets to box 1, schedules review for tomorrow (+1 day).
  */
@@ -50,6 +72,13 @@ export function recordCardAnswer(
 ): Record<string, CardReviewState> {
   const existing = reviews[cardId];
   const currentBox: LeitnerBox = existing?.box ?? 1;
+
+  if (existing && isCorrect && !isRetry && !isReadyToCount(existing, todayStr)) {
+    return {
+      ...reviews,
+      [cardId]: { ...existing, correctCount: existing.correctCount + 1, lastReviewedAt: nowIso },
+    };
+  }
 
   let nextBox: LeitnerBox;
   if (!isCorrect) {

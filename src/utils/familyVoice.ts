@@ -17,6 +17,7 @@ let activeAudio: HTMLAudioElement | null = null;
 // over the next screen.
 let playbackGeneration = 0;
 let pendingRequest: AbortController | null = null;
+let progressTimer: ReturnType<typeof setInterval> | null = null;
 
 export function getSelectedFamilyVoice(): FamilyVoiceProfile | null {
   if (typeof window === 'undefined') return null;
@@ -98,8 +99,16 @@ export async function syncFamilyVoicesFromGoogle(): Promise<{
   };
 }
 
+function clearProgressTimer(): void {
+  if (progressTimer !== null) {
+    clearInterval(progressTimer);
+    progressTimer = null;
+  }
+}
+
 export function stopFamilyVoiceAudio(): void {
   playbackGeneration += 1;
+  clearProgressTimer();
   if (pendingRequest) {
     pendingRequest.abort();
     pendingRequest = null;
@@ -120,6 +129,8 @@ export async function playWithFamilyVoice(
   options?: {
     rate?: number;
     onStart?: () => void;
+    /** How far through the clip we are, from 0 to 1. */
+    onProgress?: (fraction: number) => void;
     onEnd?: () => void;
     onFallback?: () => void;
   },
@@ -175,12 +186,22 @@ export async function playWithFamilyVoice(
     const audio = new Audio(audioSrc);
     audio.playbackRate = options?.rate ? Math.min(1.3, Math.max(0.7, options.rate)) : 1;
     activeAudio = audio;
-    audio.onplay = () => options?.onStart?.();
+    audio.onplay = () => {
+      options?.onStart?.();
+      if (!options?.onProgress) return;
+      clearProgressTimer();
+      progressTimer = setInterval(() => {
+        if (activeAudio !== audio || !(audio.duration > 0)) return;
+        options.onProgress?.(audio.currentTime / audio.duration);
+      }, 90);
+    };
     audio.onended = () => {
+      clearProgressTimer();
       if (activeAudio === audio) activeAudio = null;
       options?.onEnd?.();
     };
     audio.onerror = () => {
+      clearProgressTimer();
       if (activeAudio === audio) activeAudio = null;
       options?.onFallback?.();
     };

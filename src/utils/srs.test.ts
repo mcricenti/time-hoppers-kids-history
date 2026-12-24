@@ -2,8 +2,10 @@ import { describe, expect, it } from 'vitest';
 import {
   addDays,
   findQuestionsForCardIds,
+  formatReviewDay,
   getDueCardIds,
   getSegmentMastery,
+  isReadyToCount,
   recordCardAnswer,
 } from './srs';
 import { cleanTextForSpeech } from './speech';
@@ -81,6 +83,53 @@ describe('Spaced Repetition System (Leitner)', () => {
     expect(reviews.c1.box).toBe(5);
     reviews = recordCardAnswer(reviews, 'c1', 'mock', true, '2027-02-03');
     expect(reviews.c1.box).toBe(5);
+  });
+
+  it('does not let replays before the review day build mastery', () => {
+    let reviews: Record<string, CardReviewState> = {};
+
+    // Three plays of the same chapter on one day: only the first one counts.
+    for (let i = 0; i < 3; i += 1) {
+      reviews = recordCardAnswer(reviews, 'c1', 'mock', true, '2026-12-11');
+    }
+    expect(reviews.c1.box).toBe(2);
+    expect(reviews.c1.nextReviewDate).toBe('2026-12-14');
+    expect(reviews.c1.correctCount).toBe(3);
+
+    // The day before it is due still doesn't count; the due day does.
+    reviews = recordCardAnswer(reviews, 'c1', 'mock', true, '2026-12-13');
+    expect(reviews.c1.box).toBe(2);
+    reviews = recordCardAnswer(reviews, 'c1', 'mock', true, '2026-12-14');
+    expect(reviews.c1.box).toBe(3);
+  });
+
+  it('keeps cards that were already mastered when a chapter is replayed', () => {
+    const mastered: CardReviewState = {
+      cardId: 'c1',
+      segmentId: 'mock',
+      box: 5,
+      nextReviewDate: '2027-01-10',
+      correctCount: 4,
+      wrongCount: 0,
+      lastReviewedAt: '2026-12-11T10:00:00Z',
+    };
+    const after = recordCardAnswer({ c1: mastered }, 'c1', 'mock', true, '2026-12-24');
+    expect(after.c1.box).toBe(5);
+    expect(after.c1.nextReviewDate).toBe('2027-01-10');
+
+    // Forgetting still brings a card back tomorrow, due or not.
+    const missed = recordCardAnswer({ c1: mastered }, 'c1', 'mock', false, '2026-12-24');
+    expect(missed.c1.box).toBe(1);
+    expect(missed.c1.nextReviewDate).toBe('2026-12-25');
+  });
+
+  it('knows when a card is ready to count and says the day in words', () => {
+    expect(isReadyToCount(undefined, '2026-12-24')).toBe(true);
+    const review = { nextReviewDate: '2026-12-28' } as CardReviewState;
+    expect(isReadyToCount(review, '2026-12-27')).toBe(false);
+    expect(isReadyToCount(review, '2026-12-28')).toBe(true);
+    expect(formatReviewDay('2026-12-25', '2026-12-24')).toBe('tomorrow');
+    expect(formatReviewDay('2026-12-28', '2026-12-24')).toBe('on Monday, December 28');
   });
 
   it('keeps remediated retry answers in box 1 (+1 day) after a miss in the same session', () => {
