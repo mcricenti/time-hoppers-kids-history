@@ -1,4 +1,4 @@
-import { useRef, useState, type PointerEvent } from 'react';
+import { useEffect, useRef, useState, type PointerEvent } from 'react';
 import { ArrowRight, ChevronLeft, ChevronRight, RotateCcw, Volume2 } from 'lucide-react';
 import type { AgeMode, SimId } from '../types/history';
 import { playCorrect, playTap } from '../utils/sound';
@@ -43,6 +43,8 @@ export function HistorySim({
   // Once finished, keep the badge even if the child keeps playing.
   const [finished, setFinished] = useState(false);
   const [asking, setAsking] = useState(false);
+  const boxRef = useRef<HTMLDivElement | null>(null);
+  const wasAsking = useRef(false);
   // Several pointer events can land before React redraws, so play from the latest state.
   const latest = useRef(state);
   const dragging = useRef(false);
@@ -75,30 +77,39 @@ export function HistorySim({
     if (autoNarrate) speak(sim.goal[words]);
   };
 
+  // The question is shorter than the picture, so without this it opens above the screen.
+  useEffect(() => {
+    if (asking === wasAsking.current) return;
+    wasAsking.current = asking;
+    boxRef.current?.scrollIntoView?.({ block: 'start', behavior: 'smooth' });
+  }, [asking]);
+
   const { Scene } = sim;
   const memoryQuestion = askAtEnd ? getSimQuestion(simId) : null;
 
   if (asking && memoryQuestion) {
     return (
-      <QuestionCard
-        question={memoryQuestion}
-        isAge5={ageMode === 'age5'}
-        soundEnabled={soundEnabled}
-        autoNarrate={autoNarrate}
-        tag={`🧠 One question from memory: ${sim.title}`}
-        missLine="Good try! Here is the answer."
-        onContinue={() => setAsking(false)}
-        onLookAgain={() => {
-          setAsking(false);
-          restart();
-        }}
-        lookAgainLabel="Play it again"
-      />
+      <div ref={boxRef} className="sim-question">
+        <QuestionCard
+          question={memoryQuestion}
+          isAge5={ageMode === 'age5'}
+          soundEnabled={soundEnabled}
+          autoNarrate={autoNarrate}
+          tag={`🧠 One question from memory: ${sim.title}`}
+          missLine="Good try! Here is the answer."
+          onContinue={() => setAsking(false)}
+          onLookAgain={() => {
+            setAsking(false);
+            restart();
+          }}
+          lookAgainLabel="Play it again"
+        />
+      </div>
     );
   }
 
   return (
-    <section className="sim-box" aria-label={sim.title}>
+    <section ref={boxRef} className="sim-box" aria-label={sim.title}>
       <div className="sim-head">
         <h3 className="sim-title">
           <span className="sim-tag">Play Lab</span> {sim.emoji} {sim.title}
