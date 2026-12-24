@@ -434,7 +434,7 @@ export const titanicSegment: HistorySegment = {
           title: '90% Hidden Under the Waves',
           illustrationId: 'titanic-iceberg',
           cameraFocus: 'right',
-          widgetId: 'titanic-iceberg-depth',
+          simId: 'titanic-iceberg-dive',
           textAge8:
             'At 11:40 PM, lookout Frederick Fleet saw a dark shape blocking the stars. He rang the warning bell three times. Then he called the bridge on the phone: "Iceberg, right ahead!" Most of an iceberg, 90%, sits underwater. So a sharp shelf of ice stuck out below.',
           textAge5:

@@ -833,6 +833,7 @@ export const civilWarSegment: HistorySegment = {
           title: 'Juneteenth and Freedom',
           illustrationId: 'cw-appomattox',
           cameraFocus: 'center-zoom',
+          simId: 'cw-country-map',
           widgetId: 'cw-war-timeline',
           textAge8:
             'News moved slowly back then. On June 19, 1865, Union soldiers came to Galveston, Texas. They told the people there that all enslaved people were free. That day is called Juneteenth. In December 1865, a new law called the 13th Amendment ended slavery in the whole country for good.',

@@ -262,6 +262,7 @@ export const wrightBrothersSegment: HistorySegment = {
           title: 'Twist the Wings',
           illustrationId: 'wright-gliders',
           cameraFocus: 'center-zoom',
+          simId: 'wright-balance',
           widgetId: 'wright-wing-warping',
           textAge8:
             'One day Wilbur twisted a long, thin box in his hands. The two ends tipped in opposite ways. That gave him an idea! Twisting the wings could tip a flying machine left or right. This is called wing warping. It helped the pilot keep balance and turn.',

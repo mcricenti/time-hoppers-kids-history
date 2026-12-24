@@ -73,6 +73,7 @@ export const ancientGreeceSegment: HistorySegment = {
           title: 'Power to the People',
           illustrationId: 'greece-acropolis',
           cameraFocus: 'left',
+          simId: 'greece-vote',
           widgetId: 'greece-democracy-vote',
           textAge8:
             'Around 508 BCE, Athens tried a new idea. It was called democracy. The word means rule by the people. Citizens met on a hill called the Pnyx. They talked about big choices for the city. Then they voted by raising their hands!',

@@ -570,6 +570,7 @@ export const apollo11Segment: HistorySegment = {
           title: 'Test 1/6th Moon Gravity!',
           illustrationId: 'apollo-moonwalk',
           cameraFocus: 'left',
+          simId: 'apollo-moon-jump',
           widgetId: 'apollo-moon-weight',
           textAge8:
             'Nineteen minutes later, Buzz Aldrin hopped down the ladder too. The Moon is much smaller than Earth. So its gravity is only 1/6th as strong. Their spacesuits and backpacks weighed 180 pounds. Even so, Neil and Buzz bounced like happy kangaroos!',

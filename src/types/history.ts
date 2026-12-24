@@ -109,14 +109,12 @@ export type InteractiveWidgetId =
   | 'titanic-voyage-map'
   | 'titanic-decks-cutaway'
   | 'titanic-morse-sos'
-  | 'titanic-iceberg-depth'
   | 'titanic-compartments'
   | 'titanic-lifeboats-math'
   | 'titanic-ocean-zones'
   | 'egypt-nile-seasons'
   | 'egypt-double-crown'
   | 'egypt-pyramid-scale'
-  | 'egypt-wet-sand-lab'
   | 'egypt-canopic-cats'
   | 'egypt-cartouche-maker'
   | 'texas-six-flags'
@@ -209,6 +207,28 @@ export type DeckWidgetId =
   | 'maya-calendar-wheels'
   | 'maya-cacao-steps';
 
+/** Playable picture simulations in src/sims/. Every world has one. */
+export type SimId =
+  | 'titanic-iceberg-dive'
+  | 'egypt-pyramid-pull'
+  | 'texas-gusher'
+  | 'apollo-moon-jump'
+  | 'vikings-sail-west'
+  | 'china-beacon-fires'
+  | 'inca-quipu-knots'
+  | 'greece-vote'
+  | 'wright-balance'
+  | 'rome-arch'
+  | 'dino-dig'
+  | 'knight-castle-builder'
+  | 'tubman-north-star-walk'
+  | 'lc-map-maker'
+  | 'gold-pan-swirl'
+  | 'rail-meet-in-the-middle'
+  | 'rev-lantern-code'
+  | 'cw-country-map'
+  | 'maya-snake-shadow';
+
 export interface WidgetDeckItem {
   emoji: string;
   label: string;
@@ -248,6 +268,8 @@ export interface StorySlide {
   cameraFocus?: CameraFocus;
   hotspots?: SceneHotspot[];
   widgetId?: InteractiveWidgetId;
+  /** A playable picture simulation shown under the scene. */
+  simId?: SimId;
   vocab?: VocabSpotlight;
   textAge8: string;
   textAge5: string;

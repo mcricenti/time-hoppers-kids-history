@@ -220,6 +220,7 @@ export const romePompeiiSegment: HistorySegment = {
           title: 'Water on a Bridge of Arches',
           illustrationId: 'rome-aqueduct',
           cameraFocus: 'wide',
+          simId: 'rome-arch',
           hotspots: [
             {
               id: 'hs-aqueduct',

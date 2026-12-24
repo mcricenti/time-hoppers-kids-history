@@ -579,6 +579,7 @@ export const texasHistorySegment: HistorySegment = {
           title: 'ROAR! January 10, 1901!',
           illustrationId: 'texas-spindletop',
           cameraFocus: 'top',
+          simId: 'texas-gusher',
           textAge8:
             'Higgins teamed up with engineer Anthony Lucas. Brothers Al and Curt Hamill did the drilling. On January 10, 1901, they reached 1,139 feet down. The ground rumbled like a freight train. Six tons of iron pipe shot up! Then a roaring 150-foot fountain of oil burst into the sky.',
           textAge5:
