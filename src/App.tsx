@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useState } from 'react';
 import { SEGMENTS } from './data/segments';
 import { FUTURE_SEGMENT_IDEAS } from './data/futureSegments';
 import type { AgeMode, AppState } from './types/history';
@@ -32,6 +32,11 @@ export function App() {
   useEffect(() => {
     saveAppState(state);
   }, [state]);
+
+  // Every screen shares one page, so a new screen would open wherever the last one was scrolled to.
+  useLayoutEffect(() => {
+    window.scrollTo(0, 0);
+  }, [route]);
 
   // Ask the browser not to clear saved progress (helps Safari keep it).
   useEffect(() => {
