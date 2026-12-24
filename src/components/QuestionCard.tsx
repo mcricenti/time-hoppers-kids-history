@@ -4,7 +4,7 @@ import type { OrderItem, QuizQuestion } from '../types/history';
 import { ReadAlong } from './ReadAlong';
 import { speak, stopSpeaking } from '../utils/speech';
 import { playCorrect, playTap, playTryAgain, unlockAudio } from '../utils/sound';
-import { getThinkLine, REVEAL_LINE } from '../utils/thinkFirst';
+import { getThinkCues, getThinkLine, REVEAL_LINE } from '../utils/thinkFirst';
 
 interface QuestionCardProps {
   question: QuizQuestion;
@@ -77,14 +77,18 @@ export function QuestionCard({
   const hint = isAge5 ? question.hintAge5 : question.hintAge8;
   const explanation = isAge5 ? question.explanationAge5 : question.explanationAge8;
   const thinkLine = getThinkLine(question, isAge5);
+  const thinkCues = getThinkCues(question, order, isAge5);
+  // The cards are read out too, since a five-year-old can't read them yet.
+  const askAloud = [prompt, ...thinkCues.map((cue) => `${cue.label}.`), thinkLine].join(' ');
   const revealLine = REVEAL_LINE[question.type];
   const typedIdea = idea.trim();
   const readsAloud = isAge5 || autoNarrate;
 
   // Read the question aloud, for both kids, so they can play on their own.
   useEffect(() => {
-    if (autoNarrate) speak(`${prompt} ${thinkLine}`);
+    if (autoNarrate) speak(askAloud);
     return stopSpeaking;
+    // Only on arrival: reordering the cards later must not start the reading again.
   }, [prompt, thinkLine, autoNarrate]);
 
   // Keep the choices in view when the iPad keyboard closes.
@@ -170,7 +174,7 @@ export function QuestionCard({
           <button
             type="button"
             className="kid-btn soft question-tool"
-            onClick={() => speak(showChoices ? prompt : `${prompt} ${thinkLine}`)}
+            onClick={() => speak(showChoices ? prompt : askAloud)}
           >
             <Volume2 size={18} />
             <span>Read Question</span>
@@ -196,6 +200,29 @@ export function QuestionCard({
               <ReadAlong text={thinkLine} />
             </span>
           </p>
+
+          {thinkCues.length > 0 && (
+            <ul className="think-cues">
+              {thinkCues.map((cue) => (
+                <li key={cue.id}>
+                  <span aria-hidden="true">{cue.emoji}</span>
+                  <span>
+                    <ReadAlong text={cue.label} />
+                  </span>
+                  {readsAloud && (
+                    <button
+                      type="button"
+                      className="think-cue-speak"
+                      aria-label={`Read card: ${cue.label}`}
+                      onClick={() => speak(cue.label)}
+                    >
+                      <Volume2 size={18} />
+                    </button>
+                  )}
+                </li>
+              ))}
+            </ul>
+          )}
 
           {!isAge5 && (
             <div className="think-type">

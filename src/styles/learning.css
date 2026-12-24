@@ -56,6 +56,44 @@
   font-size: 1.9rem;
 }
 
+.think-cues {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.think-cues li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 14px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 2px solid #c7d2fe;
+  color: var(--text-main);
+  font-weight: 800;
+}
+
+.think-cues li > span:first-child {
+  font-size: 1.4rem;
+}
+
+.think-cue-speak {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: -4px -8px -4px 0;
+  border: none;
+  border-radius: 12px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  cursor: pointer;
+}
+
 .think-type {
   display: flex;
   gap: 10px;

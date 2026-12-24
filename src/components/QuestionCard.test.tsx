@@ -35,6 +35,18 @@ describe('QuestionCard', () => {
     }
   });
 
+  it('shows what a match or order question is about, but never a match partner', () => {
+    for (const isAge5 of [true, false]) {
+      const match = show('match', isAge5).replaceAll('&quot;', '"').replaceAll('&#x27;', "'").replaceAll('&amp;', '&');
+      for (const pair of first('match').matchPairs!) {
+        expect(match).toContain(isAge5 ? pair.leftAge5 : pair.leftAge8);
+        expect(match).not.toContain(isAge5 ? pair.rightAge5 : pair.rightAge8);
+      }
+      expect(show('order', isAge5).match(/<li/g)).toHaveLength(first('order').orderItems!.length);
+      expect(show('multiple-choice', isAge5)).not.toContain('think-cues');
+    }
+  });
+
   it('lets the older child type, and the younger child just say it', () => {
     expect(show('multiple-choice', false)).toContain('Type your answer');
     expect(show('multiple-choice', true)).not.toContain('<input');
