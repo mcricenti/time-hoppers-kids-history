@@ -1,10 +1,11 @@
 /* Time Hoppers offline support.
  * - Pictures (scenes and photos) are saved on first visit so stories work in the car.
- * - The app page is fetched fresh when online and falls back to the saved copy offline.
+ * - The app page is fetched fresh when online and falls back to the saved copy offline,
+ *   or when an update is only half there.
  * - Built JS/CSS files have unique names, so saved copies are safe to reuse.
  * Bump CACHE_VERSION when the picture list changes.
  */
-const CACHE_VERSION = 'v6';
+const CACHE_VERSION = 'v7';
 const APP_CACHE = `time-hoppers-app-${CACHE_VERSION}`;
 const MEDIA_CACHE = `time-hoppers-media-${CACHE_VERSION}`;
 
@@ -223,28 +224,82 @@ const MEDIA_FILES = [
   '/photos/wright-wind-tunnel-real.jpg',
 ];
 
-async function precacheBuiltAssets(cache) {
-  try {
-    const res = await fetch('/', { cache: 'no-store' });
-    if (!res.ok) return;
-    const html = await res.clone().text();
-    await cache.put('/', res);
-    const assets = [...html.matchAll(/(?:src|href)="(\/assets\/[^"]+)"/g)].map((m) => m[1]);
-    await cache.addAll(assets);
-  } catch {
-    // Offline during install: runtime caching will fill in later.
+/**
+ * While an update rolls out, the host can answer a request for a new code file or
+ * picture with the home page. That answer must never be saved in the file's place,
+ * or the app opens blank from then on.
+ */
+function isRealFile(res) {
+  return res.ok && !(res.headers.get('content-type') || '').includes('text/html');
+}
+
+/** The built JS/CSS files the home page needs before it can show anything. */
+function builtFilesIn(html) {
+  return [...html.matchAll(/(?:src|href)="(\/assets\/[^"]+)"/g)].map((m) => m[1]);
+}
+
+async function savedFile(cache, request) {
+  const saved = await cache.match(request);
+  return saved && isRealFile(saved) ? saved : undefined;
+}
+
+/** Downloads the built files that aren't saved yet. Throws unless every one is real. */
+async function fetchBuiltFiles(cache, files) {
+  const fetched = await Promise.all(
+    files.map(async (url) => {
+      if (await savedFile(cache, url)) return null;
+      const res = await fetch(url, { cache: 'reload' });
+      if (!isRealFile(res)) throw new Error('update not ready: ' + url);
+      return [url, res];
+    }),
+  );
+  return fetched.filter(Boolean);
+}
+
+/** Saves a home page together with its files, page last so it never points at missing ones. */
+async function savePage(cache, page, fetched) {
+  await Promise.all(fetched.map(([url, res]) => cache.put(url, res)));
+  await cache.put('/', page);
+}
+
+/** The saved home page, if every file it needs is saved too. */
+async function savedWorkingPage(cache) {
+  const page = await cache.match('/');
+  if (!page) return undefined;
+  const files = builtFilesIn(await page.clone().text());
+  const saved = await Promise.all(files.map((url) => savedFile(cache, url)));
+  return files.length > 0 && saved.every(Boolean) ? page : undefined;
+}
+
+async function saveCurrentApp(cache) {
+  const page = await fetch('/', { cache: 'no-store' });
+  const files = page.ok ? builtFilesIn(await page.clone().text()) : [];
+  if (files.length === 0) throw new Error('home page not ready');
+  await savePage(cache, page, await fetchBuiltFiles(cache, files));
+}
+
+async function saveMediaFile(cache, url) {
+  const res = await fetch(url).catch(() => undefined);
+  if (res && isRealFile(res)) {
+    await cache.put(url, res);
+    return;
   }
+  // Keep the picture from the version before, so offline stories don't lose it.
+  const older = await caches.match(url);
+  if (older && isRealFile(older)) await cache.put(url, older);
 }
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
     (async () => {
       const app = await caches.open(APP_CACHE);
+      // If an update is only half there this fails, the version before stays in
+      // charge, and the browser tries again on a later visit.
+      await saveCurrentApp(app);
       await app.addAll(CORE_FILES).catch(() => undefined);
-      await precacheBuiltAssets(app);
       const media = await caches.open(MEDIA_CACHE);
       // Add one by one so a single missing picture doesn't stop the rest.
-      await Promise.all(MEDIA_FILES.map((url) => media.add(url).catch(() => undefined)));
+      await Promise.all(MEDIA_FILES.map((url) => saveMediaFile(media, url).catch(() => undefined)));
       await self.skipWaiting();
     })(),
   );
@@ -262,6 +317,30 @@ self.addEventListener('activate', (event) => {
   );
 });
 
+async function openPage(request) {
+  const cache = await caches.open(APP_CACHE);
+  let fresh;
+  let files;
+  try {
+    fresh = await fetch(request);
+    files = fresh.ok ? builtFilesIn(await fresh.clone().text()) : [];
+  } catch {
+    return (await cache.match('/')) || Response.error();
+  }
+  // Not our home page (a Wi-Fi sign-in page, a server error): pass it on, never save it.
+  if (files.length === 0) return fresh;
+
+  let fetched;
+  try {
+    fetched = await fetchBuiltFiles(cache, files);
+  } catch {
+    // The new page's files aren't there yet: open the version before until they are.
+    return (await savedWorkingPage(cache)) || fresh;
+  }
+  await savePage(cache, fresh.clone(), fetched).catch(() => undefined);
+  return fresh;
+}
+
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET') return;
@@ -269,18 +348,7 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return; // videos, fonts, voices go straight to the network
 
   if (request.mode === 'navigate') {
-    event.respondWith(
-      (async () => {
-        try {
-          const fresh = await fetch(request);
-          const cache = await caches.open(APP_CACHE);
-          cache.put('/', fresh.clone());
-          return fresh;
-        } catch {
-          return (await caches.match('/')) || Response.error();
-        }
-      })(),
-    );
+    event.respondWith(openPage(request));
     return;
   }
 
@@ -290,13 +358,11 @@ self.addEventListener('fetch', (event) => {
 
   event.respondWith(
     (async () => {
-      const cached = await caches.match(request);
-      if (cached) return cached;
+      const cache = await caches.open(isMedia ? MEDIA_CACHE : APP_CACHE);
+      const saved = await savedFile(cache, request);
+      if (saved) return saved;
       const res = await fetch(request);
-      if (res.ok) {
-        const cache = await caches.open(isMedia ? MEDIA_CACHE : APP_CACHE);
-        cache.put(request, res.clone());
-      }
+      if (isRealFile(res)) await cache.put(request, res.clone()).catch(() => undefined);
       return res;
     })(),
   );
