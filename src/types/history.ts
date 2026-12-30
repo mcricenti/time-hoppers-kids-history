@@ -388,6 +388,8 @@ export interface CardReviewState {
   correctCount: number;
   wrongCount: number;
   lastReviewedAt: string; // ISO timestamp
+  /** How many answers came before the last miss. Gone once the missed question is answered right. */
+  missedAt?: number;
 }
 
 export interface ChildProfile {

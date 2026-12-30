@@ -146,6 +146,23 @@ describe('Spaced Repetition System (Leitner)', () => {
     expect(reviews.c1.wrongCount).toBe(1);
   });
 
+  it('remembers which question was missed until it is right on a later day', () => {
+    let reviews: Record<string, CardReviewState> = {};
+    reviews = recordCardAnswer(reviews, 'c1', 'mock', true, '2026-12-01');
+    expect(reviews.c1.missedAt).toBeUndefined();
+    // Missed at the second answer, missed again on the retry, then right with help the same day.
+    reviews = recordCardAnswer(reviews, 'c1', 'mock', false, '2026-12-04');
+    reviews = recordCardAnswer(reviews, 'c1', 'mock', false, '2026-12-04', undefined, true);
+    reviews = recordCardAnswer(reviews, 'c1', 'mock', true, '2026-12-04', undefined, true);
+    expect(reviews.c1.missedAt).toBe(1);
+    // Missed again the next day: still the same question.
+    reviews = recordCardAnswer(reviews, 'c1', 'mock', false, '2026-12-05');
+    expect(reviews.c1.missedAt).toBe(1);
+    reviews = recordCardAnswer(reviews, 'c1', 'mock', true, '2026-12-06');
+    expect(reviews.c1.missedAt).toBeUndefined();
+    expect(reviews.c1.box).toBe(2);
+  });
+
   it('resets a card back to box 1 (+1 day) when answered incorrectly', () => {
     let reviews: Record<string, CardReviewState> = {
       c1: {

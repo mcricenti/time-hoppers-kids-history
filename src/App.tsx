@@ -12,7 +12,7 @@ import {
 } from './utils/storage';
 import { recordCardAnswer } from './utils/srs';
 import { getMixedReview, planToday, REVIEW_LIMITS } from './utils/dailyPlan';
-import { pickVersion, timesAnswered } from './utils/freshQuestions';
+import { pickReview } from './utils/freshQuestions';
 import { playCorrect, unlockAudio } from './utils/sound';
 import { TopBar } from './components/TopBar';
 import { HomeView } from './components/HomeView';
@@ -165,11 +165,8 @@ export function App() {
           )
           .map((item) => ({
             ...item,
-            // Ask each fact a different way at every review.
-            question: pickVersion(
-              item.question,
-              timesAnswered(activeProfile.reviews[item.question.cardId]),
-            ),
+            // Ask each fact a different way at every review, except one that was missed last time.
+            question: pickReview(item.question, activeProfile.reviews[item.question.cardId]),
           }))
       : [];
 

@@ -29,6 +29,7 @@ import {
   getSlideTry,
   getWorldClue,
   pickRetry,
+  pickReview,
   pickVersion,
   timesAnswered,
   type RetryQuestion,
@@ -142,7 +143,8 @@ export function SessionPlayer({
     // A replayed chapter asks each fact a new way, and never the same way as today's warm-up.
     const questions = mission.questions.map((q) => {
       const inWarmup = dueItems.some((item) => item.question.cardId === q.cardId);
-      return pickVersion(q, timesAnswered(profile.reviews[q.cardId]) + (inWarmup ? 1 : 0));
+      const review = profile.reviews[q.cardId];
+      return inWarmup ? pickVersion(q, timesAnswered(review) + 1) : pickReview(q, review);
     });
     // The first time through follows the lesson. After that the order changes too.
     const ordered = profile.completedMissionIds.includes(mission.id)
@@ -411,10 +413,9 @@ export function SessionPlayer({
     if (isCorrect) return;
     const missCount = (misses[cardId] ?? 0) + 1;
     setMisses((prev) => ({ ...prev, [cardId]: missCount }));
-    const original = mission?.questions.find((q) => q.cardId === cardId);
-    if (stage === 'quiz' && original) {
+    if (stage === 'quiz') {
       // A missed fact keeps coming back until it is right, a little easier each time.
-      const again = pickRetry(original, timesAnswered(review) + 1, missCount, isAge5);
+      const again = pickRetry(activeQuestionObj.question, missCount, isAge5);
       setQuizQueue((prev) => [...prev, again]);
     }
   };

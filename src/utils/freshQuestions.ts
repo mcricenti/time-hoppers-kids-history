@@ -1,5 +1,6 @@
 import type { CardReviewState, HistorySegment, QuizOption, QuizQuestion, StorySlide } from '../types/history';
 import { FRESH_ITEMS } from '../data/fresh';
+import { SAME_FACT_QUESTIONS } from '../data/fresh/sameFact';
 import { SIM_QUESTIONS } from '../data/fresh/simQuestions';
 import type { Choice, FreshQuestion, Words } from '../data/fresh/types';
 
@@ -41,6 +42,10 @@ for (const items of Object.values(FRESH_ITEMS)) {
       HAND_WRITTEN.set(item.cardId, toQuizQuestion(`${item.cardId}~fresh`, item));
     }
   }
+}
+// Where the hand-written question teaches a neighbor fact, reviews ask about the card's own fact.
+for (const item of SAME_FACT_QUESTIONS) {
+  if (item.cardId) HAND_WRITTEN.set(item.cardId, toQuizQuestion(`${item.cardId}~fresh`, item));
 }
 
 /** A steady number from a card id, so each card gets its own mix of true and false claims. */
@@ -199,18 +204,13 @@ export interface RetryQuestion {
 }
 
 /**
- * The next try at a fact missed in a chapter quiz. It is asked a different way, with one less wrong
- * choice after each miss (age 5 starts one step easier). When no wrong choices are left, the child
+ * The next try at a question missed in a chapter quiz. It asks for the same fact, with one less wrong
+ * choice after each miss (age 5 starts one step easier). A missed Fact or Fib or game comes back as
+ * choices, since a second coin flip would prove nothing. When no wrong choices are left, the child
  * says the answer together with the app, so every fact ends right and nobody gets stuck.
  */
-export function pickRetry(
-  question: QuizQuestion,
-  timesAnswered: number,
-  misses: number,
-  isAge5: boolean,
-): RetryQuestion {
-  const next = pickVersion(question, timesAnswered);
-  const base = next.type === 'multiple-choice' ? next : pickVersion(question, timesAnswered + 1);
+export function pickRetry(missed: QuizQuestion, misses: number, isAge5: boolean): RetryQuestion {
+  const base = missed.type === 'multiple-choice' ? missed : pickVersion(missed, 1);
   const wrongLeft = Math.max(0, (isAge5 ? 2 : 3) - misses);
   const right = base.options?.filter((o) => o.id === base.correctOptionId) ?? [];
   const wrong = base.options?.filter((o) => o.id !== base.correctOptionId) ?? [];
@@ -234,6 +234,16 @@ export function getWorldClue(segment: HistorySegment, question: QuizQuestion): s
 
 export function timesAnswered(review: CardReviewState | undefined): number {
   return review ? review.correctCount + review.wrongCount : 0;
+}
+
+/**
+ * The question for a card's next review. A missed question is asked the same way until it is right,
+ * so a neighbor question can't stand in for it. After that the ways take turns again.
+ */
+export function pickReview(question: QuizQuestion, review: CardReviewState | undefined): QuizQuestion {
+  if (review?.missedAt === undefined) return pickVersion(question, timesAnswered(review));
+  const wasFactOrFib = review.missedAt === 0 && question.type === 'true-false';
+  return pickVersion(question, wasFactOrFib ? 1 : review.missedAt);
 }
 
 /**

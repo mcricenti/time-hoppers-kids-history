@@ -93,6 +93,13 @@ export function recordCardAnswer(
   const intervalDays = BOX_INTERVAL_DAYS[nextBox];
   const nextReviewDate = addDays(todayStr, intervalDays);
 
+  // Remember which question was missed until it is right on the first try, so it can be asked again.
+  const missedAt = isCorrect
+    ? isRetry
+      ? existing?.missedAt
+      : undefined
+    : (existing?.missedAt ?? (existing ? existing.correctCount + existing.wrongCount : 0));
+
   const updated: CardReviewState = {
     cardId,
     segmentId,
@@ -101,6 +108,7 @@ export function recordCardAnswer(
     correctCount: (existing?.correctCount ?? 0) + (isCorrect ? 1 : 0),
     wrongCount: (existing?.wrongCount ?? 0) + (isCorrect ? 0 : 1),
     lastReviewedAt: nowIso,
+    ...(missedAt === undefined ? {} : { missedAt }),
   };
 
   return {
