@@ -507,7 +507,7 @@ export function SessionPlayer({
             </>
           )}
           <span className={`stage-pill ${stage === 'celebrate' ? 'active' : ''}`}>
-            🎉 Badge!
+            {reviewOnly ? '🎉 Done!' : '🎉 Badge!'}
           </span>
         </div>
       </div>
