@@ -16,6 +16,7 @@ export function createDefaultProfiles(today: string = getLocalDateString()): Chi
       todayDate: today,
       completedMissionIds: [],
       earnedBadges: [],
+      memoryDaysInRow: 0,
       reviews: {},
     },
     {
@@ -29,6 +30,7 @@ export function createDefaultProfiles(today: string = getLocalDateString()): Chi
       todayDate: today,
       completedMissionIds: [],
       earnedBadges: [],
+      memoryDaysInRow: 0,
       reviews: {},
     },
   ];
@@ -60,6 +62,7 @@ export function resetSingleProfileProgress(
     todayDate: today,
     completedMissionIds: [],
     earnedBadges: [],
+    memoryDaysInRow: 0,
     reviews: {},
   };
 }
@@ -76,6 +79,9 @@ function sanitizeAndNormalizeProfile(raw: Partial<ChildProfile>, fallback: Child
     todayDate: typeof raw.todayDate === 'string' ? raw.todayDate : today,
     completedMissionIds: Array.isArray(raw.completedMissionIds) ? raw.completedMissionIds : [],
     earnedBadges: Array.isArray(raw.earnedBadges) ? raw.earnedBadges : [],
+    // Saves and backups made before Memory Days don't have this.
+    memoryDaysInRow:
+      typeof raw.memoryDaysInRow === 'number' && raw.memoryDaysInRow >= 0 ? raw.memoryDaysInRow : 0,
     reviews: raw.reviews && typeof raw.reviews === 'object' ? raw.reviews : {},
   };
 
@@ -197,6 +203,7 @@ export function applySessionCompletionToProfile(
   missionId?: string,
   badgeLabel?: string,
   todayStr: string = getLocalDateString(),
+  isMemoryDay = false,
 ): ChildProfile {
   const yesterday = addDays(todayStr, -1);
   let nextStreak = profile.streakDays;
@@ -228,5 +235,10 @@ export function applySessionCompletionToProfile(
       (profile.todayDate === todayStr ? profile.minutesToday : 0) + minutesEarned,
     completedMissionIds,
     earnedBadges,
+    memoryDaysInRow: isMemoryDay
+      ? profile.memoryDaysInRow + 1
+      : completedMissionIds !== profile.completedMissionIds
+        ? 0
+        : profile.memoryDaysInRow,
   };
 }

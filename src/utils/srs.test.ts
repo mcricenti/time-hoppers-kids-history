@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
   addDays,
-  findQuestionsForCardIds,
   formatReviewDay,
   getDueCardIds,
   getSegmentMastery,
@@ -147,6 +146,23 @@ describe('Spaced Repetition System (Leitner)', () => {
     expect(reviews.c1.wrongCount).toBe(1);
   });
 
+  it('remembers which question was missed until it is right on a later day', () => {
+    let reviews: Record<string, CardReviewState> = {};
+    reviews = recordCardAnswer(reviews, 'c1', 'mock', true, '2026-12-01');
+    expect(reviews.c1.missedAt).toBeUndefined();
+    // Missed at the second answer, missed again on the retry, then right with help the same day.
+    reviews = recordCardAnswer(reviews, 'c1', 'mock', false, '2026-12-04');
+    reviews = recordCardAnswer(reviews, 'c1', 'mock', false, '2026-12-04', undefined, true);
+    reviews = recordCardAnswer(reviews, 'c1', 'mock', true, '2026-12-04', undefined, true);
+    expect(reviews.c1.missedAt).toBe(1);
+    // Missed again the next day: still the same question.
+    reviews = recordCardAnswer(reviews, 'c1', 'mock', false, '2026-12-05');
+    expect(reviews.c1.missedAt).toBe(1);
+    reviews = recordCardAnswer(reviews, 'c1', 'mock', true, '2026-12-06');
+    expect(reviews.c1.missedAt).toBeUndefined();
+    expect(reviews.c1.box).toBe(2);
+  });
+
   it('resets a card back to box 1 (+1 day) when answered incorrectly', () => {
     let reviews: Record<string, CardReviewState> = {
       c1: {
@@ -166,7 +182,7 @@ describe('Spaced Repetition System (Leitner)', () => {
     expect(reviews.c1.wrongCount).toBe(1);
   });
 
-  it('filters due cards and preserves Leitner urgency order in findQuestionsForCardIds', () => {
+  it('lists due cards with the most urgent first', () => {
     const reviews: Record<string, CardReviewState> = {
       c1: {
         cardId: 'c1',
@@ -191,9 +207,6 @@ describe('Spaced Repetition System (Leitner)', () => {
     const dueIds = getDueCardIds(reviews, undefined, '2026-12-11');
     // c2 (box 1) is more urgent than c1 (box 3), even though c1 is declared first in mockSegment!
     expect(dueIds).toEqual(['c2', 'c1']);
-
-    const found = findQuestionsForCardIds([mockSegment], dueIds);
-    expect(found.map((f) => f.question.cardId)).toEqual(['c2', 'c1']);
   });
 
   it('calculates segment mastery stats accurately', () => {

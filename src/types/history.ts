@@ -388,6 +388,8 @@ export interface CardReviewState {
   correctCount: number;
   wrongCount: number;
   lastReviewedAt: string; // ISO timestamp
+  /** How many answers came before the last miss. Gone once the missed question is answered right. */
+  missedAt?: number;
 }
 
 export interface ChildProfile {
@@ -401,6 +403,8 @@ export interface ChildProfile {
   todayDate: string;
   completedMissionIds: string[];
   earnedBadges: string[];
+  /** Memory Days finished since the last new chapter. After two, the next chapter opens. */
+  memoryDaysInRow: number;
   reviews: Record<string, CardReviewState>;
 }
 

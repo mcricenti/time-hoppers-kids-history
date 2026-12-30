@@ -13,6 +13,10 @@ interface QuestionCardProps {
   autoNarrate: boolean;
   /** Small label over the question, like "Mastery Check 2 of 4". */
   tag: string;
+  /** The world this question is about, shown and read aloud when worlds are mixed. */
+  world?: string;
+  /** After several misses: show the answer, and let the child say it and tap it. */
+  together?: boolean;
   /** What to say after a miss. */
   missLine: string;
   /** `hadSlip` is true when a matching game was finished with a wrong tap along the way. */
@@ -47,6 +51,8 @@ export function QuestionCard({
   soundEnabled,
   autoNarrate,
   tag,
+  world,
+  together = false,
   missLine,
   onAnswer,
   onContinue,
@@ -54,7 +60,7 @@ export function QuestionCard({
   lookAgainLabel = 'Look again',
   answerNote,
 }: QuestionCardProps) {
-  const [showChoices, setShowChoices] = useState(false);
+  const [showChoices, setShowChoices] = useState(together);
   const [idea, setIdea] = useState('');
   const [result, setResult] = useState<boolean | null>(null);
   const [showHint, setShowHint] = useState(false);
@@ -78,8 +84,16 @@ export function QuestionCard({
   const explanation = isAge5 ? question.explanationAge5 : question.explanationAge8;
   const thinkLine = getThinkLine(question, isAge5);
   const thinkCues = getThinkCues(question, order, isAge5);
+  const rightOption = question.options?.find((o) => o.id === question.correctOptionId);
+  const togetherLine = `The answer is: ${
+    (isAge5 ? rightOption?.labelAge5 : rightOption?.labelAge8) ?? ''
+  }. Say it out loud, then tap it!`;
   // The cards are read out too, since a five-year-old can't read them yet.
-  const askAloud = [prompt, ...thinkCues.map((cue) => `${cue.label}.`), thinkLine].join(' ');
+  const askAloud = together
+    ? `${prompt} ${togetherLine}`
+    : [world && `${world}.`, prompt, ...thinkCues.map((cue) => `${cue.label}.`), thinkLine]
+        .filter(Boolean)
+        .join(' ');
   const revealLine = REVEAL_LINE[question.type];
   const typedIdea = idea.trim();
   const readsAloud = isAge5 || autoNarrate;
@@ -156,9 +170,12 @@ export function QuestionCard({
   return (
     <section className="quiz-box">
       <div className="question-head">
-        <span className="due-pill question-tag">{tag}</span>
+        <span className="due-pill question-tag">
+          {tag}
+          {world ? ` • ${world}` : ''}
+        </span>
         <div className="question-tools">
-          {hint && showChoices && result === null && (
+          {hint && showChoices && !together && result === null && (
             <button
               type="button"
               className="kid-btn soft question-tool"
@@ -174,7 +191,7 @@ export function QuestionCard({
           <button
             type="button"
             className="kid-btn soft question-tool"
-            onClick={() => speak(showChoices ? prompt : askAloud)}
+            onClick={() => speak(showChoices && !together ? prompt : askAloud)}
           >
             <Volume2 size={18} />
             <span>Read Question</span>
@@ -264,7 +281,7 @@ export function QuestionCard({
             <p className="reveal-line">
               {typedIdea && <span className="idea-chip">You wrote: {typedIdea}</span>}
               <span>
-                <ReadAlong text={revealLine} />
+                <ReadAlong text={together ? togetherLine : revealLine} />
               </span>
             </p>
           )}
@@ -424,7 +441,7 @@ export function QuestionCard({
       {result !== null && (
         <div className={`feedback-banner ${result ? 'ok' : 'retry'}`} aria-live="polite">
           <div className="answer-head">
-            <div style={{ fontSize: '1.15rem' }}>{result ? '🌟 Awesome Memory!' : `💛 ${missLine}`}</div>
+            <div style={{ fontSize: '1.15rem' }}>{result ? together ? '🌟 You said it! We will practice it again tomorrow.' : '🌟 Awesome Memory!' : `💛 ${missLine}`}</div>
             {answerNote}
           </div>
 

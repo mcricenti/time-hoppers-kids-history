@@ -3,7 +3,8 @@ import { SEGMENTS } from '../data/segments';
 import { FRESH_ITEMS } from '../data/fresh';
 import { SIM_QUESTIONS } from '../data/fresh/simQuestions';
 import type { QuizQuestion } from '../types/history';
-import { getSlideTry, pickVersion, versionCount } from './freshQuestions';
+import { SAME_FACT_QUESTIONS } from '../data/fresh/sameFact';
+import { getSlideTry, getWorldClue, pickRetry, pickReview, pickVersion, versionCount } from './freshQuestions';
 import { fleschKincaidGrade } from './readability';
 
 const CARDS = SEGMENTS.flatMap((segment) =>
@@ -53,18 +54,88 @@ describe('fresh questions', () => {
     }
   });
 
-  it('makes Captain Maybe right about half the time, and changes his mind each lap', () => {
-    const claims = CARDS.map(({ question }) => pickVersion(question, 1)).filter((q) =>
-      q.promptAge8.includes('Captain Maybe'),
+  it('never reviews a fact with a coin flip: every review has three or more choices', () => {
+    for (const { question } of CARDS) {
+      for (let n = 1; n <= 12; n += 1) {
+        const version = pickVersion(question, n);
+        expect(version.type, `${question.cardId} at ${n}`).not.toBe('true-false');
+        expectPlayable(version);
+      }
+    }
+  });
+
+  it('asks the hand-written question at the first review of a pick-one or Fact or Fib card', () => {
+    for (const { question } of CARDS) {
+      if (question.type !== 'multiple-choice' && question.type !== 'true-false') continue;
+      expect(pickVersion(question, 1).id).toBe(`${question.cardId}~fresh`);
+    }
+  });
+
+  it('makes Captain Maybe right about one time in three, and changes the claim each lap', () => {
+    const claims = CARDS.flatMap(({ question }) => [2, 3, 4].map((n) => pickVersion(question, n))).filter(
+      (q) => q.promptAge8.includes('Captain Maybe'),
     );
-    const right = claims.filter((q) => q.correctBool).length / claims.length;
+    const right = claims.filter((q) => q.options?.[0].id === q.correctOptionId).length / claims.length;
     expect(claims.length).toBeGreaterThan(200);
-    expect(right).toBeGreaterThan(0.35);
-    expect(right).toBeLessThan(0.65);
+    expect(right).toBeGreaterThan(0.23);
+    expect(right).toBeLessThan(0.43);
 
     const { question } = CARDS.find((c) => c.question.type === 'multiple-choice')!;
     const lap = versionCount(question);
-    expect(pickVersion(question, 1).correctBool).not.toBe(pickVersion(question, 1 + lap).correctBool);
+    expect(pickVersion(question, 2).id).not.toBe(pickVersion(question, 2 + lap).id);
+  });
+
+  it('brings a missed fact back easier each time, and always ends with the answer said together', () => {
+    for (const { question } of CARDS) {
+      for (const isAge5 of [true, false]) {
+        const mostMisses = isAge5 ? 2 : 3;
+        let asked = question;
+        for (let misses = 1; misses <= mostMisses; misses += 1) {
+          const retry = pickRetry(asked, misses, isAge5);
+          const options = retry.question.options ?? [];
+          expect(retry.question.type).toBe('multiple-choice');
+          // The very same question comes back, not a neighbor fact. Games and Fact or Fib turn into choices.
+          if (asked.type === 'multiple-choice') expect(retry.question.promptAge5).toBe(asked.promptAge5);
+          expect(options).toHaveLength(mostMisses - misses + 1);
+          expect(options.some((o) => o.id === retry.question.correctOptionId)).toBe(true);
+          expect(retry.together).toBe(misses === mostMisses);
+          asked = retry.question;
+        }
+      }
+    }
+  });
+
+  it('asks a missed question again at the next review, then goes back to taking turns', () => {
+    const review = { cardId: 'x', segmentId: 's', box: 1 as const, nextReviewDate: '', lastReviewedAt: '' };
+    for (const { question } of CARDS) {
+      const missed = pickReview(question, { ...review, correctCount: 4, wrongCount: 3, missedAt: 3 });
+      expect(missed.id).toBe(pickVersion(question, 3).id);
+      const next = pickReview(question, { ...review, correctCount: 5, wrongCount: 3 });
+      expect(next.id).toBe(pickVersion(question, 8).id);
+
+      const missedInLesson = pickReview(question, { ...review, correctCount: 1, wrongCount: 1, missedAt: 0 });
+      if (question.type === 'true-false') expect(missedInLesson.type).toBe('multiple-choice');
+      else expect(missedInLesson.id).toBe(question.id);
+    }
+  });
+
+  it('has a same-fact question only for real Fact or Fib cards, once each', () => {
+    const ids = SAME_FACT_QUESTIONS.map((q) => q.cardId);
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const id of ids) {
+      expect(CARDS.find((c) => c.question.cardId === id)?.question.type, id ?? '').toBe('true-false');
+    }
+  });
+
+  it('names the world of a mixed question, but not when that gives the answer away', () => {
+    const find = (cardId: string) => CARDS.find((c) => c.question.cardId === cardId)!;
+    const farm = find('vikings-most-were-farmers');
+    expect(getWorldClue(farm.segment, pickVersion(farm.question, 1))).toBe(farm.segment.title);
+    for (const { segment, question } of CARDS) {
+      const version = pickVersion(question, 1);
+      const right = version.options?.find((o) => o.id === version.correctOptionId);
+      if (right?.labelAge8 === 'Harriet Tubman') expect(getWorldClue(segment, version)).toBeNull();
+    }
   });
 
   it('gives every story scene one "you try" question from its own chapter', () => {
@@ -102,8 +173,7 @@ describe('fresh questions', () => {
   });
 
   it('keeps the new age 8 questions easy to read', () => {
-    const text = Object.values(FRESH_ITEMS)
-      .flat()
+    const text = [...Object.values(FRESH_ITEMS).flat(), ...SAME_FACT_QUESTIONS]
       .flatMap((item) => (item.kind === 'question' ? [item.ask, item.why] : []))
       .map((words) => (typeof words === 'string' ? words : words[0]))
       .join(' ');
