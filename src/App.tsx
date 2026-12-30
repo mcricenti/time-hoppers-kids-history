@@ -10,7 +10,8 @@ import {
   resetSingleProfileProgress,
   saveAppState,
 } from './utils/storage';
-import { findQuestionsForCardIds, getDueCardIds, recordCardAnswer } from './utils/srs';
+import { recordCardAnswer } from './utils/srs';
+import { getMixedReview, planToday, REVIEW_LIMITS } from './utils/dailyPlan';
 import { pickVersion, timesAnswered } from './utils/freshQuestions';
 import { playCorrect, unlockAudio } from './utils/sound';
 import { TopBar } from './components/TopBar';
@@ -22,7 +23,7 @@ import { ParentModal } from './components/ParentModal';
 type RouteView =
   | { type: 'home' }
   | { type: 'segment'; segmentId: string }
-  | { type: 'session'; segmentId?: string; missionId?: string; reviewOnly?: boolean };
+  | { type: 'session'; segmentId?: string; missionId?: string; reviewOnly?: boolean; memoryDay?: boolean };
 
 export function App() {
   const [state, setState] = useState<AppState>(() => loadAppState());
@@ -93,12 +94,20 @@ export function App() {
     minutesEarned: number,
     missionId?: string,
     badgeLabel?: string,
+    isMemoryDay = false,
   ) => {
     setState((prev) => ({
       ...prev,
       profiles: prev.profiles.map((p) =>
         p.id === prev.activeProfileId
-          ? applySessionCompletionToProfile(p, minutesEarned, missionId, badgeLabel)
+          ? applySessionCompletionToProfile(
+              p,
+              minutesEarned,
+              missionId,
+              badgeLabel,
+              undefined,
+              isMemoryDay,
+            )
           : p,
       ),
     }));
@@ -137,19 +146,31 @@ export function App() {
       ? selectedSegment.missions.find((m) => m.id === route.missionId)
       : undefined;
 
+  const todaysPlan = planToday(SEGMENTS, activeProfile);
+  const reviewLimits = REVIEW_LIMITS[activeProfile.ageMode];
+
+  // A chapter warms up on due facts from every world. A world's own review stays in that world.
   const dueItemsForSession =
     route.type === 'session'
-      ? findQuestionsForCardIds(
+      ? getMixedReview(
           SEGMENTS,
-          getDueCardIds(activeProfile.reviews, route.segmentId).slice(0, 5),
-        ).map((item) => ({
-          ...item,
-          // Ask each fact a different way at every review.
-          question: pickVersion(
-            item.question,
-            timesAnswered(activeProfile.reviews[item.question.cardId]),
-          ),
-        }))
+          activeProfile.reviews,
+          route.reviewOnly ? route.segmentId : undefined,
+        )
+          .slice(
+            0,
+            route.memoryDay || (route.reviewOnly && route.segmentId)
+              ? reviewLimits.memoryDay
+              : reviewLimits.warmUp,
+          )
+          .map((item) => ({
+            ...item,
+            // Ask each fact a different way at every review.
+            question: pickVersion(
+              item.question,
+              timesAnswered(activeProfile.reviews[item.question.cardId]),
+            ),
+          }))
       : [];
 
   return (
@@ -178,14 +199,14 @@ export function App() {
         <HomeView
           profile={activeProfile}
           segments={SEGMENTS}
+          plan={todaysPlan}
           futureSegments={FUTURE_SEGMENT_IDEAS}
           onOpenSegment={(segmentId) => setRoute({ type: 'segment', segmentId })}
           onStartMission={(segmentId, missionId) =>
             setRoute({ type: 'session', segmentId, missionId })
           }
-          onStartDueReview={(segmentId) =>
-            setRoute({ type: 'session', segmentId, reviewOnly: true })
-          }
+          onStartMemoryDay={() => setRoute({ type: 'session', reviewOnly: true, memoryDay: true })}
+          onStartDueReview={() => setRoute({ type: 'session', reviewOnly: true })}
         />
       )}
 
@@ -213,6 +234,8 @@ export function App() {
           mission={selectedMission}
           dueItems={dueItemsForSession}
           reviewOnly={route.reviewOnly}
+          memoryDay={route.memoryDay}
+          nextPlan={todaysPlan}
           customVideoUrl={
             selectedMission ? state.settings.customVideoUrls[selectedMission.id] : undefined
           }

@@ -96,6 +96,30 @@ describe('saved progress and backups', () => {
     expect(restored?.profiles[0].streakDays).toBe(1);
   });
 
+  it('keeps progress from saves and backups made before Memory Days', async () => {
+    const { normalizeAppState } = await import('./storage');
+    const old = createDefaultState();
+    old.profiles[0].completedMissionIds = ['titanic-day-1'];
+    delete (old.profiles[0] as Partial<(typeof old.profiles)[0]>).memoryDaysInRow;
+    const state = normalizeAppState(JSON.parse(JSON.stringify(old)));
+    expect(state?.profiles[0].memoryDaysInRow).toBe(0);
+    expect(state?.profiles[0].completedMissionIds).toEqual(['titanic-day-1']);
+  });
+
+  it('counts Memory Days until the next new chapter', () => {
+    let kid = createDefaultState().profiles[0];
+    const finish = (missionId?: string, memoryDay = false) => {
+      kid = applySessionCompletionToProfile(kid, 8, missionId, undefined, '2026-12-30', memoryDay);
+      return kid.memoryDaysInRow;
+    };
+    expect(finish('m1')).toBe(0);
+    expect(finish(undefined, true)).toBe(1);
+    expect(finish()).toBe(1); // a Quick Review
+    expect(finish(undefined, true)).toBe(2);
+    expect(finish('m1')).toBe(2); // replaying an old chapter
+    expect(finish('m2')).toBe(0);
+  });
+
   it('rejects files that are not Time Hoppers backups', async () => {
     const { parseBackupText } = await import('./storage');
     expect(parseBackupText('not json')).toBeNull();

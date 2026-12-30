@@ -1,32 +1,52 @@
-import { Sparkles, Play, RotateCcw, Award, Compass } from 'lucide-react';
-import type { ChildProfile, FutureSegmentIdea, HistorySegment, Mission } from '../types/history';
-import { getDueCardIds, getSegmentMastery } from '../utils/srs';
+import { useEffect } from 'react';
+import { Sparkles, Play, RotateCcw, Award, Compass, Volume2 } from 'lucide-react';
+import type { ChildProfile, FutureSegmentIdea, HistorySegment } from '../types/history';
+import { MAX_MEMORY_DAYS_IN_ROW, reviewMinutes, type DailyPlan } from '../utils/dailyPlan';
+import { getSegmentMastery } from '../utils/srs';
+import { speak, stopSpeaking } from '../utils/speech';
+import { unlockAudio } from '../utils/sound';
 import { SceneIllustration } from './SceneIllustration';
 
 interface HomeViewProps {
   profile: ChildProfile;
   segments: HistorySegment[];
+  plan: DailyPlan;
   futureSegments: FutureSegmentIdea[];
   onOpenSegment: (segmentId: string) => void;
   onStartMission: (segmentId: string, missionId: string) => void;
-  onStartDueReview: (segmentId?: string) => void;
+  onStartMemoryDay: () => void;
+  onStartDueReview: () => void;
 }
 
-function getNextRecommendedMission(
-  segments: HistorySegment[],
-  completedIds: string[],
-): { segment: HistorySegment; mission: Mission } {
-  for (const segment of segments) {
-    for (const mission of segment.missions) {
-      if (!completedIds.includes(mission.id)) {
-        return { segment, mission };
-      }
-    }
+/** What today holds and why, in the child's own words. Also read aloud by the "Hear it" button. */
+export function getPlanText(plan: DailyPlan, isAge5: boolean): string {
+  const count = plan.reviewCount;
+  const questions = `${count} ${isAge5 ? 'memory' : 'quick memory'} question${count === 1 ? '' : 's'}`;
+
+  if (plan.kind === 'chapter') {
+    const chapter = `Day ${plan.mission.dayNumber} of ${plan.segment.title}: "${plan.mission.title}"`;
+    if (count === 0) return `Next up is ${chapter}!`;
+    return isAge5
+      ? `First, ${questions}. Then a story! It is ${chapter}.`
+      : `Warm up with ${questions} from worlds you know. Then it's ${chapter}!`;
   }
-  return {
-    segment: segments[0],
-    mission: segments[0].missions[0],
-  };
+
+  if (plan.allChaptersDone) {
+    return isAge5
+      ? `You finished every story! Can you still remember them? Let's try ${questions}.`
+      : `You finished every chapter! Keep your facts strong with ${questions}.`;
+  }
+  const isLast = plan.dayInRow >= MAX_MEMORY_DAYS_IN_ROW;
+  if (isAge5) {
+    return `Lots of your old adventures want to say hi! So today is for remembering, with ${questions}. ${
+      isLast ? 'After this, a new story opens!' : 'A new story opens soon!'
+    }`;
+  }
+  return `Lots of facts from worlds you've finished are ready to come back, so today is all memory: ${questions}. ${
+    isLast
+      ? 'Finish them and your next chapter opens!'
+      : 'Your next chapter opens after two Memory Days, or sooner if you catch up!'
+  }`;
 }
 
 function DailyGoalRing({ minutes }: { minutes: number }) {
@@ -68,14 +88,20 @@ function DailyGoalRing({ minutes }: { minutes: number }) {
 export function HomeView({
   profile,
   segments,
+  plan,
   futureSegments,
   onOpenSegment,
   onStartMission,
+  onStartMemoryDay,
   onStartDueReview,
 }: HomeViewProps) {
-  const dueAll = getDueCardIds(profile.reviews);
-  const nextPick = getNextRecommendedMission(segments, profile.completedMissionIds);
+  const isAge5 = profile.ageMode === 'age5';
+  const planText = getPlanText(plan, isAge5);
+  const minutes =
+    reviewMinutes(plan.reviewCount) + (plan.kind === 'chapter' ? plan.mission.estimatedMinutes : 0);
   const allMissions = segments.flatMap((s) => s.missions);
+
+  useEffect(() => stopSpeaking, []);
 
   return (
     <main>
@@ -85,14 +111,17 @@ export function HomeView({
           <div className="hero-badge">
             <Sparkles size={16} />
             <span>
-              Today’s Adventure • {profile.ageMode === 'age5' ? 'Age 5 Read-Aloud' : 'Age 8 Explorer'}
+              {plan.kind === 'memory-day'
+                ? plan.allChaptersDone
+                  ? 'Memory Day'
+                  : `Memory Day ${plan.dayInRow} of ${MAX_MEMORY_DAYS_IN_ROW}`
+                : 'Today’s Adventure'}{' '}
+              • {isAge5 ? 'Age 5 Read-Aloud' : 'Age 8 Explorer'}
             </span>
           </div>
           <h1>Ready to time-hop, {profile.name.split(' ')[0]}?</h1>
           <p>
-            {dueAll.length > 0
-              ? `You have ${dueAll.length} quick memory review card${dueAll.length > 1 ? 's' : ''} ready, plus Day ${nextPick.mission.dayNumber} of ${nextPick.segment.title}: "${nextPick.mission.title}"!`
-              : `Next up: Day ${nextPick.mission.dayNumber} of ${nextPick.segment.title} — "${nextPick.mission.title}" (~${nextPick.mission.estimatedMinutes} min)!`}
+            {planText} (~{minutes} min)
           </p>
 
           <div className="hero-meta-row">
@@ -103,29 +132,54 @@ export function HomeView({
             <button
               type="button"
               className="kid-btn gold"
-              onClick={() => onStartMission(nextPick.segment.id, nextPick.mission.id)}
+              onClick={() =>
+                plan.kind === 'chapter'
+                  ? onStartMission(plan.segment.id, plan.mission.id)
+                  : onStartMemoryDay()
+              }
             >
               <Play size={20} fill="currentColor" />
-              <span>Start Today’s Mission</span>
+              <span>{plan.kind === 'chapter' ? 'Start Today’s Mission' : 'Start Memory Day'}</span>
             </button>
 
-            {dueAll.length > 0 && (
+            <button
+              type="button"
+              className="kid-btn soft"
+              onClick={() => {
+                unlockAudio();
+                speak(planText);
+              }}
+            >
+              <Volume2 size={18} />
+              <span>Hear It</span>
+            </button>
+
+            {plan.kind === 'chapter' && plan.reviewCount > 0 && (
               <button
                 type="button"
                 className="kid-btn green"
-                onClick={() => onStartDueReview()}
+                onClick={onStartDueReview}
               >
                 <RotateCcw size={18} />
-                <span>Quick Review ({dueAll.length})</span>
+                <span>Quick Review ({plan.reviewCount})</span>
               </button>
             )}
           </div>
         </div>
 
         <div className="hero-visual-box">
-          <SceneIllustration id={nextPick.mission.slides[0]?.illustrationId ?? nextPick.segment.heroIllustrationId} kenBurns />
+          <SceneIllustration
+            id={
+              plan.kind === 'chapter'
+                ? (plan.mission.slides[0]?.illustrationId ?? plan.segment.heroIllustrationId)
+                : plan.worlds[0].heroIllustrationId
+            }
+            kenBurns
+          />
           <div className="hero-visual-caption">
-            {nextPick.segment.emoji} Day {nextPick.mission.dayNumber}: {nextPick.mission.title}
+            {plan.kind === 'chapter'
+              ? `${plan.segment.emoji} Day ${plan.mission.dayNumber}: ${plan.mission.title}`
+              : `🧠 Remember: ${plan.worlds.map((world) => world.emoji).join(' ')}`}
           </div>
         </div>
       </section>

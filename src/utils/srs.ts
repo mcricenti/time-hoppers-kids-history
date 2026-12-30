@@ -1,4 +1,4 @@
-import type { CardReviewState, HistorySegment, LeitnerBox, QuizQuestion } from '../types/history';
+import type { CardReviewState, HistorySegment, LeitnerBox } from '../types/history';
 
 /** Leitner spaced-repetition interval (in days) per mastery box. */
 export const BOX_INTERVAL_DAYS: Record<LeitnerBox, number> = {
@@ -201,39 +201,4 @@ export function getSegmentMastery(
     totalCards,
     dueCount,
   };
-}
-
-/**
- * Looks up quiz questions matching an ordered list of card IDs across segments,
- * preserving the exact urgency order of `cardIds`.
- */
-export function findQuestionsForCardIds(
-  segments: HistorySegment[],
-  cardIds: string[],
-): Array<{ segment: HistorySegment; question: QuizQuestion }> {
-  const index = new Map<string, { segment: HistorySegment; question: QuizQuestion }>();
-
-  for (const segment of segments) {
-    for (const mission of segment.missions) {
-      for (const question of mission.questions) {
-        if (!index.has(question.cardId)) {
-          index.set(question.cardId, { segment, question });
-        }
-      }
-    }
-  }
-
-  const seen = new Set<string>();
-  const results: Array<{ segment: HistorySegment; question: QuizQuestion }> = [];
-
-  for (const cardId of cardIds) {
-    if (seen.has(cardId)) continue;
-    const match = index.get(cardId);
-    if (match) {
-      seen.add(cardId);
-      results.push(match);
-    }
-  }
-
-  return results;
 }

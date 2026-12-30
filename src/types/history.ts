@@ -401,6 +401,8 @@ export interface ChildProfile {
   todayDate: string;
   completedMissionIds: string[];
   earnedBadges: string[];
+  /** Memory Days finished since the last new chapter. After two, the next chapter opens. */
+  memoryDaysInRow: number;
   reviews: Record<string, CardReviewState>;
 }
 

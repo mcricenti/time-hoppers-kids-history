@@ -7,12 +7,14 @@ An iPad-friendly, 8–10 minute daily history app for two kids (ages **8** and *
 - **Read-aloud for both kids:** Story slides and quiz questions are read aloud automatically for both profiles. Parents can turn this off in Parent Corner. A chosen family voice is used when one is set up; otherwise the device's built-in voice reads.
 - **8–10 minute daily missions:** Each world has 5 daily chapters with storybook scenes, real photos, fun facts, and quizzes.
 - **Play Lab in every world:** One hands-on picture simulation per world, where what the child does changes what happens (pull stones on dry or damp sand, build an arch and take the wood away, follow the North Star). Open it from the world's page or inside the matching lesson. It reads aloud and works offline.
-- **Spaced repetition & mastery:** Each quiz card moves through review boxes (`1 → 3 → 7 → 14 → 30 days`). Due cards come back in a quick warm-up, and missed cards loop back before a badge is earned.
+- **Spaced repetition & mastery:** Each quiz card moves through review boxes (`1 → 3 → 7 → 14 → 30 days`).
+- **Mixed daily review:** Every chapter opens with due facts from all the worlds, taking turns (up to 8 at age 8, up to 6 at age 5). When more than that are waiting, "Start Today's Mission" becomes a **Memory Day**: up to 12 questions (10 at age 5) and no new chapter. After two Memory Days the next chapter always opens, and any chapter can still be picked from its world (`src/utils/dailyPlan.ts`).
+- **Missed facts keep coming back:** A fact missed in a chapter quiz returns, asked a new way with one less wrong choice, until it is right. In the end the child says the answer together with the app, so nobody gets stuck. It is reviewed again the next day.
 - **Parent Corner:** Tap the gear icon and answer a grown-up math check (a new two-digit × one-digit problem each time; three misses pause it for 30 seconds). From there you can rename profiles, see mastery, switch read-aloud, add your own video link to any mission, and back up or restore progress.
 - **Backups:** Progress is saved in the browser. Use **Parent Corner → Save Backup File** now and then, and **Restore From Backup** on a new device.
 - **Small steps:** After each story scene comes one quick "You try!" question about that idea, before the next scene. These are practice and never change a review card.
 - **Answer first, then choices:** Every question hides its choices until the child has said or typed an answer. Typed answers are never saved or sent anywhere.
-- **Fresh questions:** Every fact can be asked at least three ways, and each review or replay moves on to the next one (`src/utils/freshQuestions.ts`).
+- **Fresh questions:** Every fact can be asked at least three ways, and each review or replay moves on to the next one (`src/utils/freshQuestions.ts`). Fact or Fib is only used inside a lesson, because it is a coin flip. Every review has three or more choices.
 - **Mastery takes days:** A right answer moves a card up only when it is new or its review day has come. Replaying a chapter early is extra practice. A miss always brings the card back tomorrow.
 - **Words light up** as they are read aloud. With a family voice, or a device voice that doesn't report each word, the timing is an estimate.
 - **Works offline:** After the first visit, the storybook pictures and app files are saved so missions work in the car. Videos still need internet.
@@ -49,6 +51,7 @@ Only videos that were checked to play the named video are included. Right now th
 - `src/data/segments/segments.test.ts` checks every world, mission, and quiz card.
 - `src/sims/sims.test.tsx` plays every Play Lab simulation from start to finish and checks its words and pictures.
 - `src/utils/readability.test.ts` keeps the age 8 story text at an average reading grade of 4.5 or lower.
+- `src/utils/dailyPlan.test.ts` plays 90 days of missions and checks that most facts are mastered and new chapters keep opening.
 - `src/utils/freshQuestions.test.ts` checks that every card has three or more versions and every scene has its "You try!" question.
 - History facts were checked against sources such as NASA, the National Park Service, the British Titanic inquiry, and Lamar University's Spindletop museum.
 

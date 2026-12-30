@@ -24,7 +24,16 @@ import { ConfettiBurst } from './ConfettiBurst';
 import { QuestionCard } from './QuestionCard';
 import { ReadAlong } from './ReadAlong';
 import { ReviewStars } from './ReviewStars';
-import { getSlideSimId, getSlideTry, pickVersion, timesAnswered } from '../utils/freshQuestions';
+import {
+  getSlideSimId,
+  getSlideTry,
+  getWorldClue,
+  pickRetry,
+  pickVersion,
+  timesAnswered,
+  type RetryQuestion,
+} from '../utils/freshQuestions';
+import { MAX_MEMORY_DAYS_IN_ROW, reviewMinutes, type DailyPlan } from '../utils/dailyPlan';
 import { isReadyToCount } from '../utils/srs';
 import { speak, stopSpeaking } from '../utils/speech';
 import { playFanfare, playTap, unlockAudio } from '../utils/sound';
@@ -41,11 +50,20 @@ interface SessionPlayerProps {
   /** Due spaced-repetition items snapshotted at session start */
   dueItems: Array<{ segment: HistorySegment; question: QuizQuestion }>;
   reviewOnly?: boolean;
+  /** This review is today's whole mission, in place of a new chapter. */
+  memoryDay?: boolean;
+  /** What "Start Today's Mission" will do next, for the last screen of a Memory Day. */
+  nextPlan: DailyPlan;
   customVideoUrl?: string;
   soundEnabled: boolean;
   autoNarrate: boolean;
   onRecordAnswer: (cardId: string, segmentId: string, isCorrect: boolean, isRetry?: boolean) => void;
-  onCompleteSession: (minutesEarned: number, missionId?: string, badgeLabel?: string) => void;
+  onCompleteSession: (
+    minutesEarned: number,
+    missionId?: string,
+    badgeLabel?: string,
+    isMemoryDay?: boolean,
+  ) => void;
   onExit: () => void;
 }
 
@@ -66,12 +84,23 @@ function getSlideReadAloud(slide: StorySlide, isAge5: boolean): string {
   return `${story} Now you try! ${isAge5 ? goal.age5 : goal.age8}`;
 }
 
+/** What a finished Memory Day opened, or how close the next chapter is. */
+export function getMemoryDayEnding(next: DailyPlan): string {
+  if (next.kind === 'chapter') {
+    return `You did it! Your next chapter is open: Day ${next.mission.dayNumber} of ${next.segment.title}.`;
+  }
+  if (next.allChaptersDone) return 'Great remembering! More facts are ready whenever you are.';
+  return `Great remembering! Finish Memory Day ${next.dayInRow} of ${MAX_MEMORY_DAYS_IN_ROW} next, and a new chapter opens.`;
+}
+
 export function SessionPlayer({
   profile,
   segment,
   mission,
   dueItems,
   reviewOnly = false,
+  memoryDay = false,
+  nextPlan,
   customVideoUrl,
   soundEnabled,
   autoNarrate,
@@ -108,7 +137,7 @@ export function SessionPlayer({
 
   // Quiz & Warm-up queue state
   const [warmupIndex, setWarmupIndex] = useState(0);
-  const [quizQueue, setQuizQueue] = useState<QuizQuestion[]>(() => {
+  const [quizQueue, setQuizQueue] = useState<RetryQuestion[]>(() => {
     if (!mission) return [];
     // A replayed chapter asks each fact a new way, and never the same way as today's warm-up.
     const questions = mission.questions.map((q) => {
@@ -116,10 +145,14 @@ export function SessionPlayer({
       return pickVersion(q, timesAnswered(profile.reviews[q.cardId]) + (inWarmup ? 1 : 0));
     });
     // The first time through follows the lesson. After that the order changes too.
-    return profile.completedMissionIds.includes(mission.id) ? shuffleArray(questions) : questions;
+    const ordered = profile.completedMissionIds.includes(mission.id)
+      ? shuffleArray(questions)
+      : questions;
+    return ordered.map((question) => ({ question, together: false }));
   });
   const [quizIndex, setQuizIndex] = useState(0);
-  const [missedCardIds, setMissedCardIds] = useState<Set<string>>(() => new Set());
+  /** How many times each card was missed in this session. */
+  const [misses, setMisses] = useState<Record<string, number>>({});
   const [correctTotal, setCorrectTotal] = useState(0);
   const [attemptTotal, setAttemptTotal] = useState(0);
   /** False when the last right answer was extra practice on a card that isn't due yet. */
@@ -147,14 +180,22 @@ export function SessionPlayer({
     stopSpeaking();
   };
 
-  const activeQuestionObj: { segmentId: string; question: QuizQuestion } | null = (() => {
+  const activeQuestionObj: ({ segmentId: string; world: string | null } & RetryQuestion) | null = (() => {
     if (stage === 'warmup') {
       const item = warmupQueue[warmupIndex];
-      return item ? { segmentId: item.segment.id, question: item.question } : null;
+      return item
+        ? {
+            segmentId: item.segment.id,
+            // Mixed questions say which world they are from. A world's own review doesn't need to.
+            world: reviewOnly && segment ? null : getWorldClue(item.segment, item.question),
+            question: item.question,
+            together: false,
+          }
+        : null;
     }
     if (stage === 'quiz' && segment) {
-      const q = quizQueue[quizIndex];
-      return q ? { segmentId: segment.id, question: q } : null;
+      const turn = quizQueue[quizIndex];
+      return turn ? { segmentId: segment.id, world: null, ...turn } : null;
     }
     return null;
   })();
@@ -294,13 +335,15 @@ export function SessionPlayer({
     }
   };
 
+  const sessionMinutes =
+    reviewMinutes(warmupQueue.length) + (reviewOnly ? 0 : (mission?.estimatedMinutes ?? 8));
+
   const finishCelebrate = () => {
     if (sessionCompletedFired) return;
     setSessionCompletedFired(true);
     playFanfare(soundEnabled);
-    const mins = reviewOnly ? 4 : (mission?.estimatedMinutes ?? 8);
     const badgeLabel = mission ? `${mission.badgeEmoji} ${mission.badgeName}` : undefined;
-    onCompleteSession(mins, mission?.id, badgeLabel);
+    onCompleteSession(sessionMinutes, mission?.id, badgeLabel, memoryDay);
   };
 
   // Carry on with the mini-movie once the "you try" question has left the screen.
@@ -358,7 +401,7 @@ export function SessionPlayer({
     const { cardId } = activeQuestionObj.question;
     const review = profile.reviews[cardId];
     // A matching game finished with a wrong tap along the way comes back tomorrow, like a retry.
-    const isRetry = missedCardIds.has(cardId) || hadSlip;
+    const isRetry = Boolean(misses[cardId]) || hadSlip;
 
     setLastAnswerCounted(!isCorrect || isRetry || isReadyToCount(review));
     setAttemptTotal((n) => n + 1);
@@ -366,14 +409,13 @@ export function SessionPlayer({
     onRecordAnswer(cardId, activeQuestionObj.segmentId, isCorrect, isRetry);
 
     if (isCorrect) return;
-    setMissedCardIds((prev) => new Set(prev).add(cardId));
+    const missCount = (misses[cardId] ?? 0) + 1;
+    setMisses((prev) => ({ ...prev, [cardId]: missCount }));
     const original = mission?.questions.find((q) => q.cardId === cardId);
     if (stage === 'quiz' && original) {
-      // Bring a missed fact back at the end, asked a different way.
-      const again = pickVersion(original, timesAnswered(review) + 1);
-      setQuizQueue((prev) =>
-        prev.filter((item) => item.cardId === cardId).length < 2 ? [...prev, again] : prev,
-      );
+      // A missed fact keeps coming back until it is right, a little easier each time.
+      const again = pickRetry(original, timesAnswered(review) + 1, missCount, isAge5);
+      setQuizQueue((prev) => [...prev, again]);
     }
   };
 
@@ -404,6 +446,13 @@ export function SessionPlayer({
     }
   };
 
+  const lessonQuestionCount = mission?.questions.length ?? 0;
+  const quizTag = activeQuestionObj?.together
+    ? '🤝 Let’s do this one together'
+    : quizIndex < lessonQuestionCount
+      ? `⭐ Mastery Check ${quizIndex + 1} of ${lessonQuestionCount}`
+      : '💪 Another turn at this one';
+
   const isLastSlide = slideIndex + 1 >= (mission?.slides.length ?? 0);
   const needsTry =
     tryQuestion !== null && currentSlide !== undefined && !triedSlidesRef.current.has(currentSlide.id);
@@ -432,7 +481,7 @@ export function SessionPlayer({
         <div className="stage-pills">
           {warmupQueue.length > 0 && (
             <span className={`stage-pill ${stage === 'warmup' ? 'active' : 'done'}`}>
-              1. Memory Warm-Up
+              {reviewOnly ? '🧠 Memory Questions' : '1. Memory Warm-Up'}
             </span>
           )}
           {!reviewOnly && mission && (
@@ -874,13 +923,15 @@ export function SessionPlayer({
           autoNarrate={autoNarrate}
           tag={
             stage === 'warmup'
-              ? `🔁 Spaced Review ${warmupIndex + 1} of ${warmupQueue.length}`
-              : `⭐ Mastery Check ${quizIndex + 1} of ${quizQueue.length}`
+              ? `🔁 Memory ${warmupIndex + 1} of ${warmupQueue.length}`
+              : quizTag
           }
+          world={activeQuestionObj.world ?? undefined}
+          together={activeQuestionObj.together}
           missLine={
             stage === 'warmup'
               ? 'Good try! This one will come back tomorrow.'
-              : 'Good try! We will practice this one again shortly.'
+              : 'Good try! You will get another turn at this one.'
           }
           onAnswer={handleAnswer}
           onContinue={handleNextQuestion}
@@ -903,14 +954,18 @@ export function SessionPlayer({
               {reviewOnly
                 ? warmupQueue.length === 0
                   ? 'All Caught Up!'
-                  : 'Memory Boost Complete!'
+                  : memoryDay
+                    ? 'Memory Day Complete!'
+                    : 'Memory Boost Complete!'
                 : `You Earned: ${mission?.badgeName}!`}
             </h1>
             <p style={{ fontSize: '1.12rem', color: 'var(--text-muted)', maxWidth: 540, margin: '0 auto 20px' }}>
               {reviewOnly
                 ? warmupQueue.length === 0
                   ? 'No spaced-repetition cards are due right now. Try exploring a new day on the map!'
-                  : 'Great spaced-repetition practice! Those history facts are locked into your long-term memory.'
+                  : memoryDay
+                    ? getMemoryDayEnding(nextPlan)
+                    : 'Great remembering! Each fact comes back again later, to keep it strong.'
                 : `Way to go, ${profile.name.split(' ')[0]}! Your daily streak is glowing and your facts are scheduled for smart spaced review.`}
             </p>
 
@@ -925,7 +980,7 @@ export function SessionPlayer({
               )}
               {(!reviewOnly || warmupQueue.length > 0) && (
                 <div className="stat-chip time">
-                  <span>+{reviewOnly ? 4 : (mission?.estimatedMinutes ?? 8)} mins learned today</span>
+                  <span>+{sessionMinutes} min{sessionMinutes === 1 ? '' : 's'} learned today</span>
                 </div>
               )}
             </div>

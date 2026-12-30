@@ -53,6 +53,26 @@ describe('QuestionCard', () => {
     expect(show('multiple-choice', true)).toContain('I said it!');
   });
 
+  it('shows the answer and its one choice when a fact is said together', () => {
+    const question = first('multiple-choice');
+    const right = question.options!.find((o) => o.id === question.correctOptionId)!;
+    const html = renderToStaticMarkup(
+      <QuestionCard
+        question={{ ...question, options: [right] }}
+        isAge5
+        together
+        soundEnabled={false}
+        autoNarrate={false}
+        tag="Test"
+        missLine="Good try!"
+        onContinue={() => {}}
+      />,
+    );
+    expect(html).not.toContain('think-first');
+    expect(html).toContain('Say it out loud, then tap it!');
+    expect(html.match(/option-btn/g)).toHaveLength(1);
+  });
+
   it('says when extra practice does not grow the stars', () => {
     const review = {
       cardId: 'c',

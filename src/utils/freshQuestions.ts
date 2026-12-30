@@ -7,7 +7,7 @@ import type { Choice, FreshQuestion, Words } from '../data/fresh/types';
  * Fresh questions: every fact can be asked several ways, so a child has to remember the fact
  * and can't just remember which button to press. The extra versions come from
  *  1. the hand-written question in src/data/fresh/,
- *  2. "Captain Maybe says…" (is this answer a fact or a fib?), and
+ *  2. "Captain Maybe says…" (is this answer right, and if not, what is?), and
  *  3. single pairs and steps taken out of matching and ordering games.
  * Versions 2 and 3 reuse words already in the lesson, so they add no new facts.
  */
@@ -43,32 +43,46 @@ for (const items of Object.values(FRESH_ITEMS)) {
   }
 }
 
-/** Steady yes/no from a card id, so half the first "Captain Maybe" claims are true and half are fibs. */
-function startsTrue(cardId: string): boolean {
+/** A steady number from a card id, so each card gets its own mix of true and false claims. */
+function cardNumber(cardId: string): number {
   let sum = 0;
   for (const ch of cardId) sum += ch.charCodeAt(0);
-  return sum % 2 === 0;
+  return sum;
 }
 
 const quote = (text: string): string => `“${text.replace(/[.!]+$/, '')}.”`;
 
-/** Turns a pick-one question into "Captain Maybe says X. Fact or fib?" */
-function toClaim(q: QuizQuestion, isTrue: boolean, wrongPick: number): QuizQuestion {
+/**
+ * Turns a pick-one question into "Captain Maybe says X. Is that right?" The child can't just say no:
+ * every "no" names a different answer. The captain is right one time in three, the same odds as
+ * any other choice, so guessing doesn't pay.
+ */
+function toClaim(q: QuizQuestion, turn: number): QuizQuestion {
   const options = q.options ?? [];
   const right = options.find((o) => o.id === q.correctOptionId) ?? options[0];
-  const wrong = options.filter((o) => o.id !== right.id);
-  const said = isTrue ? right : wrong[wrongPick % wrong.length];
+  const said = [right, ...options.filter((o) => o.id !== right.id)][turn % options.length];
+  const isTrue = said.id === right.id;
   return {
-    id: `${q.id}~claim-${isTrue ? 'fact' : `fib-${wrongPick % wrong.length}`}`,
+    id: `${q.id}~claim-${said.id}`,
     cardId: q.cardId,
-    type: 'true-false',
-    promptAge8: `${q.promptAge8} Captain Maybe says: ${quote(said.labelAge8)} Fact or Fib?`,
-    promptAge5: `${q.promptAge5} Captain Maybe says: ${quote(said.labelAge5)} Fact or Fib?`,
+    type: 'multiple-choice',
+    promptAge8: `${q.promptAge8} Captain Maybe says: ${quote(said.labelAge8)} Is that right?`,
+    promptAge5: `${q.promptAge5} Captain Maybe says: ${quote(said.labelAge5)} Is that right?`,
     hintAge8: q.hintAge8,
     hintAge5: q.hintAge5,
-    correctBool: isTrue,
-    explanationAge8: `${isTrue ? 'Fact!' : 'Fib!'} The answer is: ${quote(right.labelAge8)}`,
-    explanationAge5: `${isTrue ? 'Fact!' : 'Fib!'} The answer is: ${quote(right.labelAge5)}`,
+    options: [
+      { id: said.id, emoji: '✅', labelAge8: 'Yes, that is right', labelAge5: 'Yes, that is right!' },
+      ...options
+        .filter((o) => o.id !== said.id)
+        .map((o) => ({
+          ...o,
+          labelAge8: `No. The answer is: ${o.labelAge8}`,
+          labelAge5: `No! It is this one: ${o.labelAge5}`,
+        })),
+    ],
+    correctOptionId: right.id,
+    explanationAge8: `${isTrue ? 'The captain got it!' : 'The captain mixed it up.'} The answer is: ${quote(right.labelAge8)}`,
+    explanationAge5: `${isTrue ? 'The captain got it!' : 'Silly captain!'} The answer is: ${quote(right.labelAge5)}`,
   };
 }
 
@@ -140,15 +154,16 @@ export function versionCount(question: QuizQuestion): number {
 
 /**
  * Picks the way to ask a card, given how many times the child has answered it before.
- * The first time is always the lesson's own question.
+ * The first time is always the lesson's own question. A Fact or Fib is a coin flip, so it is only
+ * ever asked in the lesson. Every review after that has three or more choices.
  */
 export function pickVersion(question: QuizQuestion, timesAnswered: number): QuizQuestion {
+  if (timesAnswered === 0) return question;
   const count = versionCount(question);
   const step = timesAnswered % count;
-  const lap = Math.floor(timesAnswered / count);
-  if (step === 0) return question;
 
   if (question.type === 'match') {
+    if (step === 0) return question;
     const pairs = question.matchPairs?.length ?? 1;
     // Go around the pairs twice, so each one is asked from the front and from the back.
     const n = step - 1;
@@ -157,23 +172,64 @@ export function pickVersion(question: QuizQuestion, timesAnswered: number): Quiz
   }
 
   if (question.type === 'order') {
+    if (step === 0) return question;
     const n = step - 1;
     return toNeighborQuestion(question, n % 2 === 0 ? 'after' : 'before', Math.floor(n / 2));
   }
 
   const hand = HAND_WRITTEN.get(question.cardId);
-  const isTrue = startsTrue(question.cardId) !== (lap % 2 === 1);
+  const turn = cardNumber(question.cardId) + Math.floor(timesAnswered / count);
 
   if (question.type === 'multiple-choice') {
-    if (step === 1) return toClaim(question, isTrue, lap);
-    if (step === 2 && hand) return hand;
-    // The two claims in one lap get opposite answers.
-    return toClaim(hand ?? question, !isTrue, lap);
+    if (step === 0) return question;
+    if (step === 1 && hand) return hand;
+    if (step === 2) return toClaim(question, turn);
+    return toClaim(hand ?? question, turn + 1);
   }
 
-  // Fact or Fib cards
+  // The lesson asked this one as a Fact or Fib. From now on, take turns with the two fuller ways.
   if (!hand) return question;
-  return step === 1 ? toClaim(hand, isTrue, lap) : hand;
+  return timesAnswered % 2 === 1 ? hand : toClaim(hand, cardNumber(question.cardId) + timesAnswered / 2);
+}
+
+/** A missed question on its way back. `together` means the answer is shown and the child says it. */
+export interface RetryQuestion {
+  question: QuizQuestion;
+  together: boolean;
+}
+
+/**
+ * The next try at a fact missed in a chapter quiz. It is asked a different way, with one less wrong
+ * choice after each miss (age 5 starts one step easier). When no wrong choices are left, the child
+ * says the answer together with the app, so every fact ends right and nobody gets stuck.
+ */
+export function pickRetry(
+  question: QuizQuestion,
+  timesAnswered: number,
+  misses: number,
+  isAge5: boolean,
+): RetryQuestion {
+  const next = pickVersion(question, timesAnswered);
+  const base = next.type === 'multiple-choice' ? next : pickVersion(question, timesAnswered + 1);
+  const wrongLeft = Math.max(0, (isAge5 ? 2 : 3) - misses);
+  const right = base.options?.filter((o) => o.id === base.correctOptionId) ?? [];
+  const wrong = base.options?.filter((o) => o.id !== base.correctOptionId) ?? [];
+  return {
+    question: { ...base, options: [...right, ...wrong.slice(0, wrongLeft)] },
+    together: wrongLeft === 0,
+  };
+}
+
+/**
+ * The world a mixed review question is about, so the child knows where it belongs. Left out when
+ * the world's name would give the answer away.
+ */
+export function getWorldClue(segment: HistorySegment, question: QuizQuestion): string | null {
+  const right = question.options?.find((o) => o.id === question.correctOptionId);
+  if (!right) return segment.title;
+  const answer = `${right.labelAge8} ${right.labelAge5}`.toLowerCase();
+  const names = segment.title.toLowerCase().match(/[a-z]{4,}/g) ?? [];
+  return names.some((name) => answer.includes(name)) ? null : segment.title;
 }
 
 export function timesAnswered(review: CardReviewState | undefined): number {
