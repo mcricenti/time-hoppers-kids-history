@@ -158,6 +158,14 @@ describe('what the simulations teach', () => {
     expect(run('rev-lantern-code', 'hang', 'send', 'next', 'hang', 'send')).toMatchObject({ sent: 'wrong' });
   });
 
+  it('barley grows in damp soil, but not in dry soil or a flood', () => {
+    const dig = Array<string>(4).fill('dig');
+    expect(run('meso-water-the-barley', ...dig, 'wait', 'wait')).toMatchObject({ water: 0, grown: 0 });
+    expect(run('meso-water-the-barley', ...dig, 'gate', 'wait', 'wait')).toMatchObject({ water: 2, grown: 2 });
+    expect(run('meso-water-the-barley', ...dig, 'gate', 'wait', 'wait', 'wait', 'wait')).toMatchObject({ water: 3, grown: 2 });
+    expect(run('meso-water-the-barley', ...dig, 'gate', 'wait', 'wait', 'gate', 'wait', 'gate', 'wait')).toMatchObject({ grown: 4 });
+  });
+
   it('Moon jumps go six times higher', () => {
     expect(MOON_TIMES).toBe(6);
   });

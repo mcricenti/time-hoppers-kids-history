@@ -18,6 +18,7 @@ import { goldenSpikeSegment } from './goldenSpike';
 import { americanRevolutionSegment } from './americanRevolution';
 import { civilWarSegment } from './civilWar';
 import { ancientMayaSegment } from './ancientMaya';
+import { mesopotamiaSegment } from './mesopotamia';
 import { MISSION_ENRICHMENTS } from '../missionEnrichments';
 
 const RAW_SEGMENTS: HistorySegment[] = [
@@ -40,6 +41,7 @@ const RAW_SEGMENTS: HistorySegment[] = [
   americanRevolutionSegment,
   civilWarSegment,
   ancientMayaSegment,
+  mesopotamiaSegment,
 ];
 
 /**

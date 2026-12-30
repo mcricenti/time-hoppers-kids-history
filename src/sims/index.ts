@@ -11,6 +11,7 @@ import { incaSim } from './inca';
 import { knightsSim } from './knights';
 import { lewisClarkSim } from './lewisClark';
 import { mayaSim } from './maya';
+import { mesopotamiaSim } from './mesopotamia';
 import { railroadSim } from './railroad';
 import { revolutionSim } from './revolution';
 import { romeSim } from './rome';
@@ -41,6 +42,7 @@ export const SIMS: Record<SimId, AnySim> = {
   'rev-lantern-code': revolutionSim,
   'cw-country-map': civilWarSim,
   'maya-snake-shadow': mayaSim,
+  'meso-water-the-barley': mesopotamiaSim,
 };
 
 /** The first simulation in a world, for the Play Lab card on the world's page. */

@@ -1784,4 +1784,69 @@ export const MISSION_ENRICHMENTS: Record<string, MissionEnrichment> = {
       },
     ],
   },
+  'meso-day-1': {
+    historicalPhotos: [
+      {
+        src: '/photos/meso-reed-house-real.jpg',
+        year: '2012',
+        credit: 'Mohamad.bagher.nasery / Wikimedia Commons (CC BY-SA 3.0)',
+        captionAge8:
+          'A real reed guest house by the water in southern Iraq, called a mudhif. The walls and roof are bundles of reeds tied together. People here have built this way for at least 5,000 years.',
+        captionAge5:
+          'A real house made of reeds, next to the water!',
+      },
+    ],
+  },
+  'meso-day-2': {
+    historicalPhotos: [
+      {
+        src: '/photos/meso-ziggurat-real.jpg',
+        year: 'Built around 2100 BCE, photo 2005',
+        credit: 'Hardnfast / Wikimedia Commons (CC BY 3.0)',
+        captionAge8:
+          'The real ziggurat of Ur in Iraq. The bottom part was fixed up in the 1980s. The top levels wore away long ago. Can you spot the tiny people on top?',
+        captionAge5:
+          'The real ziggurat! Can you find the tiny people on top?',
+      },
+    ],
+  },
+  'meso-day-3': {
+    historicalPhotos: [
+      {
+        src: '/photos/meso-tablet-real.jpg',
+        year: 'About 3100 – 2900 BCE',
+        credit: 'The Metropolitan Museum of Art / Wikimedia Commons (CC0, Public Domain)',
+        captionAge8:
+          'A real clay tablet, about 5,000 years old. It is only about 2 inches tall. The marks keep track of barley. Look for the plants that look like barley, and the round dots for numbers!',
+        captionAge5:
+          'A real clay tablet! Can you find the little plants?',
+      },
+    ],
+  },
+  'meso-day-4': {
+    historicalPhotos: [
+      {
+        src: '/photos/meso-hammurabi-real.jpg',
+        year: 'About 1750 BCE, photo 2016',
+        credit: 'Mbzt / Wikimedia Commons (CC BY 3.0)',
+        captionAge8:
+          'The top of the real stone with Hammurabi’s laws. The king stands on the left. Shamash, the god of the sun and of justice, sits on the right. The stone is in the Louvre, a museum in Paris.',
+        captionAge5:
+          'The real stone! The king is standing, and the sun god is sitting.',
+      },
+    ],
+  },
+  'meso-day-5': {
+    historicalPhotos: [
+      {
+        src: '/photos/meso-ishtar-gate-real.jpg',
+        year: 'Built around 570 BCE, photo 2004',
+        credit: '© Raimond Spekking / CC BY-SA 4.0 (via Wikimedia Commons)',
+        captionAge8:
+          'Part of the real Ishtar Gate, put back together in a museum in Berlin, Germany. Many of its blue bricks were dug up in Babylon. Look how small the visitors are!',
+        captionAge5:
+          'The real blue gate! Look for the gold bulls and dragons.',
+      },
+    ],
+  },
 };

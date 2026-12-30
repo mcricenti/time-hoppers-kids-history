@@ -112,6 +112,20 @@ const SCENE_LABELS: Record<IllustrationId, string> = {
   'maya-glyphs': 'A carved Maya stone covered in glyphs beside a painted folding book and dot-and-bar numbers',
   'maya-stars': 'A round Maya stone observatory tower under a starry night sky with bright Venus',
   'maya-ballgame': 'A Maya ball court with sloped walls and a stone ring, beside a cacao tree with pods',
+  'meso-rivers': 'Two blue rivers with green land between them, a reed house, mud bricks drying, and a reed boat',
+  'meso-fields': 'A canal with a wooden gate between golden barley and a field plowed by oxen, with sheep and date palms',
+  'meso-city': 'The walled city of Uruk with crowded mud-brick houses, a white temple, a potter, and a donkey',
+  'meso-ziggurat': 'The giant stepped ziggurat of Ur with three long stairways and a small temple on top',
+  'meso-home': 'A mud-brick house courtyard where a woman grinds barley and two children play a board game',
+  'meso-writing': 'A hand pressing a cut reed into a clay tablet, beside a tablet that shows the marks for 1, 10, and 30',
+  'meso-school': 'A teacher and four students writing on clay tablets in a mud-brick schoolroom',
+  'meso-seal': 'A hand rolling a carved blue seal over clay, leaving a row of lions and palm trees',
+  'meso-poet': 'The poet Enheduanna reading from a clay tablet at night under a full moon',
+  'meso-laws': 'King Hammurabi and a crowd beside a tall black stone covered in carved laws',
+  'meso-gilgamesh': 'Gilgamesh and his friend Enkidu in a cedar forest, with gazelles and a snake holding a plant',
+  'meso-ishtar-gate': 'The tall blue Ishtar Gate of Babylon with rows of bulls, dragons, and lions, and a parade in front',
+  'meso-gardens': 'Tall garden terraces with trees and a waterfall, with question marks and two archaeologists searching',
+  'meso-today': 'Children in a museum looking at clay tablets under a clock, with a reed house on the water outside',
 };
 
 const FALLBACK_EMOJI: Record<string, string> = {
@@ -134,6 +148,7 @@ const FALLBACK_EMOJI: Record<string, string> = {
   rev: '🔔',
   cw: '🕊️',
   maya: '🌽',
+  meso: '🧱',
 };
 
 export function SceneIllustration({
