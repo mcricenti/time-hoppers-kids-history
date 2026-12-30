@@ -107,7 +107,9 @@ export const mesopotamiaSim: SimDef<S> = {
         ? { text: 'Too dry', color: '#b45309' }
         : s.water === 3
           ? { text: 'Too wet!', color: '#1d4ed8' }
-          : { text: 'Just right', color: '#15803d' };
+          : s.water === 2 && s.open
+            ? { text: 'Very wet', color: '#0369a1' }
+            : { text: 'Just right', color: '#15803d' };
     return (
       <>
         <Backdrop id="mw-sky" top="#7fcdf2" bottom="#fdeec3" />

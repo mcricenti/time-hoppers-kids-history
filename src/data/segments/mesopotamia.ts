@@ -48,7 +48,7 @@ export const mesopotamiaSegment: HistorySegment = {
             {
               id: 'hs-boat',
               x: 86,
-              y: 82,
+              y: 73,
               emoji: '🛶',
               label: 'Reed Boat',
               detailAge8: 'Reeds are tall plants that grow by the water. People tied them together to make boats.',
@@ -234,7 +234,7 @@ export const mesopotamiaSegment: HistorySegment = {
             {
               id: 'hs-temple',
               x: 65,
-              y: 33,
+              y: 22,
               emoji: '🛕',
               label: 'White Temple',
               detailAge8: 'Temples stood high up, so everyone in the city could see them.',
@@ -243,7 +243,7 @@ export const mesopotamiaSegment: HistorySegment = {
             {
               id: 'hs-potter',
               x: 84,
-              y: 84,
+              y: 74,
               emoji: '🏺',
               label: 'Potter’s Wheel',
               detailAge8:
@@ -298,7 +298,7 @@ export const mesopotamiaSegment: HistorySegment = {
           textAge8:
             'Do you like board games? This one is about 4,500 years old! It was found in Ur. Two players raced their pieces along 20 squares. Squares with a flower were lucky. How do we know the rules? Someone wrote them on a clay tablet, and a museum expert worked them out!',
           textAge5:
-            'People played a board game with flower squares. It is thousands of years old. We can still play it today!',
+            'People played a board game with flower squares. It is thousands of years old. Someone wrote the rules on clay, so we can still play it!',
           funFact: 'It is called the Royal Game of Ur.',
         },
       ],
@@ -444,7 +444,7 @@ export const mesopotamiaSegment: HistorySegment = {
             {
               id: 'hs-students',
               x: 72,
-              y: 78,
+              y: 69,
               emoji: '✏️',
               label: 'Students',
               detailAge8: 'Most students were boys, but some girls learned to write too.',
@@ -452,8 +452,8 @@ export const mesopotamiaSegment: HistorySegment = {
             },
             {
               id: 'hs-jar',
-              x: 88,
-              y: 84,
+              x: 87,
+              y: 70,
               emoji: '💧',
               label: 'Water Jar',
               detailAge8: 'Old tablets went in the water until they were soft. Then the clay could be used again.',
@@ -627,7 +627,7 @@ export const mesopotamiaSegment: HistorySegment = {
           hotspots: [
             {
               id: 'hs-carving',
-              x: 50,
+              x: 68,
               y: 24,
               emoji: '☀️',
               label: 'King and Sun God',
@@ -636,7 +636,7 @@ export const mesopotamiaSegment: HistorySegment = {
             },
             {
               id: 'hs-words',
-              x: 50,
+              x: 68,
               y: 62,
               emoji: '📜',
               label: 'The Laws',
@@ -811,8 +811,8 @@ export const mesopotamiaSegment: HistorySegment = {
             },
             {
               id: 'hs-lion',
-              x: 85,
-              y: 64,
+              x: 84,
+              y: 57,
               emoji: '🦁',
               label: 'Marching Lions',
               detailAge8: 'About 120 lions made of bricks lined the road to the gate.',
