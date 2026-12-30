@@ -41,6 +41,7 @@ An iPad-friendly, 8–10 minute daily history app for two kids (ages **8** and *
 17. **The American Revolution (1765 – 1783)** — the 13 colonies and taxes, the Boston Tea Party, Paul Revere's ride, the Declaration of Independence, and George Washington's win.
 18. **The American Civil War (1861 – 1865)** — a country divided over slavery, life in camp, Black soldiers and the fight for freedom, Gettysburg and Lincoln's speech, and Appomattox and Juneteenth.
 19. **The Ancient Maya** — rainforest cities, pyramids and Pakal the Great, glyphs and the number zero, calendars and stars, chocolate and the ball game, and the Maya people today.
+20. **Mesopotamia: The First Cities (about 3500 – 539 BCE)** — farming between two rivers, Uruk and the ziggurat of Ur, writing on clay, Enheduanna, Hammurabi's laws and Gilgamesh, and Babylon's blue Ishtar Gate.
 
 Ideas for more worlds can go in `src/data/futureSegments.ts` (the Coming Soon list on the home screen hides itself when it is empty).
 

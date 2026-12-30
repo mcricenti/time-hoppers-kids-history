@@ -97,7 +97,21 @@ export type IllustrationId =
   | 'maya-pyramid'
   | 'maya-glyphs'
   | 'maya-stars'
-  | 'maya-ballgame';
+  | 'maya-ballgame'
+  | 'meso-rivers'
+  | 'meso-fields'
+  | 'meso-city'
+  | 'meso-ziggurat'
+  | 'meso-home'
+  | 'meso-writing'
+  | 'meso-school'
+  | 'meso-seal'
+  | 'meso-poet'
+  | 'meso-laws'
+  | 'meso-gilgamesh'
+  | 'meso-ishtar-gate'
+  | 'meso-gardens'
+  | 'meso-today';
 
 /** Distinct camera crop/framing so consecutive slides on a scene feel visually fresh. */
 export type CameraFocus = 'wide' | 'left' | 'right' | 'center-zoom' | 'top' | 'bottom';
@@ -205,7 +219,12 @@ export type DeckWidgetId =
   | 'maya-pyramid-tour'
   | 'maya-number-maker'
   | 'maya-calendar-wheels'
-  | 'maya-cacao-steps';
+  | 'maya-cacao-steps'
+  | 'meso-farm-life'
+  | 'meso-ziggurat-climb'
+  | 'meso-tablet-steps'
+  | 'meso-law-stone'
+  | 'meso-gate-animals';
 
 /** Playable picture simulations in src/sims/. Every world has one. */
 export type SimId =
@@ -227,7 +246,8 @@ export type SimId =
   | 'rail-meet-in-the-middle'
   | 'rev-lantern-code'
   | 'cw-country-map'
-  | 'maya-snake-shadow';
+  | 'maya-snake-shadow'
+  | 'meso-water-the-barley';
 
 export interface WidgetDeckItem {
   emoji: string;

@@ -14,6 +14,7 @@ import { RAIL_WIDGETS } from './goldenSpike';
 import { REVOLUTION_WIDGETS } from './americanRevolution';
 import { CIVIL_WAR_WIDGETS } from './civilWar';
 import { MAYA_WIDGETS } from './ancientMaya';
+import { MESO_WIDGETS } from './mesopotamia';
 
 export const WIDGET_DECKS: Record<DeckWidgetId, WidgetDeck> = {
   ...VIKINGS_WIDGETS,
@@ -31,4 +32,5 @@ export const WIDGET_DECKS: Record<DeckWidgetId, WidgetDeck> = {
   ...REVOLUTION_WIDGETS,
   ...CIVIL_WAR_WIDGETS,
   ...MAYA_WIDGETS,
+  ...MESO_WIDGETS,
 } as Record<DeckWidgetId, WidgetDeck>;

@@ -39,4 +39,6 @@ export const DEMOS: Record<SimId, SimAction[]> = {
   'rev-lantern-code': tap('w0', 'w1', 'send', 'down', 'send', 'next', 'hang', 'hang', 'send'),
   'cw-country-map': slide('year', 1, 2, 3, 4, 5),
   'maya-snake-shadow': slide('sun', 40, 80, 100),
+  // Too dry, then a flood, then just enough.
+  'meso-water-the-barley': tap('dig', 'dig', 'dig', 'dig', 'wait', 'gate', 'wait', 'wait', 'wait', 'gate', 'wait', 'wait'),
 };

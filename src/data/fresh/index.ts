@@ -13,6 +13,7 @@ import { harrietTubmanFresh } from './harrietTubman';
 import { incaFresh } from './inca';
 import { knightsCastlesFresh } from './knightsCastles';
 import { lewisClarkFresh } from './lewisClark';
+import { mesopotamiaFresh } from './mesopotamia';
 import { romePompeiiFresh } from './romePompeii';
 import { texasHistoryFresh } from './texasHistory';
 import { titanicFresh } from './titanic';
@@ -43,4 +44,5 @@ export const FRESH_ITEMS: Record<string, FreshItem[]> = {
   'american-revolution': americanRevolutionFresh,
   'civil-war': civilWarFresh,
   'ancient-maya': ancientMayaFresh,
+  mesopotamia: mesopotamiaFresh,
 };

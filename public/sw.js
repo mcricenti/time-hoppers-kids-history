@@ -4,7 +4,7 @@
  * - Built JS/CSS files have unique names, so saved copies are safe to reuse.
  * Bump CACHE_VERSION when the picture list changes.
  */
-const CACHE_VERSION = 'v5';
+const CACHE_VERSION = 'v6';
 const APP_CACHE = `time-hoppers-app-${CACHE_VERSION}`;
 const MEDIA_CACHE = `time-hoppers-media-${CACHE_VERSION}`;
 
@@ -67,6 +67,20 @@ const MEDIA_FILES = [
   '/scenes/maya-pyramid.jpg',
   '/scenes/maya-rainforest.jpg',
   '/scenes/maya-stars.jpg',
+  '/scenes/meso-city.jpg',
+  '/scenes/meso-fields.jpg',
+  '/scenes/meso-gardens.jpg',
+  '/scenes/meso-gilgamesh.jpg',
+  '/scenes/meso-home.jpg',
+  '/scenes/meso-ishtar-gate.jpg',
+  '/scenes/meso-laws.jpg',
+  '/scenes/meso-poet.jpg',
+  '/scenes/meso-rivers.jpg',
+  '/scenes/meso-school.jpg',
+  '/scenes/meso-seal.jpg',
+  '/scenes/meso-today.jpg',
+  '/scenes/meso-writing.jpg',
+  '/scenes/meso-ziggurat.jpg',
   '/scenes/rail-golden-spike.jpg',
   '/scenes/rail-plains.jpg',
   '/scenes/rail-race.jpg',
@@ -162,6 +176,11 @@ const MEDIA_FILES = [
   '/photos/maya-castillo-real.jpg',
   '/photos/maya-dresden-real.jpg',
   '/photos/maya-tikal-real.jpg',
+  '/photos/meso-hammurabi-real.jpg',
+  '/photos/meso-ishtar-gate-real.jpg',
+  '/photos/meso-reed-house-real.jpg',
+  '/photos/meso-tablet-real.jpg',
+  '/photos/meso-ziggurat-real.jpg',
   '/photos/rail-end-of-track-real.jpg',
   '/photos/rail-golden-spike-real.jpg',
   '/photos/rail-gov-stanford-real.jpg',
